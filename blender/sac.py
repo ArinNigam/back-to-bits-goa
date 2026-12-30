@@ -1175,7 +1175,7 @@ with b.obj('INT_badminton'):
         b.npc(f'bad{c}2', (CX[i] + .7, CY + 4.0, GF), look=-90, role='student', pose='play', sport='badminton', court=c, line='Out tha! Line ke bahar tha!')
         b.marker('sound', f'shuttle{c}', (CX[i], CY, 2.5), 0, kind='shuttle', radius=20); b.marker('sound', f'squeak{c}', (CX[i], CY + 3, .6), 0, kind='squeak', radius=16)
     b.npc('badspec1', (-22.0, 7.6, GF + .4), look=-90, role='student', pose='sit', line='Winner stays. Next hum hain.')
-    b.npc('badspec2', (-20.9, 7.6, GF + .4), look=-90, role='student', pose='sit', line='Racket ki gutting tut gayi, sunday ko karwani hai.')
+    b.npc('badspec2', (-20.9, 7.6, GF + .4), look=-90, role='student', pose='sit', line='Racket ki gutting toot gayi, sunday ko karwani hai.')
     b.npc('badwait', (-13.2, 3.2, GF), look=-100, role='student', pose='stand', line='15 point ka game, jaldi khatam karo!')
     b.marker('play', 'shuttle1', (CX[0], CY + 3.6, GF), facing(-90), kind='shuttle', court=4)
     b.marker('play', 'shuttle2', (CX[2], CY + 3.6, GF), facing(-90), kind='shuttle', court=2)
