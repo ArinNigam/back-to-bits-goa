@@ -1,6 +1,6 @@
 # The cycle
 
-Everything here was made for BITS Goa Ride. No downloaded models, textures, recordings or code.
+Everything here was made for Back to BITS Goa. No downloaded models, textures, recordings or code.
 
 - **The machine** (`src/plugins/cycle/model.ts`): a generic Indian roadster built in code from tubes, rings and
   plates, 3952 triangles, vertex colours on one shared material. It copies no maker's frame, badge or name.

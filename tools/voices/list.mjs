@@ -151,6 +151,10 @@ const SOURCES = [
   ['cycle.plugin.ts', 'BELL_LINES', BOTH, 2],
   ['cycle.plugin.ts', 'CLOSE_LINES', BOTH, 2],
   ['cycle.plugin.ts', 'BUMP_LINES', BOTH, 2],
+  ['lt/lines.ts', 'LECTURES', G, 2, all],
+  ['lt/lines.ts', 'DLT_LECTURES', G, 2],
+  ['lt/lines.ts', 'PROF_AFTER', G, 2],
+  ['mab.plugin.ts', 'PROF', G, 2],
   ['library.plugin.ts', 'LINES', M, 2],
   ['library.plugin.ts', 'SHH', [W, G], 2],
   ['lt/lines.ts', 'DLT_STUDY', M, 2],
@@ -171,7 +175,7 @@ const SOURCES = [
   ['shops/data.ts', 'GOODS', B, 2, (o) => o.map((g) => g.line)],
   ['shops/data.ts', 'CUTS', B, 2, (o) => o.map((c) => c.done)],
   ['shops/data.ts', 'BARBER', B, 2, all],
-  ['shops/data.ts', 'RC', B, 2, (o) => [o.greet, o.order, o.waiting]],
+  ['shops/data.ts', 'RC', B, 2, (o) => [o.greet, o.order, o.serve, o.waiting]],
   ['shops/data.ts', 'RC', BOTH, 2, (o) => [o.friends, o.late]],
   ['shops/data.ts', 'LAUNDRY', B, 2, all],
 ];
@@ -186,6 +190,16 @@ for (const s of shops) add(s.closed, voiceFor(s.who, null, null), 2, `shops/data
 for (const [id, c] of Object.entries(constant(P + 'shops/data.ts', 'COUNTERS'))) add(c.lines, voiceFor(shops.find((s) => s.id === id)?.who ?? 'Parlour wali didi', null, null), 2, `shops/data.ts ${id}`);
 // "Do! Aur?": put together while the rotis are counted
 add(['Do! Aur?', 'Teen! Aur?', 'Chaar! Aur?'], B, 1, 'mess/meal.ts roti');
+// "Abhi band hai. Dinner 7:30 PM se.": only the opening is spoken (parts() in cast.ts)
+const OPENINGS = ['Abhi band hai.', 'Itni jaldi?', 'Counter dhak diya hai.'];
+add(OPENINGS, B, 1, 'mess/meal.ts closed');
+// "{d}. Aur chahiye?": every dish with every sentence of its counter
+const menu = await ts('src/plugins/mess/menu.ts');
+const serve = constant(P + 'mess/meal.ts', 'SERVE');
+for (const place of ['a_mess', 'c_mess', 'd_mess'])
+  for (let day = 0; day < 7; day++)
+    for (const meal of Object.values(menu.dayMenu(place, day)))
+      for (const [slot, dish] of Object.entries(meal)) for (const t of serve[slot] ?? ['{d}']) if (t.includes('{d}')) add(t.replace('{d}', dish.name), B, 2, `mess/meal.ts SERVE.${slot}`);
 
 // lines written straight into the call that says them
 const CALLS = {
@@ -214,7 +228,7 @@ for (const file of files) {
   const short = file.replace(P, '');
   const inline = (n, who, where) => {
     const t = texts(n);
-    for (const b of t.built) built.add(`${short}: ${b}`);
+    for (const b of t.built) if (!OPENINGS.some((o) => b.startsWith(o))) built.add(`${short}: ${b}`);
     if (!t.fixed.length || who === null) return;
     if (!who) problems.push(`${short}: nobody is set to speak "${t.fixed[0]}" (${where}); add a rule to tools/voices/list.mjs`);
     else add(t.fixed, who, HOME.test(short) ? 1 : 2, `${short} ${where}`);
@@ -227,7 +241,7 @@ for (const file of files) {
     if (name === 'emit' && value(a) === 'say') {
       const props = Object.fromEntries((b.properties ?? []).filter((p) => p.type === 'Property').map((p) => [p.key.name, p.value]));
       const who = value(props.who);
-      // (an unsure speaker stays silent in the game too, and a professor has no voice)
+      // (an unsure speaker stays silent in the game too)
       if (typeof who === 'string') inline(props.text, voiceFor(who, null, null), who);
       else if (texts(props.text).fixed.length) inline(props.text, undefined, 'emit');
     } else if (name === 'say' || name === 'speak' || name === 'friendSay') {
@@ -240,7 +254,7 @@ for (const file of files) {
 }
 
 // ------------------------------------------------------------------ the people in the models
-const ROLE = { guard: [G], cook: [B, W], shopkeeper: [B, W], waiter: [B, W], server: [B], worker: [B], librarian: [W, G], staff: [G, W], trainer: [G, W], parent: [G, W], barber: [B], professor: [], auto_driver: [B, W], delivery: [B, W] };
+const ROLE = { guard: [G], cook: [B, W], shopkeeper: [B, W], waiter: [B, W], server: [B], worker: [B], librarian: [W, G], staff: [G, W], trainer: [G, W], parent: [G, W], barber: [B], professor: [G], auto_driver: [B, W], delivery: [B, W] };
 for (const h of fs.readdirSync(path.join(ROOT, 'src/heroes')).filter((n) => n.endsWith('.hero.json') && !n.startsWith('_')).sort()) {
   const spec = JSON.parse(read('src/heroes/' + h));
   const glb = path.join(ROOT, 'public', spec.glb);
@@ -273,7 +287,7 @@ for (const v of [...VOICES, 'all']) {
   table[v] = { 'first ten minutes': mine.filter((l) => l.priority === 1).length, 'the rest': mine.filter((l) => l.priority === 2).length, 'rare': mine.filter((l) => l.priority === 3).length, all: mine.length, 'have a clip': mine.filter((l) => have(l.key)).length };
 }
 console.table(table);
-console.log(`${new Set(list.map((l) => l.text)).size} different texts. Put together at run time, so never spoken:\n  ${[...built].join('\n  ')}`);
+console.log(`${new Set(list.map((l) => l.text)).size} different texts. Put together at run time (only a fixed sentence in them is spoken):\n  ${[...built].join('\n  ')}`);
 
 // ------------------------------------------------------------------ takes for the speech tool
 if (process.argv.includes('takes')) {

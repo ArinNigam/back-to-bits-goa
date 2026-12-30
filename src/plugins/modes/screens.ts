@@ -502,7 +502,7 @@ export class Screens {
     const c = drawResultCard({ title: o.title, medal: o.medal, value: formatValue(o.kind, o.value), unit: o.kind === 'count' ? 'lagataar' : '', line: o.line, date: prettyDate() });
     const blob = await toBlob(c, 'image/png');
     if (!blob) return;
-    const how = await share(blob, `bits-goa-ride-${fileSlug(o.title)}-${MEDAL_NAME[o.medal].toLowerCase()}.png`, `${o.title}: ${formatValue(o.kind, o.value)} · BITS Goa Ride (unofficial)`);
+    const how = await share(blob, `back-to-bits-goa-${fileSlug(o.title)}-${MEDAL_NAME[o.medal].toLowerCase()}.png`, `${o.title}: ${formatValue(o.kind, o.value)} · Back to BITS Goa (unofficial)`);
     if (how === 'saved') this.game.events.emit('toast', { text: 'Medal card save ho gaya.', kind: 'info' });
   }
 
@@ -510,9 +510,9 @@ export class Screens {
     const c = this.cardCanvas ?? this.campusCard(this.cardFormat);
     const blob = await toBlob(c, 'image/png');
     if (!blob) return;
-    const name = `bits-goa-ride-report-card-${this.cardFormat}.png`;
+    const name = `back-to-bits-goa-report-card-${this.cardFormat}.png`;
     if (viaShare) {
-      const how = await share(blob, name, 'Mera report card · BITS Goa Ride (unofficial)');
+      const how = await share(blob, name, 'Mera report card · Back to BITS Goa (unofficial)');
       if (how === 'saved') this.game.events.emit('toast', { text: 'Report card save ho gaya.', kind: 'info' });
     } else {
       download(blob, name);
@@ -723,9 +723,9 @@ export class Screens {
       this.game.events.emit('toast', { text: 'Postcard nahi ban paya. Ek baar phir try karo.', kind: 'warn' });
       return;
     }
-    const name = `bits-goa-ride-postcard-${fileSlug(s.place?.id ?? 'campus')}-${s.format}.jpg`;
+    const name = `back-to-bits-goa-postcard-${fileSlug(s.place?.id ?? 'campus')}-${s.format}.jpg`;
     let how: string = 'saved';
-    if (viaShare) how = await share(blob, name, `${s.place?.name ?? 'Campus'} se ek postcard · BITS Goa Ride (unofficial)`);
+    if (viaShare) how = await share(blob, name, `${s.place?.name ?? 'Campus'} se ek postcard · Back to BITS Goa (unofficial)`);
     else download(blob, name);
     if (how === 'cancelled') return;
     this.store.data.postcards++;

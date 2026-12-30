@@ -51,3 +51,6 @@ export const DLT_SHUT: Record<string, string> = {
   8: 'DLT-8 lock hai, aaj koi class nahi. Saamne DLT-7 mein dekh lo.',
   10: 'DLT-10 ki chaabi security ke paas hai. Saamne DLT-9 dekh lo.',
 };
+
+/** the professor in front of a DLT, when spoken to */
+export const PROF_AFTER = ['Attendance ke baad milo.', 'Any doubts? No? Good, quiz mein dekhte hain.'];

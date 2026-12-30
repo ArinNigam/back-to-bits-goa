@@ -1,4 +1,4 @@
-"""bgr: tiny procedural-building toolkit for BITS Goa Ride hero models (Blender 5.x, bpy).
+"""bgr: tiny procedural-building toolkit for Back to BITS Goa hero models (Blender 5.x, bpy).
 
 Run a model script headless:
     caffeinate -dimsu /Applications/Blender.app/Contents/MacOS/Blender -b --python blender/<model>.py

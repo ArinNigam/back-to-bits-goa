@@ -15,10 +15,10 @@ export const sexOfVoice = (v: Voice): Sex => (v === 'student_woman' ? 'f' : 'm')
 
 /** the player: his own remarks, and the thoughts over a library desk */
 const PLAYER = /^(tum|padhai)$/i;
-const NOBODY = /^(|doggo|professor|dost)$/i;
+const NOBODY = /^(|doggo|dost)$/i;
 const WOMAN = /\b(didi|ma'am|madam|aunty)$/i;
-const MAN = /^(guard|waiter|wingie|room \d+)$|\b(bhaiya|uncle|sir|master|wala|waala)$/i;
-const ELDER = /^guard\b|\b(uncle|sir)$/i;
+const MAN = /^(guard|waiter|wingie|professor|room \d+)$|\b(bhaiya|uncle|sir|master|wala|waala)$/i;
+const ELDER = /^(guard\b|professor$)|\b(uncle|sir)$/i;
 const STAFF = /^waiter$|\b(bhaiya|master)$/i;
 
 /** The sex a name on a bubble gives away by itself ("Mess didi", "Tailor master"), or null. */
@@ -31,7 +31,7 @@ export function sexOfTitle(who: string): Sex | null {
  * `named` = the sex of a first name the game knows (lines.json), null for any other name.
  */
 export function voiceFor(who: string, body: Body | null, named: Sex | null): Voice | null {
-  if (NOBODY.test(who)) return null; // a professor has no voice yet
+  if (NOBODY.test(who)) return null;
   if (PLAYER.test(who)) return 'student_man';
   const title = sexOfTitle(who) ?? named;
   const sex = body ? (body.woman ? 'f' : 'm') : title;
@@ -58,6 +58,17 @@ export function voiceFor(who: string, body: Body | null, named: Sex | null): Voi
 /** What is said out loud of a bubble's text: opening hours in brackets are only read. '' = nothing ("*wags tail*"). */
 export function spoken(text: string): string {
   return /^(\*|zzz)/i.test(text) ? '' : text.replace(/\s*\([^()]*\)\s*$/, '').trim();
+}
+
+/**
+ * What to say of a bubble that was put together at run time ("Abhi band hai. Dinner 7:30 PM se."): the whole text, else
+ * its opening, else its last sentence. list.mjs lists the fixed sentences; the game takes the first one with a clip.
+ */
+export function parts(text: string): string[] {
+  const whole = spoken(text);
+  const all = whole.match(/[^.!?]+[.!?]+/g)?.map((s) => s.trim()) ?? [];
+  if (all.length < 2) return [whole];
+  return [whole, ...all.slice(1).map((_, i) => all.slice(0, all.length - 1 - i).join(' ')), all[all.length - 1]];
 }
 
 export const KEY_LENGTH = 7;

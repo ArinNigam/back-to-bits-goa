@@ -1,6 +1,6 @@
 # Main Academic Building, C wing
 
-Model, textures, boards and code are original work for BITS Goa Ride: `blender/mab_c.py`, the C side of `blender/b_dome.py`, `src/plugins/mab.plugin.ts` and `src/plugins/mab/`. No downloaded models, textures or sounds.
+Model, textures, boards and code are original work for Back to BITS Goa: `blender/mab_c.py`, the C side of `blender/b_dome.py`, `src/plugins/mab.plugin.ts` and `src/plugins/mab/`. No downloaded models, textures or sounds.
 
 The outline comes from the building relation r5571281 and way w374527282 in OpenStreetMap, (c) OpenStreetMap contributors, ODbL. Satellite pictures, campus photographs and video frames were only looked at for proportions, colours and layout. No pixel of them is in the game.
 

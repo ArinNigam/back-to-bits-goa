@@ -1,6 +1,6 @@
 # Campus audio
 
-All sounds, music and room responses were generated for BITS Goa Ride. There are no downloaded recordings, sample packs or third-party music. The score uses a D major pentatonic pad and plucked notes. The two radio phrases are original.
+All sounds, music and room responses were generated for Back to BITS Goa. There are no downloaded recordings, sample packs or third-party music. The score uses a D major pentatonic pad and plucked notes. The two radio phrases are original.
 
 The spoken lines are separate files in `public/voices/`. Voices are AI-generated: see [CREDITS.md](../CREDITS.md#voices).
 

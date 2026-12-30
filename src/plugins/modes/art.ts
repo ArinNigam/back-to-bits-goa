@@ -346,7 +346,7 @@ export function drawMedal(ctx: Ctx, cx: number, cy: number, r: number, medal: nu
 function brand(ctx: Ctx, x: number, y: number, light = false, align: CanvasTextAlign = 'left'): void {
   ctx.textBaseline = 'alphabetic';
   font(ctx, 800, 30);
-  const a = 'BITS Goa Ride';
+  const a = 'Back to BITS Goa';
   const wa = ctx.measureText(a).width;
   font(ctx, 600, 23);
   const b = '  ·  unofficial fan game';
@@ -621,7 +621,7 @@ export function drawCampusCard(format: Format, d: CardData): HTMLCanvasElement {
   ctx.fillText('REPORT CARD', 44, 156);
   ctx.textAlign = 'right';
   font(ctx, 800, 26);
-  ctx.fillText('BITS Goa Ride', cw - 44, 126);
+  ctx.fillText('Back to BITS Goa', cw - 44, 126);
   ctx.fillStyle = C.marigold;
   font(ctx, 700, 21);
   ctx.fillText('unofficial fan game', cw - 44, 156);

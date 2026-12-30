@@ -35,7 +35,7 @@ try {
         #og p { margin: 30px 0 0; font-weight: 700; font-size: 34px; color: #fff6e2; text-shadow: 0 2px 10px rgba(20,5,0,0.7); }
         #og .fine { position: absolute; left: 64px; bottom: 34px; font-weight: 600; font-size: 19px; color: rgba(255,240,214,0.86); text-shadow: 0 1px 6px rgba(20,5,0,0.8); }
       </style>
-      <div class="col"><h1><span>BITS Goa</span><span>Ride</span></h1><p>Walk your campus again.</p></div>
+      <div class="col"><h1><span>Back to</span><span>BITS Goa</span></h1><p>Walk your campus again.</p></div>
       <div class="fine">Unofficial fan project · plays in the browser · free</div>`;
     document.body.appendChild(o);
   }, VIEW);

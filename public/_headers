@@ -5,3 +5,11 @@
   Access-Control-Allow-Origin: *
 /physics/*
   Access-Control-Allow-Origin: *
+# file names with a hash in them never change
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/voices/*.mp3
+  Cache-Control: public, max-age=31536000, immutable
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

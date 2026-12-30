@@ -23,8 +23,8 @@ export class StartScreen {
   ) {
     const back = game.save.get<boolean>('played', false);
     this.asks = !loadProfile(game);
-    this.el = html(`<section class="bu-start${back ? ' back' : ''}${this.asks ? ' asks' : ''}" aria-label="BITS Goa Ride"><div class="bu-st-col">
-      <div class="bu-st-board"><h1><span>BITS Goa</span> <span>Ride<small class="bu-st-tag">unofficial</small></span></h1></div>
+    this.el = html(`<section class="bu-start${back ? ' back' : ''}${this.asks ? ' asks' : ''}" aria-label="Back to BITS Goa"><div class="bu-st-col">
+      <div class="bu-st-board"><h1><span>Back to</span> <span>BITS Goa<small class="bu-st-tag">unofficial</small></span></h1></div>
       <p class="bu-st-line">${back ? (seen ? `Welcome back! ${total} mein se ${seen} jagah dekh li hain.` : 'Welcome back! Campus wahi hai, bas tum bade ho gaye.') : 'Apne campus mein phir se ghoomo: hostel, mess, LT, lawns, sab wahin hai.'}</p>
       <form class="bu-st-form" novalidate><div class="bu-st-go"><button type="submit" class="bu-btn big" data-go>${icon('play')}${back ? 'Resume' : 'Enter campus'}</button>${this.asks ? '<button type="button" class="bu-btn big alt" data-skip>Skip</button>' : ''}</div></form>
       ${back ? `<details class="bu-st-more"><summary>Show controls</summary><div></div></details>` : '<div class="bu-st-keys"></div>'}

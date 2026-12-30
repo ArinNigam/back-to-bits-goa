@@ -1,6 +1,6 @@
 # Modes: challenges, collectibles, postcards
 
-Everything here was made for BITS Goa Ride. Nothing was downloaded.
+Everything here was made for Back to BITS Goa. Nothing was downloaded.
 
 - **Pictures.** The postcard, the campus card and the medal card are drawn on a canvas at share time (`src/plugins/modes/art.ts`): the tile eave, the stamp, the postmark, the medals and the lanyard are all drawn by code. Type is the system's own (no web fonts). The photo on a postcard is the player's own picture from photo mode; the picture on the campus card is the player's own figure against a plain backdrop.
 - **World.** Beacons, target columns, the pages of notes and the glints are simple instanced shapes made in code (`world.ts`), four draw calls in all.

@@ -158,7 +158,7 @@ function drawFront(ctx: Ctx, d: CardData): void {
   // heading
   ctx.fillStyle = NAVY;
   font(ctx, 800, 66);
-  ctx.fillText('BITS Goa Ride', 48, 84);
+  ctx.fillText('Back to BITS Goa', 48, 84);
   ctx.fillStyle = GREY;
   font(ctx, 600, 27);
   ctx.fillText('Yaadon wala campus card', 50, 122);
@@ -211,7 +211,7 @@ function drawFront(ctx: Ctx, d: CardData): void {
   ctx.textAlign = 'right';
   ctx.fillStyle = '#8e97bb';
   font(ctx, 400, 46);
-  ctx.fillText('student@goa ride', w - 44, 655);
+  ctx.fillText('student@back to goa', w - 44, 655);
 }
 
 function drawBack(ctx: Ctx): void {
@@ -248,7 +248,7 @@ function drawBack(ctx: Ctx): void {
   ctx.fillText('Mil jaaye toh Gaza pe chhod dena.', 48, 474);
   ctx.fillStyle = GREY;
   font(ctx, 600, 24);
-  ctx.fillText('BITS Goa Ride: a souvenir from a fan project.', 48, 520);
+  ctx.fillText('Back to BITS Goa: a souvenir from a fan project.', 48, 520);
   // bars that say nothing: a fixed pattern, the same on every card
   ctx.fillStyle = INK;
   let x = 48;
@@ -271,8 +271,8 @@ function drawStory(ctx: Ctx, d: CardData): void {
   ctx.textAlign = 'center';
   ctx.direction = 'ltr';
   ctx.fillStyle = '#ffeecb';
-  font(ctx, 900, 126);
-  ctx.fillText('BITS Goa Ride', w / 2, 400);
+  font(ctx, 900, 112);
+  ctx.fillText('Back to BITS Goa', w / 2, 400);
   ctx.fillStyle = 'rgba(255,243,218,0.92)';
   font(ctx, 600, 42);
   ctx.fillText('Apne campus mein phir se ghoomo', w / 2, 474);
@@ -421,13 +421,13 @@ export class IdCard implements Modal {
     const blob = this.blob;
     if (!blob) return;
     const format = this.format;
-    const name = `bits-goa-ride-id-${format}.png`;
+    const name = `back-to-bits-goa-id-${format}.png`;
     const tell = (how: 'saved' | 'shared' | 'cancelled') => {
       if (how === 'cancelled') return;
       this.game.events.emitAny('idcard', { how, format });
       if (how === 'saved') this.game.events.emit('toast', { text: 'ID card save ho gaya.', kind: 'info' });
     };
-    if (viaShare) void share(blob, name, 'Mera campus ID card · BITS Goa Ride (unofficial)').then(tell);
+    if (viaShare) void share(blob, name, 'Mera campus ID card · Back to BITS Goa (unofficial)').then(tell);
     else {
       download(blob, name);
       tell('saved');

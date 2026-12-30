@@ -1,4 +1,4 @@
-# BITS Goa Ride: engine guide
+# Back to BITS Goa: engine guide
 
 Read this before writing code. It is the contract between the core and everything built on top of it.
 An unofficial fan game: walk, run and jump around BITS Pilani K K Birla Goa Campus in the browser.

@@ -1,4 +1,4 @@
-# BITS Goa Ride
+# Back to BITS Goa
 
 Walk, run and cycle around the BITS Pilani K K Birla Goa Campus in your browser. You wake up in a hostel room on the A side; the rest is up to you.
 
@@ -9,6 +9,8 @@ Walk, run and cycle around the BITS Pilani K K Birla Goa Campus in your browser.
 | | |
 |---|---|
 | ![Hostel common room](docs/images/common_room.jpg) | ![Main gate](docs/images/gate.jpg) |
+
+**Play it: https://backtobitsgoa.pages.dev** (free, no login, laptop or phone)
 
 ## Run it
 

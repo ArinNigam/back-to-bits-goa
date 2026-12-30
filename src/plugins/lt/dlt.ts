@@ -7,7 +7,7 @@ import * as THREE from 'three';
 import type { Game } from '../../core/game';
 import type { Hero, Marker } from '../../world/hero';
 import type { NpcHandle, NpcService } from '../npc/types';
-import { DLT_LECTURES, DLT_NIGHT, DLT_SHUT, DLT_STUDENTS, DLT_STUDY, DLT_STUDYING } from './lines';
+import { DLT_LECTURES, DLT_NIGHT, DLT_SHUT, DLT_STUDENTS, DLT_STUDY, DLT_STUDYING, PROF_AFTER } from './lines';
 
 export const DLT_MODELS = ['dlt_n', 'dlt_w', 'dlt_e'];
 /** the hall that never closes */
@@ -197,7 +197,7 @@ export function wireDlts(game: Game, begin: (s: Sitting) => void, sitting: () =>
       for (const m of h.blinds) m.userData.nightEmit = Number(m.userData.full) * (on ? 1 : 0);
       if (s === 'class' && h.prof) {
         const p = h.prof;
-        h.here.push(npc.spawn({ x: p.position.x, y: p.position.y, z: p.position.z, heading: p.heading, role: 'prof', name: 'Professor', pose: 'stand', lines: ['Attendance ke baad milo.', 'Any doubts? No? Good, quiz mein dekhte hain.'], place: `dlt${h.name}`, range: 60 }));
+        h.here.push(npc.spawn({ x: p.position.x, y: p.position.y, z: p.position.z, heading: p.heading, role: 'prof', name: 'Professor', pose: 'stand', lines: PROF_AFTER, place: `dlt${h.name}`, range: 60 }));
       }
     }
     // a few at a time, so filling a hall never costs a frame

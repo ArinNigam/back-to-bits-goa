@@ -3,6 +3,7 @@
 export const WAKE_LINE = 'Uth ja bhai, 9 baj gaye. Tut hai.';
 export const WAKE_WHO = 'Wingie';
 export const WAKE_HINT = 'Darwaze ke paas E dabao. Seedhiyan dono side wings ke beech mein hain.';
+export const WAKE_HINT_TOUCH = 'Darwaze ke paas yellow button dabao. Seedhiyan dono side wings ke beech mein hain.';
 
 export const STUDY = [
   'Aadha ghanta ghot liya. Compre ab bhi door hai.',

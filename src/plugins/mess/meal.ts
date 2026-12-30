@@ -563,7 +563,7 @@ export class Mess implements System {
     const main = this.taken[0]?.[1].name ?? '';
     this.game.events.emitAny('mess', { place: h.place, phase, meal: this.mealId, dishes: this.taken.map((q) => q[1].name) });
     if (phase === 'plate') this.friendSay(['Meri bhi plate utha le!', 'Tu line mein lag, main seat {rokta|rokti} hoon.', 'Aaj kya hai? Bas dal na ho.']);
-    if (phase === 'eat' && main) setTimeout(() => this.phase === 'eat' && this.friendSay([`${main} kaisa hai?`, `Thoda ${main} dena.`, 'Ek bite, bas ek.', 'Isse accha toh ghar ka Maggi hai. Kha le.']), 2600);
+    if (phase === 'eat' && main) setTimeout(() => this.phase === 'eat' && this.friendSay(['Kaisa hai aaj ka?', 'Thoda mujhe bhi dena.', 'Ek bite, bas ek.', 'Isse accha toh ghar ka Maggi hai. Kha le.']), 2600);
     if (phase === 'done') this.friendSay(['Chal, ab chai.', 'Itna kha liya, ab Lib nahi, seedha bed.']);
   }
 

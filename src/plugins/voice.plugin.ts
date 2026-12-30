@@ -15,7 +15,7 @@
 import type { Game, System } from '../core/game';
 import { gendered, sexOfLine } from '../core/gender';
 import { bytes, json } from '../core/net';
-import { type Body, clipKey, KEY_LENGTH, sexOfTitle, sexOfVoice, spoken, type Voice, voiceFor } from './voice/cast';
+import { type Body, clipKey, KEY_LENGTH, parts, sexOfTitle, sexOfVoice, spoken, type Voice, voiceFor } from './voice/cast';
 
 export const order = 12; // after the audio, before the UI announces the saved settings
 
@@ -142,7 +142,9 @@ class Voices implements System {
     if (s.text.includes('{') && woman !== (sex === 'f')) return null;
     const text = gendered(s.text, woman);
     if ((sexOfLine(text) ?? sex) !== sex) return null;
-    return { voice, text, key: clipKey(voice, text), body };
+    // a text put together at run time has no clip of its own: then its fixed sentence is spoken
+    const key = parts(text).map((t) => clipKey(voice, t)).find((k) => this.keys?.has(k)) ?? clipKey(voice, text);
+    return { voice, text, key, body };
   }
 
   /** Is this said to the player, by somebody he is talking to? (see the top of the file) */

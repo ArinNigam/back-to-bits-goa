@@ -226,7 +226,7 @@ try {
         ['a woman where the name says bhaiya', c('Gaza wale bhaiya', 'Garam hai.', { name: 'Didi', role: 'shopkeeper', woman: true }), null],
         ['a woman with a man\'s words', c('Rhea', 'Main aa raha hoon.'), null],
         ['a name nobody knows', c('Xyz', 'Garam hai.'), null],
-        ['professor', c('Professor', 'Quiz kal hai.', { role: 'prof' }), null],
+        ['professor', c('Professor', 'Quiz kal hai.', { role: 'prof' }), 'guard_man'],
         ['dog', c('Doggo', 'Bhow!'), null],
       ].map(([n, is, want]) => ({ n, is, want }));
     });
@@ -346,7 +346,7 @@ try {
           overheard += heard.length;
         }
       }
-      return { lines: [...out].filter(([, t]) => t), silent: [...out].filter(([, t]) => !t).map(([w]) => w), men, overheard, posts: crowd.posts.filter((p) => p.role !== 'student' && p.role !== 'professor').map((p) => ({ is: p.role, place: p.place ?? 'main_gate', role: /auto_driver|delivery/.test(p.role) ? p.role : crowd.postRole(p.role) })) };
+      return { lines: [...out].filter(([, t]) => t), silent: [...out].filter(([, t]) => !t).map(([w]) => w), men, overheard, posts: crowd.posts.filter((p) => p.role !== 'student').map((p) => ({ is: p.role, place: p.place ?? 'main_gate', role: /auto_driver|delivery/.test(p.role) ? p.role : crowd.postRole(p.role) })) };
     });
     const listed = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/voices/lines.json'), 'utf8')).map((l) => l.key));
     const missing = said.lines.filter(([k]) => !listed.has(k)).map(([, t]) => t);

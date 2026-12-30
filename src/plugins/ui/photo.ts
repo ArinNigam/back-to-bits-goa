@@ -12,7 +12,7 @@ const FILTERS = [
   { id: 'digicam', label: 'Digicam 2010', css: 'contrast(1.28) saturate(1.3) brightness(1.06)' },
   { id: 'bw', label: 'Black & white', css: 'grayscale(1) contrast(1.18)' },
 ];
-const CREDIT = 'BITS Goa Ride · unofficial';
+const CREDIT = 'Back to BITS Goa · unofficial';
 const LEASH = 45;
 
 type M = number[]; // 3 x 4 colour matrix
@@ -381,7 +381,7 @@ export class PhotoMode implements Modal {
 
   private fileName(): string {
     const p = this.game.places.current?.id ?? 'campus';
-    return `bits-goa-ride-${p}-${clock12(this.game.env.hours).replace(/[: ]/g, '').toLowerCase()}.png`;
+    return `back-to-bits-goa-${p}-${clock12(this.game.env.hours).replace(/[: ]/g, '').toLowerCase()}.png`;
   }
   private file(): File | null {
     return this.lastBlob ? new File([this.lastBlob], this.fileName(), { type: 'image/png' }) : null;
@@ -396,7 +396,7 @@ export class PhotoMode implements Modal {
     const file = this.file();
     if (!file) return;
     try {
-      await navigator.share({ files: [file], text: 'BITS Goa Ride (unofficial)' });
+      await navigator.share({ files: [file], text: 'Back to BITS Goa (unofficial)' });
     } catch {
       /* the share sheet was dismissed */
     }

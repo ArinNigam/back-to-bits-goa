@@ -1,4 +1,4 @@
-# BITS Goa Ride credits
+# Back to BITS Goa credits
 
 Unofficial fan project, not affiliated with or endorsed by BITS Pilani. Place and shop names are used only to identify real places. No logos or crest are reproduced.
 

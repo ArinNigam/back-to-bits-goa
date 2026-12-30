@@ -1,6 +1,6 @@
 # Wingmates
 
-The phone frame, campus sunset, contact portraits, handset, friends and chat icons are original SVG and CSS for BITS Goa Ride. The other controls use the game's existing UI icons. The five fictional contacts, outfits and dialogue build on the game's own lines.json and NPC models. Status messages, group chat and new reactions are original writing. No external assets or personal data.
+The phone frame, campus sunset, contact portraits, handset, friends and chat icons are original SVG and CSS for Back to BITS Goa. The other controls use the game's existing UI icons. The five fictional contacts, outfits and dialogue build on the game's own lines.json and NPC models. Status messages, group chat and new reactions are original writing. No external assets or personal data.
 
 The plugin uses the existing NPC and nav services. The phone uses core input capture and remains usable when the UI plugin is filtered out. Active contact IDs live in sessionStorage for this tab. A reload calls the group back to the current location. Chat messages are scripted by campus time.
 
