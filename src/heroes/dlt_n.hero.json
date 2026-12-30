@@ -1,0 +1,17 @@
+{
+  "id": "dlt_n",
+  "glb": "models/dlt_n.glb",
+  "x": 474.6,
+  "z": -141.66,
+  "angle": 16.2,
+  "y": 67.25,
+  "replaces": [
+    "w1502383554",
+    "w1257355130"
+  ],
+  "interiorDistance": 2,
+  "detailDistance": 120,
+  "vars": {
+    "name": "DLT-5 and DLT-6"
+  }
+}

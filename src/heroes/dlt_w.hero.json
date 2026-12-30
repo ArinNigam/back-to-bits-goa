@@ -1,0 +1,17 @@
+{
+  "id": "dlt_w",
+  "glb": "models/dlt_w.glb",
+  "x": 420.24,
+  "z": -125.87,
+  "angle": 196.2,
+  "y": 69.2,
+  "replaces": [
+    "w1257355121",
+    "w1502383556"
+  ],
+  "interiorDistance": 2,
+  "detailDistance": 120,
+  "vars": {
+    "name": "DLT-10 and DLT-9"
+  }
+}
