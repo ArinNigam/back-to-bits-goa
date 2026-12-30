@@ -4,7 +4,7 @@
 // Offered to other plugins:
 //   events  marker { id, position: {x, z} (live) or x, z, label?, color? }  shows a dot on both maps
 //           marker { id, remove: true }                                     takes it away
-//           settings { volume, muted }                                      sent on start and on change
+//           settings { volume, muted, voices }                              sent on start and on change
 //           idcard { how: 'saved' | 'shared', format }                      the souvenir ID card left the game
 //           start { returning }                                             the player pressed start (a user gesture)
 //   service 'ui'  open(id), close(), addModal(m), addMarker(m), removeMarker(id), cost (ms per frame, averaged)

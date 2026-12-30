@@ -106,6 +106,10 @@ export class Mixer {
   readonly effects: GainNode;
   readonly music: GainNode;
   readonly interface: GainNode;
+  /** the spoken lines (voice.plugin.ts), dry: no reverb tail may run into the next line */
+  readonly speech: GainNode;
+  /** ambience, gameplay loops and music together: this is what dips under a voice */
+  readonly bed: GainNode;
   readonly outside: BiquadFilterNode;
   readonly room: GainNode;
   readonly hall: GainNode;
@@ -129,13 +133,15 @@ export class Mixer {
     this.output = new WaveShaperNode(c, { curve: new Float32Array([-.94,-.85,-.75,-.625,-.5,-.375,-.25,-.125,0,.125,.25,.375,.5,.625,.75,.85,.94]) });
     limiter.connect(this.output).connect(c.destination);
     this.master = bus(c, limiter, 0);
-    this.ambience = bus(c, this.master);
+    this.speech = bus(c, this.master);
+    this.bed = bus(c, this.master);
+    this.ambience = bus(c, this.bed);
     this.outside = new BiquadFilterNode(c, { type: 'lowpass', frequency: 13400, Q: -3 });
     this.outside.connect(this.ambience);
     this.effects = bus(c, this.master);
-    this.voices = bus(c, this.master);
+    this.voices = bus(c, this.bed);
     this.interface = bus(c, this.master);
-    this.music = bus(c, this.master, 0);
+    this.music = bus(c, this.bed, 0);
     const reverb = (key: string) => {
       const send = bus(c, this.master, 0);
       void bank.ready.then(() => {
@@ -165,6 +171,9 @@ export class Mixer {
       this.gameplay.clear();
     }
   }
+
+  /** Somebody speaks: everything in the background steps back a little, and returns slowly. */
+  duck(on: boolean) { glide(this.context, this.bed.gain, on ? .5 : 1, on ? .07 : .35); }
 
   interior(factor: number, large: boolean) {
     if (Math.abs(factor - this.inside) < .01 && this.large === large) return;

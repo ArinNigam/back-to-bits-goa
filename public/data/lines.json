@@ -81,7 +81,7 @@
    "Raat ko campus alag hi lagta hai.",
    "10:30 ho gaya. In-time ke baad bas campus ke andar ghoom.",
    "Aaj raat padhna hai. Pehle chai.",
-   "Gaja chalein? Bhookh lag rahi hai.",
+   "Gaza chalein? Bhookh lag rahi hai.",
    "Movie night hai common room mein.",
    "Night canteen gyarah baje khulega. Tab tak ruk.",
    "ANC, CNC ya DNC? Vote kar, bhookh lagi hai.",
@@ -276,7 +276,7 @@
    "A-Mess ke paas mil. Haan, Gajalakshmi ki taraf.",
    "Mess ka menu dekha? Chal, bahar milte hain.",
    "Cheese palti pav bol de, do plate.",
-   "Raat ko bhookh lage toh raasta ek hi hai: Gaja.",
+   "Raat ko bhookh lage toh raasta ek hi hai: Gaza.",
    "Bhurjee pav ke bina din poora nahi hota.",
    "Bhaiya, ek chai aur. Khata mein likh lo."
   ],
@@ -639,7 +639,7 @@
   "...PS station mil gaya use, Bangalore.",
   "...lib mein AC ke neeche wali seat meri hai.",
   "...Waves mein kaun aa raha hai is baar?",
-  "...raat ko Gaja pe milte hain.",
+  "...raat ko Gaza pe milte hain.",
   "...tut test tha aaj? Kisi ne bataya nahi!",
   "...phoda usne, full marks.",
   "...ek chakkar aur, phir so jayenge.",
@@ -762,7 +762,7 @@
     "Dheere bol, shh pad jayega."
    ],
    "gaza": [
-    "Gaja! Cheese palti pav bol de mere liye bhi.",
+    "Gaza! Cheese palti pav bol de mere liye bhi.",
     "Raat ke do baje yahin milte the, yaad hai?"
    ],
    "central_lawns": [
@@ -831,7 +831,7 @@
   "suggestions": [
    {
     "place": "gaza",
-    "text": "Chal Gaja chalte hain. Cheese palti pav!",
+    "text": "Chal Gaza chalte hain. Cheese palti pav!",
     "from": 17,
     "to": 27
    },

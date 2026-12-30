@@ -76,6 +76,10 @@ export default function install(g: Game) {
     get context() { return context ?? null; },
     get master() { return mixer?.master; },
     get output() { return mixer?.output; },
+    /** where the spoken lines go in, and what dips under them */
+    get speech() { return mixer?.speech; },
+    get bed() { return mixer?.bed; },
+    duck: (on: boolean) => mixer?.duck(on),
     get ready() { return bank?.complete ?? false; },
     get bytes() { return bank?.bytes ?? 0; },
     get voices() { return mixer?.count ?? 0; },

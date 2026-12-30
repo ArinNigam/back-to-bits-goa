@@ -1263,13 +1263,15 @@ try {
         await new Promise((res) => setTimeout(res, 2500));
         out.standing = await sample(6);
         // the cycles' own share of the picture
+        // (sampled again right before: buildings are still being joined into fewer meshes during the first seconds)
         const mine = cy.fleet.group;
+        const withThem = await sample(2);
         mine.visible = false;
         await new Promise((res) => setTimeout(res, 300));
         const without = await sample(2);
         mine.visible = true;
-        out.cycleCalls = out.standing.calls - without.calls;
-        out.cycleTris = out.standing.tris - without.tris;
+        out.cycleCalls = withThem.calls - without.calls;
+        out.cycleTris = withThem.tris - without.tris;
         out.shown = cy.fleet.visible;
         // down the main road from the gate, flat out
         const down = T.road(179).slice(1).concat(T.road(189).slice(1));

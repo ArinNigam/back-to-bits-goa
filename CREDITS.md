@@ -14,6 +14,10 @@ The [campus tour](https://www.bits-goa.ac.in/bits-goa-campus/index.htm), referen
 
 The skeleton and the five animation clips (idle, walk, run, agree, head shake) in [public/models/rig.glb](public/models/rig.glb) come from **Xbot**, the sample character distributed with the [three.js examples](https://github.com/mrdoob/three.js/blob/dev/examples/models/gltf/Xbot.glb), originally from [Adobe Mixamo](https://www.mixamo.com/). It is not in this repository: `tools/get_rig.mjs` fetches it. `tools/strip_rig.mjs` cuts it down to the bones and clips the game uses. The mannequin's body is not shipped or shown: every person in the game is a body generated in code (`src/player/body.ts`). **Xbot is not CC0.** The three.js software licence does not grant a separate licence to the character. See [Adobe’s Mixamo FAQ](https://helpx.adobe.com/creative-cloud/faq/mixamo-faq.html) for usage terms.
 
+## Voices
+
+**Voices are AI-generated.** The spoken lines in `public/voices/` were made with OpenAI's Sound tool in Codex, from voices described in words. No real person's voice was recorded or imitated. How they are made: [tools/voices](tools/voices/README.md).
+
 ## Software
 
 | Package | Installed version | Use | Licence |

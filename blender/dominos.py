@@ -139,7 +139,7 @@ b.marker('dish', 'dominos_window', (-6.7, Y0 - 0.22, F + 1.01), facing(-90), joi
 b.npc('counter', (CX - 0.95, 0.9, F), look=0, role='shopkeeper', pose='counter', joint='dominos', line='Regular, medium ya large?')
 b.npc('window', (-6.9, Y0 + 0.5, F), look=-90, role='shopkeeper', pose='counter', joint='dominos', line='Takeaway? Yahin se le lo.')
 b.npc('cook', (-7.45, 2.2, F), look=180, role='cook', pose='counter', joint='dominos', line='Oven mein gaya, bas aa raha hai.')
-b.npc('wait1', (CX + 1.2, -0.2, F), look=170, role='student', pose='stand', joint='dominos', line='Juniors ko campus mein hi pizza mil gaya, humne toh Gaja se kaam chalaya.')
+b.npc('wait1', (CX + 1.2, -0.2, F), look=170, role='student', pose='stand', joint='dominos', line='Juniors ko campus mein hi pizza mil gaya, humne toh Gaza se kaam chalaya.')
 b.npc('eat1', (4.0 - 0.78, 2.9, F + 0.46), look=0, role='student', pose='sit', joint='dominos', line='Aakhri slice kiska? Mera. Mera hi hai.')
 b.npc('eat2', (4.0 + 0.78, 2.9, F + 0.46), look=180, role='student', pose='sit', joint='dominos', line='Oregano extra le lena, wing mein kaam aayega.')
 b.npc('eat3', (3.4 - 0.8, -3.97, F + 0.44), look=0, role='student', pose='sit', joint='dominos', line='NAB ka lab khatam, ab pizza.')

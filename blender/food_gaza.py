@@ -1,4 +1,4 @@
-"""Shree Gajalaxmi Snacks ("Gaza" / "Gaja"): the little sheet-roofed shed beside the A-side covered walkway.
+"""Shree Gajalaxmi Snacks ("Gaza"): the little sheet-roofed shed beside the A-side covered walkway.
 
     caffeinate -dimsu /Applications/Blender.app/Contents/MacOS/Blender -b --python blender/food_gaza.py
 
@@ -149,11 +149,11 @@ shutter(b, 'gaza', [(OPEN0, -0.03, OPEN1, -0.03, SILL + 0.012, HEAD)], col='#8E9
 b.order('gaza', (-0.2, -0.75, F + 0.9), (-0.25, -0.24, SILL + 0.02), -90)
 b.npc('cook', (0.45, 0.85, F), look=-90, role='cook', pose='counter', joint='gaza', line='Bolo bhai, cheese palti ya bhurjee?')
 b.npc('counter', (-0.7, 0.85, F), look=-90, role='shopkeeper', pose='counter', joint='gaza', line='Chhutta dena bhaiya!')
-b.npc('wait1', (0.35, -1.45, F), look=90, role='student', pose='stand', joint='gaza', line='Mess mein kya bana hai? Chhodo, Gaja chalte hain.')
+b.npc('wait1', (0.35, -1.45, F), look=90, role='student', pose='stand', joint='gaza', line='Mess mein kya bana hai? Chhodo, Gaza chalte hain.')
 b.npc('wait2', (1.15, -1.75, F), look=100, role='student', pose='stand', joint='gaza', line='Bhaiya ek butter cheese aloo... aur ek french toast bhi.')
-b.npc('sit1', (tx - 0.8, ty, GND(tx - 0.8, ty) + 0.44), look=0, role='student', pose='sit', joint='gaza', line='3 AM, pet khaali, raasta ek hi: A side wala Gaja.')
+b.npc('sit1', (tx - 0.8, ty, GND(tx - 0.8, ty) + 0.44), look=0, role='student', pose='sit', joint='gaza', line='3 AM, pet khaali, raasta ek hi: A side wala Gaza.')
 b.marker('entrance', 'gaza', (0.2, -4.6, S.at(0.2, -4.6)), facing(90), place='gaza')
-b.zone('porch', (-3.0, -3.6, F - 0.1), (3.0, 0.1, F + 3.0), cam=4, indoor=0.6, label='Gaja: Shree Gajalaxmi Snacks', place='gaza')
+b.zone('porch', (-3.0, -3.6, F - 0.1), (3.0, 0.1, F + 3.0), cam=4, indoor=0.6, label='Gaza: Shree Gajalaxmi Snacks', place='gaza')
 b.light('porch', (0, -1.7, F + 2.3), '#FFC27A', 16, 11)
 b.light('kitchen', (-0.4, 0.9, F + 2.3), '#FFE2B0', 10, 7)
 b.marker('sound', 'tawa', (0.6, 0.2, F + 1.1), kind='kitchen', radius=9.0)

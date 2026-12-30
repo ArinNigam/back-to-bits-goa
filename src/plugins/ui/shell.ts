@@ -30,6 +30,8 @@ export interface Marker {
 export interface Settings {
   volume: number;
   muted: boolean;
+  /** spoken lines (voice.plugin.ts) */
+  voices: boolean;
   sensitivity: number;
 }
 
@@ -56,7 +58,7 @@ export class Shell {
     readonly game: Game,
     readonly root: HTMLElement,
   ) {
-    this.settings = { volume: 0.8, muted: false, sensitivity: 1, ...game.save.get<Partial<Settings>>('settings', {}) };
+    this.settings = { volume: 0.8, muted: false, voices: true, sensitivity: 1, ...game.save.get<Partial<Settings>>('settings', {}) };
     game.input.sensitivity = 0.0024 * this.settings.sensitivity;
     root.addEventListener('keydown', (e) => this.onKey(e));
     // the core also cancels the release of Space, which would stop a focused button from firing.
@@ -170,7 +172,7 @@ export class Shell {
   }
 
   announce(): void {
-    this.game.events.emitAny('settings', { volume: this.settings.volume, muted: this.settings.muted });
+    this.game.events.emitAny('settings', { volume: this.settings.volume, muted: this.settings.muted, voices: this.settings.voices });
   }
 
   /** a phone plugin is installed, so the phone button has something to open */

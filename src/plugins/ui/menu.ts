@@ -98,13 +98,14 @@ export class PauseMenu implements Modal {
         <div class="bu-set"><span>Time<output data-o="time"></output></span><div><input type="range" data-s="time" min="0" max="23.9" step="0.1" aria-label="Time" />${seg('time', TIMES.map(([l, h]) => [String(h), l]))}</div></div>
         <div class="bu-set"><span>Weather</span><div>${seg('weather', [['auto', 'Auto'], ...Object.entries(WEATHER_OPTIONS)])}</div></div>
         <div class="bu-set"><span>Volume<output data-o="volume"></output></span><div class="bu-line"><button type="button" class="bu-x" data-mute aria-label="Mute or unmute"></button><input type="range" data-s="volume" min="0" max="1" step="0.05" aria-label="Volume" /></div></div>
+        <div class="bu-set"><span>Voices<small>Voices are AI-generated.</small></span><div>${seg('voices', [['on', 'On'], ['off', 'Off']])}</div></div>
         <div class="bu-set"><span>Camera speed<output data-o="sensitivity"></output></span><div><input type="range" data-s="sensitivity" min="0.3" max="2.5" step="0.1" aria-label="Camera speed" /></div></div>
         <div class="bu-set"><span>Graphics<small>Changes reload the page</small></span><div>${seg('quality', ALL_TIERS.map((t) => [t, TIER[t]]))}</div></div>
         <div class="bu-set" data-count><span>Visitor count<small></small></span><div><button type="button" class="bu-nocount" role="switch" data-nocount aria-checked="false">Don't count me</button></div></div>
         <div class="bu-set"><span>More</span><div class="bu-line"><button type="button" class="bu-btn alt" data-full>${icon('full')}Fullscreen</button><button type="button" class="bu-btn alt" data-reset>Reset progress</button></div></div></div>
       <div class="bu-page" data-page="controls" hidden></div>
       <div class="bu-page bu-cred" data-page="credits" hidden><p><b>${DISCLAIMER}</b> Made for alumni to revisit campus. All characters and dialogue are fictional.</p>
-        <p>Map: © OpenStreetMap contributors, ODbL.</p><p>3D: three.js. Physics: Rapier. Character and motion: Mixamo X Bot.</p><p>We made the buildings, icons and interface by hand. See CREDITS for the full list.</p>${LINKS}</div></div></section>`);
+        <p>Map: © OpenStreetMap contributors, ODbL.</p><p>3D: three.js. Physics: Rapier. Character and motion: Mixamo X Bot.</p><p>Voices are AI-generated.</p><p>We made the buildings, icons and interface by hand. See CREDITS for the full list.</p>${LINKS}</div></div></section>`);
     this.el.addEventListener('click', (e) => this.click(e));
     this.el.addEventListener('input', (e) => {
       const t = e.target as HTMLInputElement;
@@ -159,6 +160,7 @@ export class PauseMenu implements Modal {
     press('time', (v) => Math.abs(Number(v) - g.env.hours) < 0.06);
     press('weather', (v) => (this.autoSky ? v === 'auto' : v === g.env.weather));
     press('quality', (v) => v === g.quality.tier);
+    press('voices', (v) => (v === 'on') === s.voices);
     const v = g.service<Visitors>('visitors');
     $(this.el, '[data-count]').hidden = !v;
     if (v) {
@@ -220,6 +222,9 @@ export class PauseMenu implements Modal {
           g.env.setWeather(d.v as WeatherKind, true);
           g.env.update(0); // the world is paused: let the new sky show behind the menu
         }
+      } else if (name === 'voices') {
+        sh.settings.voices = d.v === 'on';
+        sh.saveSettings();
       } else if (name === 'quality' && d.v !== g.quality.tier) {
         // quality.ts reads the plain string, so it must not go through save.set (which writes JSON)
         saveTier(d.v as Tier);
