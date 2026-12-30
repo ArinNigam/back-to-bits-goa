@@ -21,6 +21,8 @@ import { loadGLTF } from '../player/avatar';
 import { json } from '../core/net';
 import { RAPIER, WORLD_GROUPS } from '../physics/physics';
 import { applyMaterialConvention } from './detail';
+import { Merged } from './merged';
+import { FarGround } from './ground_one';
 
 export interface HeroCopy {
   id: string;
@@ -132,6 +134,8 @@ const UP = new THREE.Vector3(0, 1, 0);
 const COPY_SHADOW_KEEP = 110;
 /** railings, grills and the like on copies are only drawn this close */
 const COPY_DETAIL_DISTANCE = 130;
+/** a landmark further than this from the camera has nothing moving that could be seen */
+const ASLEEP = 150;
 
 function underPrefix(o: THREE.Object3D, prefixes: string[], stop: THREE.Object3D): boolean {
   let n: THREE.Object3D | null = o;
@@ -158,9 +162,15 @@ export class Hero {
   /** per instanced mesh: its matrix inside the model, and whether it is small detail (DET_) */
   copyRel: THREE.Matrix4[] = [];
   copyDetail: boolean[] = [];
+  /** the merged forms of the copies (merged.ts), drawn at the same places */
+  copyMerged: THREE.InstancedMesh[] = [];
   /** which copies are drawn right now (bit per copy): all meshes, and the detail meshes */
   copyMask = -1;
   copyDetailMask = -1;
+  /** how simply each copy is drawn at its distance (merged.ts) */
+  copyLevel: number[] = [];
+  /** how many of them are near enough to matter for shadows */
+  copyNear = -1;
   interiorVisible = true;
   detailVisible = true;
 
@@ -221,6 +231,10 @@ export class Heroes implements System {
   specs: HeroSpec[] = [];
   readonly loaded = new Map<string, Hero>();
   readonly group = new THREE.Group();
+  /** draws each building with one call per kind instead of one per mesh (merged.ts); `?merge=0` turns it off */
+  readonly merged: Merged;
+  /** the far ground in one draw call, on phones (ground_one.ts) */
+  ground: FarGround | null = null;
   /** ids of the GLBs that exist on the server (filled by probe()) */
   readonly available = new Set<string>();
   private waiters = new Map<string, ((h: Hero | null) => void)[]>();
@@ -252,6 +266,21 @@ export class Heroes implements System {
   constructor(private game: Game) {
     this.group.name = 'heroes';
     game.scene.add(this.group);
+    // three.js works out the world matrix of every object below a parent that updates itself, and the scene always
+    // does: thousands of multiplications a frame for buildings that never move. Here only what changed is worked
+    // out (doors, fans, whatever a plugin adds or moves), and everything once in a while, in case something was
+    // moved without saying so. Landmarks far from the camera ("asleep") are looked at only then.
+    const group = this.group;
+    let count = -1;
+    let frame = 0;
+    group.matrixAutoUpdate = false;
+    group.updateMatrixWorld = () => {
+      const all = group.children.length !== count || ++frame % 30 === 0;
+      count = group.children.length;
+      for (const o of group.children) if (all || !o.userData.asleep) o.updateMatrixWorld(all);
+    };
+    this.merged = new Merged(game);
+    this.merged.enabled = game.url.get('merge') !== '0';
     // a fixed number of lights from the start: changing the light count later would recompile every shader
     const n = { low: 0, medium: 2, high: 4, ultra: 6 }[game.quality.tier] ?? 2;
     for (let i = 0; i < n; i++) {
@@ -503,6 +532,8 @@ export class Heroes implements System {
       this.planned.delete(spec.id);
       this.settle(spec.id, hero);
       this.game.events.emit('heroLoaded', { id: spec.id });
+      this.merged.add(hero);
+      if (hero.interiorVisible) this.merged.wantInterior(hero);
       return hero;
     } catch (err) {
       console.error(`[hero] ${spec.id} failed`, err);
@@ -889,6 +920,7 @@ export class Heroes implements System {
       }
       d.target = d.maxAngle * dir;
     }
+    this.merged.wake(d.node);
     this.game.events.emit('door', { id: d.id, open });
   }
 
@@ -927,9 +959,13 @@ export class Heroes implements System {
    * their small detail only when close. Rewrites the instance list when that set changes, not every frame.
    */
   private cullCopies(h: Hero, cam: THREE.Vector3): void {
-    const detail = Math.min(h.spec.detailDistance ?? 170, COPY_DETAIL_DISTANCE);
+    const detail = Math.min(h.spec.detailDistance ?? 170, COPY_DETAIL_DISTANCE) * this.game.quality.nearScale;
     let mask = 0;
     let dmask = 0;
+    let turned = false;
+    // those near enough to throw a shadow into view come first in the lists: the shadow pass draws only them
+    const near: number[] = [];
+    const rest: number[] = [];
     for (let j = 0; j < h.copySpheres.length; j++) {
       const sp = h.copySpheres[j];
       const d = cam.distanceTo(sp.center) - sp.radius;
@@ -938,9 +974,17 @@ export class Heroes implements System {
       if (d < COPY_SHADOW_KEEP || this.frustum.intersectsSphere(_sphere)) {
         mask |= 1 << j;
         if (d < detail) dmask |= 1 << j;
+        (d < COPY_SHADOW_KEEP ? near : rest).push(j);
+        const level = this.merged.levelAt(d, h.copyLevel[j] ?? 0);
+        if (level !== h.copyLevel[j]) {
+          h.copyLevel[j] = level;
+          turned = true;
+        }
       }
     }
-    if (mask === h.copyMask && dmask === h.copyDetailMask) return;
+    if (near.length !== h.copyNear) turned = true;
+    if (mask === h.copyMask && dmask === h.copyDetailMask && !turned) return;
+    h.copyNear = near.length;
     h.copyMask = mask;
     h.copyDetailMask = dmask;
     for (let k = 0; k < h.instanced.length; k++) {
@@ -954,12 +998,24 @@ export class Heroes implements System {
       im.visible = n > 0;
       im.instanceMatrix.needsUpdate = true;
     }
+    for (const im of h.copyMerged) {
+      const want = im.userData.detail ? dmask : mask;
+      let n = 0;
+      for (const list of [near, rest]) {
+        for (const j of list) if (want & (1 << j) && h.copyLevel[j] === im.userData.level) im.setMatrixAt(n++, h.copyMats[j]);
+        if (list === near) im.userData.near = n;
+      }
+      im.count = n;
+      im.visible = n > 0;
+      im.instanceMatrix.needsUpdate = true;
+    }
   }
 
   update(dt: number): void {
     const g = this.game;
     const cam = g.camera.position;
     for (const s of this.spinners) s.node.rotateY(s.speed * dt);
+    this.merged.update(dt);
 
     // copies: per-copy culling (the camera matrices are those of the last frame, hence the margin in cullCopies)
     this.frustum.setFromProjectionMatrix(_m.multiplyMatrices(g.camera.projectionMatrix, g.camera.matrixWorldInverse));
@@ -995,12 +1051,16 @@ export class Heroes implements System {
 
     for (const h of this.loaded.values()) {
       const d = Math.max(0, cam.distanceTo(h.centre) - h.radius);
-      const showInt = d < (h.spec.interiorDistance ?? 45);
+      h.root.userData.asleep = d > ASLEEP;
+      const near = g.quality.nearScale;
+      const inner = h.spec.interiorDistance ?? 45;
+      const showInt = d < Math.max(Math.min(inner, 8), inner * near);
       if (showInt !== h.interiorVisible) {
         h.interiorVisible = showInt;
+        if (showInt) this.merged.wantInterior(h);
         for (const o of h.interiors) o.visible = showInt;
       }
-      const showDet = d < (h.spec.detailDistance ?? 170);
+      const showDet = d < (h.spec.detailDistance ?? 170) * near;
       if (showDet !== h.detailVisible) {
         h.detailVisible = showDet;
         for (const o of h.details) o.visible = showDet;
@@ -1036,6 +1096,20 @@ export class Heroes implements System {
         light.intensity = n.l.power * (n.l.always ? Math.max(dark, 0.35) : dark);
       });
     }
+  }
+
+  /** After the camera has moved: the far ground in view. */
+  lateUpdate(): void {
+    if (!this.game.quality.phone || !this.game.terrain) return;
+    if (!this.ground) {
+      this.ground = new FarGround(this.game);
+      this.ground.enabled = this.game.url.get('ground') !== '0';
+    }
+    this.ground.update();
+  }
+
+  pausedUpdate(): void {
+    this.lateUpdate();
   }
 
   private enterZone(z: Zone | null): void {

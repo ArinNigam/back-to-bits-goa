@@ -1,0 +1,7 @@
+# Cloudflare Pages: the page may live on another host and fetch the big files from here (VITE_FILES_URL)
+/models/*
+  Access-Control-Allow-Origin: *
+/data/*
+  Access-Control-Allow-Origin: *
+/physics/*
+  Access-Control-Allow-Origin: *

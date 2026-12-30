@@ -2507,6 +2507,10 @@ body.bu-cine.bu-istouch .bu-subs {
     right: calc(var(--gap) + var(--sr));
     align-items: flex-start;
   }
+  /* on the lowest screens the two lines just fit above the middle of the view */
+  .bu-istouch #ui .toast.bu-postcard {
+    padding: 3px 12px;
+  }
   /* an open objective or a running challenge needs the space under the top row */
   body.bu-istouch.bu-istouch.md-run #ui > .toasts.toasts {
     top: calc(var(--band) + 56px);
@@ -2572,4 +2576,430 @@ body.bu-cine.bu-istouch .bu-subs {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ============================================================================================
+   ID CARD: the first name and batch on the title, the card that turns over once, its screen, and
+   where it stays (pause menu, album). ui/idcard.ts */
+.bu-who {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 10px 12px;
+  max-width: 470px;
+}
+.bu-who label > span {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+/* 16 px or more: below that an iPhone zooms into the page when the field is touched */
+.bu .bu-who input,
+.bu .bu-who select {
+  width: 100%;
+  height: 48px;
+  margin: 0;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  font: 700 17px/1.2 var(--ui-font);
+  color: var(--ink);
+  background: #fffaf0;
+  box-shadow: inset 0 0 0 2px rgba(143, 61, 38, 0.35);
+  pointer-events: auto;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.bu .bu-who select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 32px;
+  text-overflow: ellipsis;
+  background: #fffaf0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%232c1a12' stroke-width='2'/%3E%3C/svg%3E") right 12px center / 12px 8px no-repeat;
+}
+.bu-who-note {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.bu .bu-nocount {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 28px;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  vertical-align: middle;
+}
+.bu-nocount::before {
+  content: '';
+  width: 26px;
+  height: 15px;
+  border-radius: 8px;
+  background: radial-gradient(circle at 7.5px 50%, #fff 0 5px, transparent 5.5px), rgba(120, 100, 90, 0.75);
+}
+.bu-nocount[aria-checked='true']::before {
+  background: radial-gradient(circle at 18.5px 50%, #fff 0 5px, transparent 5.5px), #23805a;
+}
+.bu-set .bu-nocount {
+  min-height: 44px;
+  font-size: 14px;
+  text-decoration: none;
+}
+.bu-st-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  max-width: 470px;
+}
+.bu-st-go {
+  display: flex;
+  gap: 12px;
+}
+.bu-start .bu-st-go [data-go] {
+  flex: 0 1 auto;
+}
+.bu-start.asks .bu-st-go [data-go] {
+  flex: 1;
+}
+.bu-start .bu-st-go [data-skip] {
+  flex: none;
+  width: auto;
+  padding: 12px 24px !important;
+}
+.bu-start.asks .bu-st-line {
+  margin-bottom: 16px;
+}
+
+/* the card right after the title: in, over, and away */
+.bu-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 19;
+  display: grid;
+  place-items: center;
+  padding-bottom: 8vh;
+  perspective: 1400px;
+  pointer-events: none;
+}
+.bu[data-modal]:not([data-modal='']) .bu-flash {
+  display: none;
+}
+.bu-flash > div {
+  position: relative;
+  width: min(80vw, 470px, 84vh);
+  aspect-ratio: 1080 / 680;
+  transform-style: preserve-3d;
+  pointer-events: auto;
+  cursor: pointer;
+  animation: bu-flip 1.15s cubic-bezier(0.25, 0.9, 0.35, 1) both;
+}
+.bu-flash canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 18px 44px rgba(10, 4, 2, 0.55);
+}
+.bu-flash canvas + canvas {
+  transform: rotateY(180deg);
+}
+.bu-flash.out > div {
+  opacity: 0;
+  translate: 0 -30px;
+  transition: opacity 0.28s, translate 0.28s;
+}
+@keyframes bu-flip {
+  from {
+    transform: translateY(70vh) rotateY(180deg) rotateZ(8deg);
+  }
+  45% {
+    transform: translateY(0) rotateY(180deg) rotateZ(-3deg);
+  }
+}
+
+/* its screen */
+.bu-idc {
+  width: min(100%, 860px);
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 32px 26px 24px;
+}
+.bu-idc-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 210px;
+  gap: 20px;
+  min-height: 0;
+  overflow: auto;
+  padding: 4px 4px 8px;
+  touch-action: pan-y;
+}
+.bu-idc-view {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+.bu-idc-view img {
+  display: block;
+  max-width: 100%;
+  max-height: 62vh;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(44, 20, 8, 0.4);
+}
+.bu-idc-side {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+.bu-idc-edit {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+}
+.bu-idc-edit .bu-who {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* where it stays */
+.bu-menu-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.bu-menu-top > .bu-btn.big {
+  width: 100%;
+}
+.bu-idrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.bu .bu-idrow > button:first-child {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+}
+.bu-idrow canvas {
+  flex: none;
+  width: 108px;
+  height: 68px;
+  border-radius: 5px;
+  box-shadow: 0 2px 7px rgba(44, 20, 8, 0.45);
+}
+.bu-idrow span {
+  min-width: 0;
+}
+.bu-idrow b,
+.bu-idrow small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bu-idrow b {
+  font-size: 18px;
+  font-weight: 800;
+}
+.bu-idrow small {
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+.bu-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 22px;
+  margin: 12px 0 -8px;
+}
+.bu-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--tile-d);
+  text-underline-offset: 3px;
+  pointer-events: auto;
+}
+.bu .bu-al-card {
+  grid-column: 1 / -1;
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+}
+.bu-al-card canvas {
+  width: min(100%, 560px);
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(44, 20, 8, 0.4);
+}
+
+@media (max-width: 760px) {
+  .bu-start.asks h1 {
+    font-size: 54px;
+  }
+  .bu-start.asks .bu-st-line {
+    margin: 18px 0 14px;
+  }
+  .bu-start.asks :is(.bu-st-keys) {
+    margin-top: 18px;
+  }
+  .bu-start.asks .bu-fine {
+    margin-top: 14px;
+  }
+  .bu-idc {
+    padding: 30px 17px 16px;
+  }
+  .bu-idc-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .bu-idc-view img {
+    max-height: 48vh;
+  }
+  .bu-idc-side {
+    grid-template-columns: 1fr 1fr;
+  }
+  .bu-idc-side .bu-seg {
+    grid-column: 1 / -1;
+  }
+  .bu-idc-side [data-edit] {
+    grid-column: 1 / -1;
+  }
+}
+/* a narrow phone */
+@media (max-width: 380px) {
+  .bu-start.asks .bu-st-go {
+    gap: 10px;
+  }
+  .bu-start.asks .bu-st-go .bu-btn.big {
+    padding: 10px 14px !important;
+    font-size: 18px !important;
+  }
+  .bu-idrow,
+  .bu .bu-idrow > button:first-child {
+    gap: 9px;
+  }
+  .bu-idrow canvas {
+    width: 86px;
+    height: 54px;
+  }
+}
+/* a short phone held upright */
+@media (max-width: 760px) and (max-height: 700px) {
+  .bu-start.asks h1 {
+    font-size: 48px;
+  }
+  .bu-start.asks .bu-st-col {
+    padding-top: calc(14px + var(--st));
+    padding-bottom: calc(14px + var(--sb));
+  }
+  .bu-start.asks .bu-st-line {
+    margin: 14px 0 10px;
+    font-size: 15.5px;
+  }
+  .bu-start.asks .bu-st-form {
+    gap: 10px;
+  }
+  .bu-start.asks .bu-btn.big {
+    min-height: 52px;
+  }
+  .bu-start.asks .bu-st-keys {
+    margin-top: 14px;
+  }
+  .bu-start.asks .bu-keys.touch {
+    gap: 2px;
+  }
+  .bu-start.asks .bu-keys.touch dd {
+    font-size: 14px;
+  }
+  .bu-start.asks .bu-fine {
+    margin-top: 8px;
+    font-size: 11px;
+  }
+}
+/* a phone on its side: fields and buttons in one row */
+@media (max-height: 500px) {
+  .bu-start.asks .bu-st-col {
+    width: min(100%, 860px);
+    padding-right: calc(24px + var(--sr));
+  }
+  .bu-start.asks h1 {
+    font-size: 44px;
+  }
+  .bu-start.asks .bu-st-line {
+    margin: 8px 0;
+    font-size: 15px;
+  }
+  .bu-start.asks .bu-st-form {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) auto;
+    gap: 6px 10px;
+    align-items: end;
+    max-width: 780px;
+  }
+  .bu-start.asks .bu-who {
+    display: contents;
+  }
+  .bu-start.asks .bu-who label > span {
+    margin-bottom: 3px;
+    font-size: 12.5px;
+  }
+  .bu-start.asks .bu-who-note {
+    grid-row: 2;
+    font-size: 12px;
+    line-height: 1.35;
+  }
+  .bu-start.asks .bu-st-go {
+    gap: 8px;
+  }
+  .bu-start.asks .bu-btn.big {
+    width: auto;
+    padding: 8px 16px !important;
+    font-size: 17px !important;
+  }
+  .bu-start.asks .bu-st-keys {
+    margin-top: 8px;
+  }
+  .bu-start.asks .bu-fine {
+    margin-top: 6px;
+  }
+  .bu-menu-top {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
+  }
+  .bu-menu-top > .bu-btn.big {
+    min-height: 46px;
+  }
+  .bu-idrow canvas {
+    width: 73px;
+    height: 46px;
+  }
+  .bu-idc {
+    padding: 24px 20px 10px;
+    gap: 6px;
+  }
+  .bu-idc-body {
+    grid-template-columns: minmax(0, 1fr) 210px;
+  }
+  .bu-idc-edit .bu-who {
+    gap: 6px;
+  }
+}
+/* the phone's keyboard is open: only what is being filled in, and the buttons */
+.bu-start.typing .bu-st-col {
+  margin: auto 0;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+.bu-start.typing :is(.bu-st-board, .bu-st-line, .bu-st-keys, .bu-st-more, .bu-fine) {
+  display: none;
 }

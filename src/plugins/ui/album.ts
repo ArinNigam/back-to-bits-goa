@@ -1,10 +1,12 @@
 // Yaadon ka album: every listed place with its memory line; visited ones carry a stamp.
 import type { Game } from '../../core/game';
 import { captionOf, esc, groupOf, GROUPS, html, icon, $ } from './dom';
+import { CARD, ID_ICON, type IdCard } from './idcard';
 import type { Modal, Shell } from './shell';
 import type { PhotoMemory } from '../life/photo_player';
 
 const PHOTOS = '#2f6f8f';
+const IDCARD = '#1f2f6e';
 
 export class Album implements Modal {
   readonly id = 'album';
@@ -16,8 +18,9 @@ export class Album implements Modal {
   constructor(
     private game: Game,
     private shell: Shell,
+    private idcard: IdCard,
   ) {
-    const tabs = [{ id: 'all', label: 'All', color: '#14503b' }, ...GROUPS, { id: 'photos', label: 'Photos', color: PHOTOS }].map((g) => `<button type="button" class="bu-chip" data-cat="${g.id}" style="--c:${g.color}" aria-pressed="${g.id === 'all'}">${icon(g.id === 'photos' ? 'camera' : g.id)}<span>${g.label}</span></button>`).join('');
+    const tabs = [{ id: 'all', label: 'All', color: '#14503b' }, ...GROUPS, { id: 'photos', label: 'Photos', color: PHOTOS }, { id: 'idcard', label: 'ID card', color: IDCARD }].map((g) => `<button type="button" class="bu-chip" data-cat="${g.id}" style="--c:${g.color}" aria-pressed="${g.id === 'all'}">${g.id === 'idcard' ? ID_ICON : icon(g.id === 'photos' ? 'camera' : g.id)}<span>${g.label}</span></button>`).join('');
     this.el = html(`<section class="bu-center" role="dialog" aria-label="Yaadon ka album"><div class="bu-panel bu-album">
       <header><div><h2>Yaadon ka album</h2><p class="bu-al-sub"></p></div><button type="button" class="bu-x" data-close data-focus aria-label="Close">${icon('close')}</button></header>
       <div class="bu-meter"><i></i></div><div class="bu-chips">${tabs}</div><div class="bu-grid"></div></div></section>`);
@@ -28,7 +31,8 @@ export class Album implements Modal {
       else if (t?.dataset.cat) {
         this.filter = t.dataset.cat;
         this.render();
-      } else if (t?.dataset.place) shell.open('map', t.dataset.place);
+      } else if (t && 'idcard' in t.dataset) shell.open('idcard');
+      else if (t?.dataset.place) shell.open('map', t.dataset.place);
     });
   }
 
@@ -48,6 +52,10 @@ export class Album implements Modal {
       this.photos();
       return;
     }
+    if (this.filter === 'idcard') {
+      this.card();
+      return;
+    }
     this.grid.innerHTML = all
       .filter((p) => this.filter === 'all' || groupOf(p.category).id === this.filter)
       .sort((a, b) => Number(pl.isVisited(b.id)) - Number(pl.isVisited(a.id)))
@@ -57,6 +65,14 @@ export class Album implements Modal {
         return `<button type="button" class="bu-mem${v ? ' seen' : ''}" style="--c:${g.color}" data-place="${esc(p.id)}"><span class="bu-mem-i">${icon(g.id)}</span><b>${esc(p.name)}</b><em>${esc(captionOf(p))}</em><span class="bu-mem-s">${v ? `${icon('check')}Dekh liya` : 'Abhi baaki'}</span></button>`;
       })
       .join('');
+    this.grid.scrollTop = 0;
+  }
+
+  /** The souvenir ID card made on the title screen. */
+  private card(): void {
+    $(this.el, '.bu-al-sub').textContent = 'Yeh raha tumhara ID card. Jitna ghoomoge, utna bharega.';
+    this.grid.innerHTML = `<button type="button" class="bu-al-card" data-idcard aria-label="Open your ID card"><canvas width="${CARD.w}" height="${CARD.h}"></canvas><span class="bu-btn">Save, share or edit</span></button>`;
+    this.idcard.paint($<HTMLCanvasElement>(this.grid, 'canvas'));
     this.grid.scrollTop = 0;
   }
 

@@ -1,4 +1,4 @@
-// The pictures people post: the postcard, "my campus card" and the medal card. Drawn with the 2D canvas only:
+// The pictures people post: the postcard, "my report card" and the medal card. Drawn with the 2D canvas only:
 // system fonts, no images from outside. Each comes in 1080 x 1350 (a post) and 1080 x 1920 (a story).
 // The palette and the row of Mangalore tiles are the interface's own (ui.css), so a shared picture reads as the game.
 
@@ -618,7 +618,7 @@ export function drawCampusCard(format: Format, d: CardData): HTMLCanvasElement {
   ctx.textAlign = 'left';
   ctx.fillStyle = C.cream;
   font(ctx, 800, 62);
-  ctx.fillText('CAMPUS CARD', 44, 156);
+  ctx.fillText('REPORT CARD', 44, 156);
   ctx.textAlign = 'right';
   font(ctx, 800, 26);
   ctx.fillText('BITS Goa Ride', cw - 44, 126);
@@ -661,10 +661,10 @@ export function drawCampusCard(format: Format, d: CardData): HTMLCanvasElement {
   ctx.fillStyle = C.ink;
   font(ctx, 800, 38);
   ctx.fillText('AH-2 · Room 217', ix, pyy + 186);
-  label('ID NO.', pyy + 236);
+  label('CARD NO.', pyy + 236);
   ctx.fillStyle = C.ink;
   font(ctx, 700, 33, MONO);
-  ctx.fillText('20XXA7PS0217G', ix, pyy + 278);
+  ctx.fillText('CAMPUS-0217', ix, pyy + 278);
   // rank
   font(ctx, 800, 27);
   const rw = ctx.measureText(d.rank).width + 44;
@@ -754,7 +754,7 @@ export function drawCampusCard(format: Format, d: CardData): HTMLCanvasElement {
     ctx.textAlign = 'center';
     ctx.fillStyle = C.cream;
     font(ctx, 800, 66);
-    ctx.fillText('Mera campus card', w / 2, cy + ch + 112);
+    ctx.fillText('Mera report card', w / 2, cy + ch + 112);
     ctx.fillStyle = 'rgba(255,243,218,0.75)';
     font(ctx, 400, 34, SERIF, true);
     ctx.fillText('Tumhara kaisa dikhta hai?', w / 2, cy + ch + 166);

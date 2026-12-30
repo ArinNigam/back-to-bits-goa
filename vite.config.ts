@@ -16,16 +16,20 @@ const FIRST = ['physics/rapier.wasm', 'data/campus.json', 'data/height.bin', 'da
  */
 function packAssets(): Plugin {
   let outDir = 'dist';
+  let files = '';
   return {
     name: 'pack-assets',
     apply: 'build',
     configResolved(c) {
       outDir = path.resolve(c.root, c.build.outDir);
+      // same rule as FILES in src/core/net.ts, or the preloads would be fetched twice
+      const host = String(c.env.VITE_FILES_URL ?? '').trim().replace(/\/*$/, '');
+      files = host && `${host}/`;
     },
     transformIndexHtml(_html, ctx) {
       const tags: HtmlTagDescriptor[] = FIRST.map((href) => ({
         tag: 'link',
-        attrs: { rel: 'preload', as: 'fetch', crossorigin: 'anonymous', href: `${href}.gz` },
+        attrs: { rel: 'preload', as: 'fetch', crossorigin: 'anonymous', href: `${files}${href}.gz` },
         injectTo: 'head',
       }));
       // the plugins' code and the landmark placements are fetched by the boot's first lines; let the browser

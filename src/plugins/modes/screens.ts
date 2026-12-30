@@ -1,5 +1,5 @@
 // Everything the modes put on screen: the run tracker, the panel (list of challenges, one challenge's card,
-// the result, "my campus card"), the page of found things in the album, two tiles in the pause menu and the
+// the result, "my report card"), the page of found things in the album, two tiles in the pause menu and the
 // postcard composer inside photo mode. Plain DOM in the interface's own style (ui.css + modes.css).
 import * as THREE from 'three';
 import type { Game } from '../../core/game';
@@ -359,7 +359,7 @@ export class Screens {
     const total = g + s + b;
     this.panel.innerHTML = `${this.head('Challenges', total ? `${g} gold · ${s} silver · ${b} bronze` : 'Har ek mein bronze, silver aur gold. Roshni wale khambe pe jaake bhi shuru kar sakte ho.')}
       <div class="md-body">${now}${first}<div class="md-list">${rows.join('')}</div></div>
-      <div class="md-foot"><button type="button" class="bu-btn alt" data-md="card">${IDCARD}My campus card</button><button type="button" class="bu-btn alt" data-md="items">${SPARK}Items ${this.store.data.found.length}/${ITEMS.length}</button></div>`;
+      <div class="md-foot"><button type="button" class="bu-btn alt" data-md="card">${IDCARD}My report card</button><button type="button" class="bu-btn alt" data-md="items">${SPARK}Items ${this.store.data.found.length}/${ITEMS.length}</button></div>`;
     this.panel.querySelector<HTMLElement>('.md-row')?.setAttribute('data-focus', '');
   }
 
@@ -409,7 +409,7 @@ export class Screens {
     drawMedal(ctx, 150, 236, 104, o.medal);
   }
 
-  /** The numbers on "my campus card". */
+  /** The numbers on "my report card". */
   cardData(): CardData {
     const pl = this.game.places;
     const all = pl.listed();
@@ -436,7 +436,7 @@ export class Screens {
 
   private pageCard(): void {
     const canShare = canShareFile('card.png', 'image/png');
-    this.panel.innerHTML = `${this.head('Mera campus card', 'Jitna ghoomoge, utna bharega.', true)}
+    this.panel.innerHTML = `${this.head('Mera report card', 'Jitna ghoomoge, utna bharega.', true)}
       <div class="md-body"><div class="md-card"><div class="md-view"></div><div class="md-side">
         <label>Name on card<input type="text" data-md="name" maxlength="16" autocomplete="off" spellcheck="false" placeholder="BITSian" value="${esc(this.store.data.name)}" /></label>
         <div class="bu-seg" role="group"><button type="button" data-md-fmt="post">Post 4:5</button><button type="button" data-md-fmt="story">Story 9:16</button></div>
@@ -510,13 +510,13 @@ export class Screens {
     const c = this.cardCanvas ?? this.campusCard(this.cardFormat);
     const blob = await toBlob(c, 'image/png');
     if (!blob) return;
-    const name = `bits-goa-ride-campus-card-${this.cardFormat}.png`;
+    const name = `bits-goa-ride-report-card-${this.cardFormat}.png`;
     if (viaShare) {
-      const how = await share(blob, name, 'Mera campus card · BITS Goa Ride (unofficial)');
-      if (how === 'saved') this.game.events.emit('toast', { text: 'Campus card save ho gaya.', kind: 'info' });
+      const how = await share(blob, name, 'Mera report card · BITS Goa Ride (unofficial)');
+      if (how === 'saved') this.game.events.emit('toast', { text: 'Report card save ho gaya.', kind: 'info' });
     } else {
       download(blob, name);
-      this.game.events.emit('toast', { text: 'Campus card save ho gaya.', kind: 'info' });
+      this.game.events.emit('toast', { text: 'Report card save ho gaya.', kind: 'info' });
     }
   }
 
@@ -741,7 +741,7 @@ export class Screens {
     if (!tiles) return;
     // `data-open` is the pause menu's own way to open a registered screen
     tiles.appendChild(html(`<button type="button" class="md-tile" data-open="modes">${MEDAL}<b>Challenges</b></button>`));
-    const card = html(`<button type="button" class="md-tile">${IDCARD}<b>Campus card</b></button>`);
+    const card = html(`<button type="button" class="md-tile">${IDCARD}<b>Report card</b></button>`);
     card.addEventListener('click', () => this.ui.open('modes', 'card'));
     tiles.appendChild(card);
   }

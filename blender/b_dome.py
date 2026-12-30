@@ -403,6 +403,9 @@ def build_steps_and_porch():
         b.collider_box((s * (XS - 0.15), (FY + porch_edge_y(XS)) / 2, ZA / 2), (0.15, (FY - porch_edge_y(XS)) / 2, ZA / 2), name='podium_side')
     # the back corner on the C side, between the front block and the ramp's end wall (the A side's is `porch_back` in mab_a.py)
     b.box(MAUVE, (FX - 0.3, FY, -0.6), (XS, FY + 0.25, ZA - 0.002), collide=True, top=STEP, skip='z', name='porch_back')
+    # and the parapet on the platform's back edge, both sides: the same wall as at its ends, or one steps off and falls 5 m
+    for s in (-1, 1):
+        b.box(MAUVE, (s * FX, FY, ZA - 0.002), (s * XS, FY + 0.25, ZA + 0.9), collide=True, top=STEP, skip='z', name='porch_parapet')
 
     # ---- steps: concentric arcs falling away from the porch edge
     for k in range(1, NSTEP + 1):

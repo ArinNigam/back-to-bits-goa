@@ -8,6 +8,14 @@
 const PACKED = import.meta.env.PROD && typeof DecompressionStream !== 'undefined';
 const RETRIES = 2;
 
+/**
+ * The big files may live on another host than the page (VITE_FILES_URL, a copy of the same build), so a busy
+ * day does not use up the page host's traffic. If that host fails once, the page's own copy is used from then on.
+ * The build only sets it for these folders; see also the preload links in vite.config.ts.
+ */
+const FILES = import.meta.env.PROD ? String(import.meta.env.VITE_FILES_URL ?? '').trim().replace(/\/*$/, '') : '';
+let filesDown = false;
+
 const waiting = new Map<string, Promise<ArrayBuffer>>();
 
 /**
@@ -93,6 +101,18 @@ async function unpack(b: ArrayBuffer): Promise<ArrayBuffer> {
   return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
 }
 
+/** From the files host if there is one, else (or if it fails) from the page's own. */
+async function fetchFile(url: string, t: Tally): Promise<ArrayBuffer> {
+  if (FILES && !filesDown) {
+    try {
+      return await download(`${FILES}/${url}`, t);
+    } catch (err) {
+      if (!(err instanceof Missing)) filesDown = true;
+    }
+  }
+  return patient(url, t);
+}
+
 async function get(url: string): Promise<ArrayBuffer> {
   netStats.files++;
   const size = PACKED ? SIZES[url] : undefined;
@@ -101,12 +121,12 @@ async function get(url: string): Promise<ArrayBuffer> {
   try {
     if (PACKED) {
       try {
-        return await unpack(await patient(url + '.gz', t));
+        return await unpack(await fetchFile(url + '.gz', t));
       } catch {
         /* no packed copy of this one: the plain file */
       }
     }
-    return await patient(url, t);
+    return await fetchFile(url, t);
   } finally {
     // whatever happened, this file no longer holds the bar back
     if (!t.announced) {

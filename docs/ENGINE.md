@@ -138,6 +138,23 @@ Marker types handled by plugins (place them generously; they are free): `npc` (`
 - Whole frame on the `high` tier at 1600x900, anywhere on campus: under 350 draw calls, under 1.6 M triangles, 60 fps on an Apple-silicon MacBook.
 - Use `b.at(...)` (baked transform) for repeated parts, not `b.obj(...)`. Every `b.obj` costs draw calls.
 
+### Draw calls
+
+Every landmark arrives as ten to thirty meshes, one per object and material, and `src/world/merged.ts` joins them: one merged mesh for the outside, one for the see-through parts, the same per `INT_` group, and per model for its copies. You do not have to do anything for it, and your code does not change:
+
+- The real meshes stay in the scene under their names. They are only out of the camera's sight (`layers.mask = 0`), so `getObjectByName`, moving, hiding and recolouring go on working. Close to the camera every change is seen in the same frame: a part that moves is drawn on its own until it has been back in its place for 1.5 s; a hidden part leaves the merged mesh; colour, glow, roughness and opacity are copied every frame.
+- **What joins**: plain `MeshStandardMaterial`s (flat, or with the shared detail textures of `src/world/detail.ts`), up to 32 per merged mesh. **What stays on its own**: a texture of its own (signs, photos), a shader patch (`onBeforeCompile`), `polygonOffset`, `renderOrder`, a material array, `ANIM_` nodes, skinned figures. `canMerge()` in `src/world/merged_material.ts` is the exact list. Each of these costs a draw call (two if it throws a shadow), so use them only where they show.
+- To keep one mesh out on purpose, set `mesh.renderOrder = 1` before the model is 1.2 s old. Do not change `layers` yourself: that is how the merging hides the real meshes.
+- **Distance levels**: a background worker (`levels.worker.ts`, rules in `levels.ts`) makes four simpler triangle lists for every part (4, 12, 30 and 80 cm). Every separate solid is looked at on its own: thinner than half that size both ways (a rail, a bracket) it goes as a whole; thin one way (a pane, a board) it loses its narrow edges and its faces stay exactly where they are; only solids of more than 24 triangles are really simplified, by a third of their own thickness at most. So a pane set 2 cm in front of a wall stays in front of it. A list is used only where its size is under 0.7 of a pixel on a computer, 2 on a phone and 2.5 on a phone's low tier. Each part looks at its own distance, so the near end of a long building stays sharp while its far end is simple. For cheap far views: many separate small solids are fine, one welded mesh with hundreds of openings is not (it stays as it is). `node --experimental-strip-types tests/levels_check.mjs` tests the rules without a browser.
+- The outside is joined 1.2 s after the model arrives (plugins dress it first), interiors when they are first shown. Interiors out of range for 45 s give their memory back.
+- On phones the meshes that could not join (signs, own textures) are not drawn while they are under 5 pixels tall.
+- On phones the far ground and the hills are two draw calls instead of forty to sixty (`src/world/ground_one.ts`).
+- Things under `heroes.group` work out their world matrix only when they say they changed: `matrixAutoUpdate` left on, or `updateMatrix()` after a move. If you write `mesh.matrix` directly, set `matrixWorldNeedsUpdate = true`.
+
+For comparing: `?merge=0`, `?levels=0` and `?ground=0` switch the three off, and `game.heroes.merged.stats()` tells what is held. `node tests/perf_views.mjs [views|walk] tier=high|phone|low [time=day] [cpu=4,6] [ab]` measures thirteen heavy viewpoints, says who draws what, and with `ab` compares the picture with and without. `node tests/merged_check.mjs` tests the behaviour above, `node tests/perf_profile.mjs` shows where a slow processor's time goes.
+
+Phone budgets (`src/core/quality.ts`, table `PHONE`), 390x844 at 3x: low tier 150 calls and 350 k triangles, medium 250 calls and 700 k triangles. A phone starts on low unless its chip is clearly one of the quickest, and never above medium.
+
 ## 4. Performance rules (applies to everyone)
 
 Measure, do not guess: `renderer.info` after a render (the debug overlay and `tests/shot.mjs` print it).

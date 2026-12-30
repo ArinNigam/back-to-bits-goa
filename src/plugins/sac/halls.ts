@@ -80,6 +80,8 @@ export class Halls {
   private tick = 0;
   private level = 0.3;
   readonly signGroup = new THREE.Group();
+  /** halls whose signs are still to be drawn: one a frame, all at once is a visible stutter on a phone */
+  private toLetter: (() => void)[] = [];
 
   constructor(
     private game: Game,
@@ -153,7 +155,7 @@ export class Halls {
   /** Pack every indoor sign and painted board of a hall into one texture on one mesh. */
   private lettering(): void {
     const g = this.game;
-    const per = new Map<HallId, { m: Marker; w: number; h: number; img: HTMLCanvasElement; old?: THREE.Mesh }[]>();
+    const per = new Map<HallId, { m: Marker; w: number; h: number; old?: THREE.Mesh }[]>();
     const hallOf = (n: THREE.Object3D | null): HallId | null => {
       for (let o = n; o; o = o.parent) if (o.name.startsWith('INT_')) return o.name.slice(4) as HallId;
       return null;
@@ -161,25 +163,27 @@ export class Halls {
     for (const m of this.hero.markers) {
       const hall = hallOf(m.node);
       if (!hall) continue;
-      let img: HTMLCanvasElement | null = null;
-      let old: THREE.Mesh | undefined;
-      if (m.type === 'sign') {
-        old = g.heroes.group.getObjectByName(`sign:${m.placement}:${m.name}`) as THREE.Mesh | undefined;
-        img = ((old?.material as THREE.MeshStandardMaterial | undefined)?.map?.image as HTMLCanvasElement) ?? null;
-      } else if (m.type === 'board') img = drawBoard(String(m.extras.kind), Number(m.extras.w), Number(m.extras.h));
-      if (!img) continue;
+      const old = m.type === 'sign' ? (g.heroes.group.getObjectByName(`sign:${m.placement}:${m.name}`) as THREE.Mesh | undefined) : undefined;
+      if (!old && m.type !== 'board') continue;
       const list = per.get(hall) ?? [];
-      list.push({ m, w: Number(m.extras.w), h: Number(m.extras.h), img, old });
+      list.push({ m, w: Number(m.extras.w), h: Number(m.extras.h), old });
       per.set(hall, list);
     }
     const W = 1024;
-    for (const [hall, list] of per) {
+    const letter = (hall: HallId, list: { m: Marker; w: number; h: number; old?: THREE.Mesh }[]): void => {
       const items = list
+        .flatMap((s) => {
+          const img = s.old
+            ? ((s.old.material as THREE.MeshStandardMaterial).map?.image as HTMLCanvasElement | undefined)
+            : drawBoard(String(s.m.extras.kind), s.w, s.h);
+          return img ? [{ ...s, img }] : [];
+        })
         .map((s) => {
           const k = Math.min(1, 250 / Math.max(s.w, 0.6) / (s.img.width / s.w) + (s.m.type === 'board' ? 0.35 : 0));
           return { ...s, pw: Math.max(8, Math.round(s.img.width * k)), ph: Math.max(8, Math.round(s.img.height * k)), x: 0, y: 0 };
         })
         .sort((a, b) => b.ph - a.ph);
+      if (!items.length) return;
       let x = 2;
       let y = 2;
       let row = 0;
@@ -242,7 +246,9 @@ export class Halls {
       const group = this.groups.get(hall);
       if (group) group.push(mesh);
       else this.groups.set(hall, [mesh]);
-    }
+      mesh.visible = this.want.has(hall);
+    };
+    for (const [hall, list] of per) this.toLetter.push(() => letter(hall, list));
   }
 
   isShown(id: HallId): boolean {
@@ -251,6 +257,7 @@ export class Halls {
 
   update(dt: number, lightsOn: boolean): void {
     const g = this.game;
+    this.toLetter.shift()?.();
     // tubes on while the building is open, a trace of daylight otherwise
     const night = g.env?.night ?? 0;
     const target = lightsOn ? 0.34 + 0.1 * night : 0.1 * (1 - night) + 0.02;

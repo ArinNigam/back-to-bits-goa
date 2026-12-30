@@ -420,7 +420,12 @@ async function run(size, safe) {
 
   // ---- the game runs badly: the offer to lower the graphics is a button to tap (no G key on a phone)
   if (part('slow') && !safe) {
-    await page.evaluate(() => window.__game.events.emitAny('slowDevice', { fps: 18 }));
+    // most phones start on the low tier, which has nothing below it to offer: ask the way a phone on medium does
+    await page.evaluate(() => {
+      const g = window.__game;
+      if (g.quality.tier === 'low') g.quality.tier = 'medium';
+      g.events.emitAny('slowDevice', { fps: 18 });
+    });
     await sleep(2200);
     const offer = await page.evaluate(() => {
       const t = document.querySelector('#ui .toast.action');

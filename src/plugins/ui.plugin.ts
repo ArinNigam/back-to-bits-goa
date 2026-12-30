@@ -5,6 +5,7 @@
 //   events  marker { id, position: {x, z} (live) or x, z, label?, color? }  shows a dot on both maps
 //           marker { id, remove: true }                                     takes it away
 //           settings { volume, muted }                                      sent on start and on change
+//           idcard { how: 'saved' | 'shared', format }                      the souvenir ID card left the game
 //           start { returning }                                             the player pressed start (a user gesture)
 //   service 'ui'  open(id), close(), addModal(m), addMarker(m), removeMarker(id), cost (ms per frame, averaged)
 import type { Game } from '../core/game';
@@ -13,6 +14,7 @@ import { Album } from './ui/album';
 import { Cards } from './ui/cards';
 import { FullMap } from './ui/fullmap';
 import { Guide } from './ui/guide';
+import { IdCard } from './ui/idcard';
 import { HudLayer } from './ui/hud';
 import { CampusMap } from './ui/mapdraw';
 import { PauseMenu } from './ui/menu';
@@ -46,8 +48,10 @@ export default async function install(game: Game): Promise<void> {
   root.appendChild(mini.el);
   const hud = new HudLayer(game, shell);
   shell.add(new FullMap(game, shell, guide));
-  shell.add(new Album(game, shell));
-  shell.add(new PauseMenu(game, shell));
+  const idcard = new IdCard(game, shell, () => hud.progress());
+  shell.add(idcard);
+  shell.add(new Album(game, shell, idcard));
+  shell.add(new PauseMenu(game, shell, idcard));
   const photo = new PhotoMode(game, shell);
   shell.add(photo);
   shell.add(new Cards(game, shell));
@@ -176,6 +180,9 @@ export default async function install(game: Game): Promise<void> {
   if (game.url.get('start') !== '1' && (game.url.has('freeze') || game.url.has('cam'))) begin(false);
   else {
     const { seen, total } = hud.progress();
-    start = new StartScreen(game, shell, seen, total, (returning) => begin(true, returning));
+    start = new StartScreen(game, shell, seen, total, (returning, card) => {
+      begin(true, returning);
+      if (card) idcard.flash();
+    });
   }
 }

@@ -21,11 +21,13 @@ export interface QualitySettings {
   anisotropy: number;
   windowDetail: boolean;
   propDistance: number;
+  /** interiors and small detail of the landmarks are shown from this share of their usual distance */
+  nearScale: number;
   /** a phone or tablet: the pixel ratio and the effects are chosen for a small, dense screen limited by fill rate */
   phone: boolean;
 }
 
-const TIERS: Record<Tier, Omit<QualitySettings, 'phone'>> = {
+const TIERS: Record<Tier, Omit<QualitySettings, 'phone' | 'nearScale'>> = {
   low: {
     tier: 'low',
     pixelRatio: 1,
@@ -108,8 +110,8 @@ const TIERS: Record<Tier, Omit<QualitySettings, 'phone'>> = {
  * a shorter view. `pixelRatio` here is an upper limit: see `phonePixelRatio`.
  */
 const PHONE: Record<Tier, Partial<QualitySettings>> = {
-  low: { pixelRatio: 1.5, viewDistance: 700, treeDensity: 0.4, npcCount: 12, propDistance: 80 },
-  medium: { pixelRatio: 2, shadowMapSize: 1024, shadowRange: 45, antialias: false, viewDistance: 1200, treeDensity: 0.6, npcCount: 20, anisotropy: 2, propDistance: 110 },
+  low: { pixelRatio: 1.5, viewDistance: 600, treeDensity: 0.28, npcCount: 7, propDistance: 50, nearScale: 0.5 },
+  medium: { pixelRatio: 2, shadowMapSize: 1024, shadowRange: 40, antialias: false, viewDistance: 1000, treeDensity: 0.5, npcCount: 14, anisotropy: 2, propDistance: 90, nearScale: 0.75 },
   high: { pixelRatio: 2, shadowMapSize: 2048, shadowRange: 70, antialias: false, maskScale: 1, viewDistance: 1800, treeDensity: 0.8, grass: false, npcCount: 30, postfx: false, anisotropy: 4, propDistance: 150 },
   ultra: {},
 };
@@ -149,6 +151,8 @@ export function gpuName(): string {
 /**
  * A first guess from what the device says about itself. It only has to be roughly right: the picture's
  * resolution adapts while playing (game.ts) and a device that still struggles is offered the next tier down.
+ * A phone starts smooth, not pretty: the low tier, unless its chip is clearly one of the quickest, and never
+ * above medium. The player can ask for more in the options.
  */
 export function guessTier(gpu = gpuName()): Tier {
   const ua = navigator.userAgent;
@@ -160,14 +164,20 @@ export function guessTier(gpu = gpuName()): Tier {
   if (mobile) {
     const adreno = /adreno[^0-9]*(\d{3})/.exec(g);
     const mali = /mali-g(\d+)/.exec(g);
-    let strong: boolean;
-    if (adreno) strong = Number(adreno[1]) >= 640;
-    else if (mali) strong = (Number(mali[1]) >= 76 && Number(mali[1]) < 100) || Number(mali[1]) >= 610;
-    else if (/immortalis|xclipse/.test(g)) strong = true;
-    else if (/powervr/.test(g)) strong = false;
-    // phones that hide their chip: iPhones with a 3x screen and every iPad of the last years are quick
-    else if (/apple/.test(g) || /iPhone|iPad|Macintosh/.test(ua)) strong = (window.devicePixelRatio || 1) >= 3 || !/iPhone/.test(ua);
-    else strong = cores >= 8 && mem >= 6;
+    let strong = false;
+    if (adreno) {
+      // the 8 Gen 1 (730) and its successors; 8xx: the 8 Elite (830) and the 8s line (825), not the 810
+      const n = Number(adreno[1]);
+      strong = (n >= 730 && n < 800) || n >= 825;
+    } else if (mali) strong = [715, 720, 725].includes(Number(mali[1]));
+    else if (/immortalis/.test(g)) strong = true;
+    else if (/xclipse/.test(g)) strong = Number(/xclipse[^0-9]*(\d{3})/.exec(g)?.[1] ?? 0) >= 940;
+    else if (/iPhone/.test(ua)) {
+      // an iPhone hides its chip, but the screens (in CSS pixels, upright) of the 14 Pro, the 15 and everything after them are their own
+      const w = Math.min(screen.width, screen.height);
+      const h = Math.max(screen.width, screen.height);
+      strong = ['393x852', '430x932', '402x874', '440x956', '420x912'].includes(`${w}x${h}`);
+    }
     return strong ? 'medium' : 'low';
   }
   // laptops with graphics built into an older Intel processor draw the high tier badly
@@ -199,11 +209,11 @@ export function resolveQuality(): QualitySettings {
   if (phone) {
     // a phone never runs the top tier, whatever was saved or asked for
     if (tier === 'ultra') tier = 'high';
-    const q: QualitySettings = { ...TIERS[tier], ...PHONE[tier], phone: true };
+    const q: QualitySettings = { nearScale: 1, ...TIERS[tier], ...PHONE[tier], phone: true };
     q.pixelRatio = phonePixelRatio(tier, q.pixelRatio, window.innerWidth, window.innerHeight, dpr);
     return q;
   }
-  const q: QualitySettings = { ...TIERS[tier], phone: false };
+  const q: QualitySettings = { ...TIERS[tier], nearScale: 1, phone: false };
   q.pixelRatio = Math.min(q.pixelRatio, dpr);
   return q;
 }

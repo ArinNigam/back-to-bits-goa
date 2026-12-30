@@ -31,6 +31,10 @@ reel/audio/out/
 reel/audio/vo/say_*/
 reel/video/public/audio/
 reel/final/
+# build settings with keys (.env.example is the documented list)
+.env
+.env.*
+!.env.example
 
 # fetched by tools/get_rig.mjs (Adobe Mixamo, not ours to share)
 blender/rig/xbot.glb
