@@ -1,0 +1,84 @@
+{
+  "id": "ah_hostel",
+  "glb": "models/ah_hostel.glb",
+  "x": 27.6,
+  "z": -86.68,
+  "angle": 135.35,
+  "replaces": [
+    "r5571275"
+  ],
+  "interiorDistance": 40,
+  "detailDistance": 150,
+  "priority": 0,
+  "vars": {
+    "name": "AH-2",
+    "place": "ah2"
+  },
+  "copies": [
+    {
+      "id": "ah1",
+      "x": 63.59,
+      "z": -122.42,
+      "angle": 134.73,
+      "replaces": [
+        "r5571273"
+      ],
+      "vars": {
+        "name": "AH-1",
+        "place": "ah1"
+      }
+    },
+    {
+      "id": "ah3",
+      "x": -65.77,
+      "z": 7.45,
+      "angle": 135.05,
+      "replaces": [
+        "r5571276"
+      ],
+      "vars": {
+        "name": "AH-3",
+        "place": "ah3"
+      }
+    },
+    {
+      "id": "ah4",
+      "x": -102.08,
+      "z": 43.85,
+      "angle": 134.97,
+      "replaces": [
+        "r5571268"
+      ],
+      "vars": {
+        "name": "AH-4",
+        "place": "ah4"
+      }
+    },
+    {
+      "id": "ah5",
+      "x": -138.24,
+      "z": 80.16,
+      "angle": 135.18,
+      "replaces": [
+        "r5571269"
+      ],
+      "vars": {
+        "name": "AH-5",
+        "place": "ah5"
+      }
+    },
+    {
+      "id": "ah6",
+      "x": -174.71,
+      "z": 116.83,
+      "angle": 135.17,
+      "replaces": [
+        "r5571279"
+      ],
+      "vars": {
+        "name": "AH-6",
+        "place": "ah6"
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "mess_a",
+  "glb": "models/mess_a.glb",
+  "x": -26.81,
+  "z": -44.75,
+  "angle": 44.6,
+  "replaces": [
+    "w360813941"
+  ],
+  "interiorDistance": 32,
+  "detailDistance": 130,
+  "priority": 30,
+  "vars": {
+    "name": "A-Mess"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "dominos",
+  "glb": "models/dominos.glb",
+  "x": 550.36,
+  "z": -6.19,
+  "angle": 213.2,
+  "y": 73.85,
+  "replaces": [
+    "w1465670505"
+  ],
+  "interiorDistance": 45,
+  "priority": 44
+}

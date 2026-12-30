@@ -1,0 +1,20 @@
+{
+ "origin_world": [
+  244.215,
+  -176.749
+ ],
+ "angle": -46.0,
+ "y": 62.81,
+ "axis_offset": -1.0,
+ "levels": {
+  "cafeteria": 0.6,
+  "atrium": 5.2,
+  "gallery1": 9.2,
+  "gallery2": 13.2,
+  "roof": 17.2
+ },
+ "entrance_main_world": [
+  208.97,
+  -142.71
+ ]
+}

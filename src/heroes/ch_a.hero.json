@@ -1,0 +1,45 @@
+{
+  "id": "ch_a",
+  "glb": "models/ch_a.glb",
+  "x": 278.71,
+  "z": 65.2,
+  "angle": 0.34,
+  "replaces": [
+    "r5571274"
+  ],
+  "detailDistance": 75,
+  "priority": 60,
+  "vars": {
+    "name": "CH-1",
+    "place": "ch1"
+  },
+  "copies": [
+    {
+      "id": "ch4",
+      "x": 45.0,
+      "z": 133.8,
+      "angle": 48.71,
+      "replaces": [
+        "r5571270"
+      ],
+      "vars": {
+        "name": "CH-4",
+        "place": "ch4"
+      },
+      "y": 79.42
+    },
+    {
+      "id": "ch5",
+      "x": -7.68,
+      "z": 187.48,
+      "angle": 46.67,
+      "replaces": [
+        "r5571271"
+      ],
+      "vars": {
+        "name": "CH-5",
+        "place": "ch5"
+      }
+    }
+  ]
+}

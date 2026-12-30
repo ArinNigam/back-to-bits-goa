@@ -1,0 +1,149 @@
+/* The bill-book page at a shop counter, and the fade used for the haircut and the waiting list. */
+.sh-pick {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: max(14px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  background: rgba(24, 12, 6, 0.38);
+  pointer-events: auto;
+  font-family: var(--ui-font);
+  color: #2c1a12;
+}
+.sh-pick[hidden] {
+  display: none;
+}
+.sh-card {
+  display: flex;
+  flex-direction: column;
+  width: min(460px, 100%);
+  max-height: 100%;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #fdf6e3;
+  box-shadow: 0 22px 54px rgba(20, 8, 2, 0.5);
+}
+.sh-card header {
+  flex: none;
+  padding: 14px 20px 12px;
+  background: var(--sh);
+  color: #fff;
+}
+.sh-card h2 {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+.sh-card header p {
+  margin: 3px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+.sh-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px 0;
+}
+.sh-list button {
+  display: grid;
+  grid-template-columns: 30px 1fr auto;
+  align-items: center;
+  width: 100%;
+  min-height: 52px;
+  padding: 5px 20px 5px 14px;
+  border: 0;
+  border-bottom: 1px solid #b9cbd6;
+  background: none;
+  color: inherit;
+  font: 700 17px/1.2 var(--ui-font);
+  text-align: left;
+  cursor: pointer;
+}
+.sh-list i {
+  font-style: normal;
+  font-size: 14px;
+  color: #6b4d3a;
+}
+.sh-list small {
+  display: block;
+  margin-top: 2px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #6b4d3a;
+}
+.sh-list b {
+  font-variant-numeric: tabular-nums;
+}
+.sh-list button.done::after {
+  content: '✓ ' attr(data-mark);
+  grid-column: 2 / 4;
+  font-size: 13.5px;
+  color: #1f6b43;
+}
+.sh-list button:hover {
+  background: #f5e6c4;
+}
+.sh-list button:focus-visible,
+.sh-list button:focus {
+  outline: 3px solid var(--sh);
+  outline-offset: -3px;
+  background: #f5e6c4;
+}
+.sh-card footer {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px 12px 20px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.sh-card footer button {
+  flex: none;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 2px solid var(--sh);
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font: 700 15px/1 var(--ui-font);
+  cursor: pointer;
+}
+.sh-card kbd {
+  margin-left: 8px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #2c1a12;
+  color: #fdf6e3;
+  font: 700 12px/1 var(--ui-font);
+}
+.sh-fade {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  background: #120a06;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+.sh-fade.on {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sh-fade {
+    transition-duration: 0.05s;
+  }
+}
+@media (max-height: 460px) {
+  .sh-card header {
+    padding: 8px 18px;
+  }
+  .sh-list button {
+    min-height: 44px;
+  }
+}

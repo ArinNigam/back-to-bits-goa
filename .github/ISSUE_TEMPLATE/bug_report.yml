@@ -1,0 +1,24 @@
+name: Something is broken
+description: You got stuck, something looks wrong, or the game is slow
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: A sentence is enough. Drag a screenshot in here if you have one.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where on campus?
+      placeholder: Outside AH-2, near the cycle stand
+  - type: input
+    id: device
+    attributes:
+      label: Phone or computer, and which browser?
+      placeholder: Pixel 8, Chrome
+  - type: markdown
+    attributes:
+      value: Issues are public. Please leave out phone numbers, roll numbers and other people's names.

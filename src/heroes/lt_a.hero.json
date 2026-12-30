@@ -1,0 +1,32 @@
+{
+  "id": "lt_a",
+  "glb": "models/lt_a.glb",
+  "x": 346.16,
+  "z": -143.57,
+  "angle": 239.54,
+  "y": 63.69,
+  "replaces": ["w374527287"],
+  "interiorDistance": 3,
+  "vars": {
+    "id": "lt1",
+    "name": "LT-1",
+    "board": "8:00  CS F213|9:00  MATH F211|10:00  ECON F211|11:00  CS F372|12:00  CS F351|2:00  CS F214|3:00  CS F222|4:00  MAC F212",
+    "schedule": "8:00 CS F213 | 9:00 MATH F211 | 10:00 ECON F211 | 11:00 CS F372 | 12:00 CS F351 | 2:00 CS F214 | 3:00 CS F222 | 4:00 MAC F212. Quiz 2 Friday ko. Late aaye toh peeche ka darwaza use karna."
+  },
+  "copies": [
+    {
+      "id": "lt3",
+      "x": 245.37,
+      "z": -269.81,
+      "angle": 300.96,
+      "y": 62.0,
+      "replaces": ["w374535099"],
+      "vars": {
+        "id": "lt3",
+        "name": "LT-3",
+        "board": "Aaj koi class|listed nahi hai|Room locked",
+        "schedule": "Is hafte yahan koi class listed nahi hai. Chaabi security ke paas hai. LT-1 ya LT-2 dekh lo."
+      }
+    }
+  ]
+}

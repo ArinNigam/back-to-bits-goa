@@ -1,0 +1,9 @@
+{
+  "id": "food_fk",
+  "glb": "models/food_fk.glb",
+  "x": 258.0,
+  "z": -24.0,
+  "angle": 49.3,
+  "interiorDistance": 45,
+  "priority": 41
+}

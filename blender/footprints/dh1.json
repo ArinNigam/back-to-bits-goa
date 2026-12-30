@@ -1,0 +1,281 @@
+{
+ "id": "dh1",
+ "osm": "w969278388",
+ "name": "DH-1",
+ "kind": "hostel",
+ "origin": [
+  543.84,
+  -187.8
+ ],
+ "angle": 15.29,
+ "size": [
+  63.04,
+  38.68
+ ],
+ "bounds": [
+  -31.52,
+  -19.34,
+  31.52,
+  19.34
+ ],
+ "base": 63.8,
+ "osm_levels": null,
+ "osm_height": null,
+ "outer": [
+  [
+   -31.52,
+   19.34
+  ],
+  [
+   -31.44,
+   -19.34
+  ],
+  [
+   31.52,
+   -19.34
+  ],
+  [
+   31.28,
+   18.71
+  ]
+ ],
+ "holes": [],
+ "roads": [
+  {
+   "id": "w428719732",
+   "kind": "residential",
+   "name": null,
+   "width": 5.0,
+   "covered": false,
+   "pts": [
+    [
+     73.26,
+     34.79
+    ],
+    [
+     46.92,
+     47.09
+    ],
+    [
+     31.73,
+     63.71
+    ]
+   ]
+  },
+  {
+   "id": "w1061961422",
+   "kind": "service",
+   "name": null,
+   "width": 4.2,
+   "covered": false,
+   "pts": [
+    [
+     76.24,
+     19.7
+    ],
+    [
+     70.98,
+     20.13
+    ],
+    [
+     -44.55,
+     23.33
+    ],
+    [
+     -76.47,
+     20.13
+    ]
+   ]
+  },
+  {
+   "id": "w1061961423",
+   "kind": "service",
+   "name": null,
+   "width": 4.2,
+   "covered": false,
+   "pts": [
+    [
+     -44.55,
+     23.33
+    ],
+    [
+     -42.82,
+     -26.56
+    ],
+    [
+     -42.53,
+     -62.9
+    ]
+   ]
+  },
+  {
+   "id": "w1257351317",
+   "kind": "footway",
+   "name": "D Spine",
+   "width": 2.0,
+   "covered": false,
+   "pts": [
+    [
+     -75.73,
+     -27.09
+    ],
+    [
+     -42.82,
+     -26.56
+    ]
+   ]
+  },
+  {
+   "id": "w1568380298",
+   "kind": "footway",
+   "name": "D mess crossroad",
+   "width": 10.0,
+   "covered": false,
+   "pts": [
+    [
+     -42.82,
+     -26.56
+    ],
+    [
+     -35.03,
+     -26.74
+    ]
+   ]
+  },
+  {
+   "id": "w1568380298",
+   "kind": "footway",
+   "name": "D mess crossroad",
+   "width": 10.0,
+   "covered": false,
+   "pts": [
+    [
+     -35.03,
+     -26.74
+    ],
+    [
+     -34.54,
+     15.32
+    ],
+    [
+     76.31,
+     13.96
+    ]
+   ]
+  },
+  {
+   "id": "w1568380298",
+   "kind": "footway",
+   "name": "D mess crossroad",
+   "width": 10.0,
+   "covered": false,
+   "pts": [
+    [
+     -35.77,
+     -64.13
+    ],
+    [
+     -35.03,
+     -26.74
+    ]
+   ]
+  },
+  {
+   "id": "w1568380298",
+   "kind": "footway",
+   "name": "D mess crossroad",
+   "width": 10.0,
+   "covered": false,
+   "pts": [
+    [
+     -35.03,
+     -26.74
+    ],
+    [
+     31.47,
+     -25.98
+    ],
+    [
+     61.66,
+     -25.74
+    ],
+    [
+     76.01,
+     -25.72
+    ]
+   ]
+  }
+ ],
+ "neighbours": [
+  {
+   "id": "w969278389",
+   "name": "DH-2",
+   "kind": "hostel",
+   "centre": [
+    61.97,
+    -1.05
+   ],
+   "area": 2162
+  },
+  {
+   "id": "w969278390",
+   "name": "DH-4",
+   "kind": "hostel",
+   "centre": [
+    0.22,
+    -41.46
+   ],
+   "area": 2584
+  },
+  {
+   "id": "w969278391",
+   "name": "DH-3",
+   "kind": "hostel",
+   "centre": [
+    62.07,
+    -41.25
+   ],
+   "area": 2383
+  },
+  {
+   "id": "w1257355122",
+   "name": "DLT-7",
+   "kind": "lecture",
+   "centre": [
+    -64.47,
+    -46.7
+   ],
+   "area": 616
+  },
+  {
+   "id": "w1257355130",
+   "name": "DLT-6",
+   "kind": "lecture",
+   "centre": [
+    -64.2,
+    -6.91
+   ],
+   "area": 607
+  },
+  {
+   "id": "w1502383554",
+   "name": "DLT-5",
+   "kind": "lecture",
+   "centre": [
+    -93.22,
+    -6.29
+   ],
+   "area": 514
+  },
+  {
+   "id": "w1502383555",
+   "name": "DLT-8",
+   "kind": "lecture",
+   "centre": [
+    -93.1,
+    -46.45
+   ],
+   "area": 580
+  }
+ ]
+}

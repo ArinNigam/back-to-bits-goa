@@ -1,0 +1,11 @@
+{
+  "id": "mab_c",
+  "glb": "models/mab_c.glb",
+  "x": 262.16,
+  "z": -98.25,
+  "angle": 15,
+  "y": 62.81,
+  "replaces": ["w374527282"],
+  "interiorDistance": 6,
+  "vars": { "name": "C Wing" }
+}

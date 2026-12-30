@@ -1,0 +1,9 @@
+{
+  "id": "food_gaza",
+  "glb": "models/food_gaza.glb",
+  "x": -59.65,
+  "z": -32.9,
+  "angle": 225.4,
+  "interiorDistance": 45,
+  "priority": 40
+}

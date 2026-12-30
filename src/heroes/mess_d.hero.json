@@ -1,0 +1,17 @@
+{
+  "id": "mess_d",
+  "glb": "models/mess_d.glb",
+  "x": 675.38,
+  "z": -196.6,
+  "angle": 104.94,
+  "replaces": [
+    "w969278392"
+  ],
+  "interiorDistance": 32,
+  "detailDistance": 130,
+  "priority": 30,
+  "vars": {
+    "name": "D-Mess"
+  },
+  "y": 64.19
+}

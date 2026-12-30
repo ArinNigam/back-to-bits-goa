@@ -1,0 +1,1619 @@
+{
+ "places": [
+  {
+   "id": "a_mess",
+   "name": "A-Mess",
+   "category": "mess",
+   "x": -25.5,
+   "z": -43.5,
+   "radius": 31,
+   "osm": "w360813941",
+   "confidence": 0.9,
+   "caption": "Gyarah baj gaye? Ab A-Mess ko ANC bol.",
+   "interior": true,
+   "short": "A-Mess",
+   "aliases": [
+    "A Mess",
+    "AMess",
+    "ANC",
+    "A NC",
+    "A night canteen",
+    "night canteen",
+    "night mess",
+    "NC"
+   ]
+  },
+  {
+   "id": "a_spine",
+   "name": "A-Spine",
+   "category": "landmark",
+   "x": -130.46,
+   "z": 16.89,
+   "radius": 17,
+   "osm": "w362800556",
+   "confidence": 0.9,
+   "src": "OSM way/362800556, midpoint along covered footway.",
+   "aliases": [
+    "A spine",
+    "Aspine",
+    "A side walkway"
+   ],
+   "short": "A walk",
+   "caption": "Baarish tez hai? A-Spine se chalte hain."
+  },
+  {
+   "id": "admission_office",
+   "name": "Admission office",
+   "category": "academic",
+   "x": 331.0,
+   "z": -71.1,
+   "radius": 7,
+   "osm": "w374518627",
+   "confidence": 0.9,
+   "listed": false,
+   "short": "Admit",
+   "aliases": [
+    "admissions office",
+    "admissions"
+   ],
+   "caption": "Pehli baar CC ka raasta yahin poochha tha kya?"
+  },
+  {
+   "id": "ah1",
+   "name": "AH-1",
+   "category": "hostel",
+   "x": 64.0,
+   "z": -122.3,
+   "radius": 26,
+   "osm": "r5571273",
+   "confidence": 0.9,
+   "short": "AH-1",
+   "aliases": [
+    "AH1",
+    "AH 1",
+    "A hostel 1",
+    "A side 1"
+   ],
+   "caption": "AH-1 se Dome tak, chhat ke neeche chalte hain."
+  },
+  {
+   "id": "ah2",
+   "name": "AH-2",
+   "category": "hostel",
+   "x": 27.3,
+   "z": -86.3,
+   "radius": 26,
+   "osm": "r5571275",
+   "confidence": 0.9,
+   "caption": "Ghar aa gaye. Pankha full pe, almari khuli chhod de.",
+   "interior": true,
+   "aliases": [
+    "AH2",
+    "AH 2",
+    "A hostel 2",
+    "A side 2",
+    "home",
+    "my hostel",
+    "ghar"
+   ],
+   "short": "AH-2"
+  },
+  {
+   "id": "ah3",
+   "name": "AH-3",
+   "category": "hostel",
+   "x": -65.8,
+   "z": 7.6,
+   "radius": 26,
+   "osm": "r5571276",
+   "confidence": 0.9,
+   "short": "AH-3",
+   "aliases": [
+    "AH3",
+    "AH 3",
+    "A hostel 3",
+    "A side 3"
+   ],
+   "caption": "A-Mess mein kya hai? Yahin se dekh ke aate hain."
+  },
+  {
+   "id": "ah4",
+   "name": "AH-4",
+   "category": "hostel",
+   "x": -102.3,
+   "z": 44.1,
+   "radius": 26,
+   "osm": "r5571268",
+   "confidence": 0.9,
+   "short": "AH-4",
+   "aliases": [
+    "AH4",
+    "AH 4",
+    "A hostel 4",
+    "A side 4"
+   ],
+   "caption": "Ek kamra, ek pankha, aur poori wing apni."
+  },
+  {
+   "id": "ah5",
+   "name": "AH-5",
+   "category": "hostel",
+   "x": -138.1,
+   "z": 80.1,
+   "radius": 26,
+   "osm": "r5571269",
+   "confidence": 0.9,
+   "short": "AH-5",
+   "aliases": [
+    "AH5",
+    "AH 5",
+    "A hostel 5",
+    "A side 5"
+   ],
+   "caption": "Class tak ki walk mein toh neend bhi khul jaaye."
+  },
+  {
+   "id": "ah6",
+   "name": "AH-6",
+   "category": "hostel",
+   "x": -174.8,
+   "z": 116.9,
+   "radius": 26,
+   "osm": "r5571279",
+   "confidence": 0.9,
+   "short": "AH-6",
+   "aliases": [
+    "AH6",
+    "AH 6",
+    "A hostel 6",
+    "A side 6"
+   ],
+   "caption": "A-Spine pakad le, baarish aane wali hai."
+  },
+  {
+   "id": "ah7",
+   "name": "AH-7",
+   "category": "hostel",
+   "x": -44.1,
+   "z": -120.2,
+   "radius": 26,
+   "osm": "r5571277",
+   "confidence": 0.9,
+   "short": "AH-7",
+   "aliases": [
+    "AH7",
+    "AH 7",
+    "A hostel 7",
+    "A side 7"
+   ],
+   "caption": "Laundry deke aaun? Phir A-Mess chalte hain."
+  },
+  {
+   "id": "ah8",
+   "name": "AH-8",
+   "category": "hostel",
+   "x": -100.7,
+   "z": -63.0,
+   "radius": 26,
+   "osm": "r5571272",
+   "confidence": 0.9,
+   "short": "AH-8",
+   "aliases": [
+    "AH8",
+    "AH 8",
+    "A hostel 8",
+    "A side 8"
+   ],
+   "caption": "Peechhe wali row mein apni hi duniya thi."
+  },
+  {
+   "id": "ah9",
+   "name": "AH-9",
+   "category": "hostel",
+   "x": -205.2,
+   "z": 145.2,
+   "radius": 31,
+   "osm": "w1089934382",
+   "confidence": 0.9,
+   "short": "AH-9",
+   "aliases": [
+    "AH9",
+    "AH 9",
+    "A hostel 9",
+    "A side 9"
+   ],
+   "caption": "Lecture ka time dekh, abhi poora campus chalna hai!"
+  },
+  {
+   "id": "amul",
+   "name": "Amul Parlour · Red Chilly Cool Cafe",
+   "short": "Amul",
+   "category": "food",
+   "x": 282.24,
+   "z": -54.7,
+   "radius": 6,
+   "confidence": 0.5,
+   "src": "research/raw/food_shops.md, Amul. SubSpot node/12308518642 is a shared row reference only.",
+   "aliases": [
+    "Amul",
+    "Amul Parlour",
+    "Red Chilly Cool Cafe",
+    "Red Chilli Amul Cool Cafe",
+    "ice cream"
+   ],
+   "caption": "SubSpot ke bagal se ek ice cream bhi le aana."
+  },
+  {
+   "id": "animal_house",
+   "name": "Animal House",
+   "category": "academic",
+   "x": 382.3,
+   "z": -199.1,
+   "radius": 8,
+   "osm": "w1257355129",
+   "confidence": 0.9,
+   "listed": false,
+   "short": "Animal",
+   "aliases": [
+    "Animal House"
+   ]
+  },
+  {
+   "id": "auditorium",
+   "name": "Auditorium",
+   "short": "Audi",
+   "category": "academic",
+   "x": 278.1,
+   "z": -208.2,
+   "radius": 27,
+   "osm": "w374529423",
+   "confidence": 0.7,
+   "src": "research/raw/academic.md: tiled hexagonal hall behind the dome",
+   "aliases": [
+    "Audi",
+    "main auditorium"
+   ],
+   "caption": "Pehli orientation mein kahaan baithe the, yaad hai?"
+  },
+  {
+   "id": "augsd",
+   "name": "AUGSD",
+   "category": "academic",
+   "x": 215.5,
+   "z": -189.9,
+   "radius": 8,
+   "osm": "w374535094",
+   "confidence": 0.9,
+   "listed": false,
+   "short": "AUGSD",
+   "aliases": [
+    "registration",
+    "academic office"
+   ],
+   "caption": "Registration ka time aa gaya kya?"
+  },
+  {
+   "id": "avenue",
+   "confidence": 0.9,
+   "name": "Main Avenue",
+   "category": "landmark",
+   "x": -225.68,
+   "z": 298.06,
+   "listed": false,
+   "src": "OSM way/274058595, vertex on the gate road. research/raw/official.md §2 and youtube_exteriors.md, Main avenue.",
+   "short": "Ave",
+   "radius": 18,
+   "aliases": [
+    "main road",
+    "avenue",
+    "entrance road"
+   ],
+   "caption": "In palm ke beech se pehli walk yaad hai?"
+  },
+  {
+   "id": "b_dome",
+   "name": "B-Dome",
+   "category": "academic",
+   "x": 244.9,
+   "z": -176.0,
+   "radius": 23,
+   "osm": "w364881941",
+   "confidence": 0.9,
+   "interior": true,
+   "caption": "Pehle din registration, phir har baar yahin milna.",
+   "aliases": [
+    "Dome",
+    "B Dome",
+    "BDome",
+    "B wing"
+   ],
+   "short": "B-Dome"
+  },
+  {
+   "id": "badminton",
+   "confidence": 0.9,
+   "name": "SAC Badminton",
+   "category": "sports",
+   "x": -285.8,
+   "z": -115.28,
+   "listed": false,
+   "src": "OSM node/14288332772 in SAC. research/raw/sports_misc.md, SAC.",
+   "short": "Badm",
+   "radius": 12,
+   "aliases": [
+    "badminton court",
+    "SAC badminton"
+   ],
+   "caption": "Shuttle le aaya? Chaar court mein se ek toh milega."
+  },
+  {
+   "id": "basketball_new",
+   "name": "New Basketball Courts",
+   "category": "sports",
+   "x": -85,
+   "z": -337.5,
+   "radius": 24,
+   "confidence": 0.9,
+   "aliases": [
+    "basketball",
+    "bball",
+    "blue courts",
+    "synthetic basketball"
+   ],
+   "src": "Pair of OSM ways 1257355134 and 1257355135.",
+   "short": "New BB",
+   "caption": "Neela court, naarangi key. Sahi jagah aa gaye."
+  },
+  {
+   "id": "basketball_old",
+   "name": "Old Basketball Courts",
+   "category": "sports",
+   "x": -283,
+   "z": -161,
+   "radius": 24,
+   "confidence": 0.9,
+   "aliases": [
+    "basketball",
+    "bball",
+    "old basketball ground",
+    "concrete courts"
+   ],
+   "src": "Pair of OSM ways 790847485 and 790847486.",
+   "short": "Old BB",
+   "caption": "SAC ke paas waale purane court pe mil."
+  },
+  {
+   "id": "c_mess",
+   "name": "C-Mess",
+   "category": "mess",
+   "x": 100.0,
+   "z": 82.9,
+   "radius": 31,
+   "osm": "w360816636",
+   "confidence": 0.9,
+   "interior": true,
+   "short": "C-Mess",
+   "aliases": [
+    "C Mess",
+    "CMess",
+    "CNC",
+    "C NC",
+    "C night canteen",
+    "night canteen",
+    "night mess",
+    "NC"
+   ],
+   "caption": "Laal kursi pakad, main thaali leke aaya."
+  },
+  {
+   "id": "cc_labs",
+   "name": "CC Labs",
+   "category": "academic",
+   "x": 316.2,
+   "z": -71.8,
+   "radius": 9,
+   "osm": "w374518633",
+   "confidence": 0.9,
+   "short": "CC",
+   "aliases": [
+    "CC",
+    "CC Lab",
+    "Computer Centre",
+    "Computer Center"
+   ],
+   "caption": "Call centre jaisa dikhta hai, exam apna hai."
+  },
+  {
+   "id": "central_lawns",
+   "name": "Central Lawns",
+   "category": "nature",
+   "x": 26.5,
+   "z": 36.5,
+   "radius": 75,
+   "confidence": 0.9,
+   "aliases": [
+    "CL",
+    "lawns",
+    "central lawn",
+    "BITS-PILANI GOA"
+   ],
+   "short": "Lawns",
+   "caption": "C-Mess se A-Mess? Lawns se hoke chalte hain."
+  },
+  {
+   "id": "ch1",
+   "name": "CH-1",
+   "category": "hostel",
+   "x": 278.2,
+   "z": 64.0,
+   "radius": 30,
+   "osm": "r5571274",
+   "confidence": 0.9,
+   "short": "CH-1",
+   "aliases": [
+    "CH1",
+    "CH 1",
+    "C hostel 1",
+    "C side 1"
+   ],
+   "caption": "Chhat waali seedhiyan chadh ke ghar aa gaye."
+  },
+  {
+   "id": "ch2",
+   "name": "CH-2",
+   "category": "hostel",
+   "x": 185.4,
+   "z": -5.0,
+   "radius": 22,
+   "osm": "r5571280",
+   "confidence": 0.9,
+   "short": "CH-2",
+   "aliases": [
+    "CH2",
+    "CH 2",
+    "C hostel 2",
+    "C side 2"
+   ],
+   "caption": "C side pe hain, lib tak chaloge?"
+  },
+  {
+   "id": "ch3",
+   "name": "CH-3",
+   "category": "hostel",
+   "x": 155.9,
+   "z": 41.9,
+   "radius": 22,
+   "osm": "r5571266",
+   "confidence": 0.9,
+   "short": "CH-3",
+   "aliases": [
+    "CH3",
+    "CH 3",
+    "C hostel 3",
+    "C side 3"
+   ],
+   "caption": "C-Mess paas hi hai, chai pe milte hain."
+  },
+  {
+   "id": "ch4",
+   "name": "CH-4",
+   "category": "hostel",
+   "x": 46.6,
+   "z": 134.5,
+   "radius": 30,
+   "osm": "r5571270",
+   "confidence": 0.9,
+   "short": "CH-4",
+   "aliases": [
+    "CH4",
+    "CH 4",
+    "C hostel 4",
+    "C side 4"
+   ],
+   "caption": "C-Mess se laut rahe ho? Saath chalte hain."
+  },
+  {
+   "id": "ch5",
+   "name": "CH-5",
+   "category": "hostel",
+   "x": -7.5,
+   "z": 187.4,
+   "radius": 30,
+   "osm": "r5571271",
+   "confidence": 0.9,
+   "short": "CH-5",
+   "aliases": [
+    "CH5",
+    "CH 5",
+    "C hostel 5",
+    "C side 5"
+   ],
+   "caption": "Rassi se kapde le aa, phir badminton khelte hain."
+  },
+  {
+   "id": "ch7",
+   "name": "CH-7",
+   "category": "hostel",
+   "x": 131.0,
+   "z": 165.1,
+   "radius": 30,
+   "osm": "w1257355131",
+   "confidence": 0.9,
+   "short": "CH-7",
+   "aliases": [
+    "CH7",
+    "CH 7",
+    "C hostel 7",
+    "C side 7"
+   ],
+   "caption": "Itni seedhiyan! Ab khidki se nazara toh dekh."
+  },
+  {
+   "id": "chemistry_laboratory",
+   "name": "Chemistry Laboratory",
+   "category": "academic",
+   "x": 382.3,
+   "z": -158.8,
+   "radius": 17,
+   "osm": "w1257355128",
+   "confidence": 0.9,
+   "listed": false,
+   "short": "Chem",
+   "aliases": [
+    "chem lab",
+    "chemistry lab"
+   ]
+  },
+  {
+   "id": "childrens_park",
+   "name": "Children's Park",
+   "category": "nature",
+   "x": -319.4,
+   "z": 77.9,
+   "radius": 39,
+   "confidence": 0.9,
+   "short": "Park",
+   "aliases": [
+    "kids park",
+    "children's park",
+    "childrens park"
+   ],
+   "caption": "Jhoola khaali hai, bachpan yaad aa gaya?"
+  },
+  {
+   "id": "cricket_ground",
+   "name": "Cricket Ground",
+   "category": "sports",
+   "x": -179.6,
+   "z": -205.9,
+   "radius": 72,
+   "confidence": 0.9,
+   "short": "Crkt",
+   "aliases": [
+    "cricket field",
+    "cricket oval",
+    "cricket grounds",
+    "BCCI ground"
+   ],
+   "caption": "SAC ki terrace se ek over aur dekh lete hain."
+  },
+  {
+   "id": "cricket_nets",
+   "name": "Cricket Nets",
+   "category": "sports",
+   "x": -251.8,
+   "z": -182.0,
+   "radius": 23,
+   "confidence": 0.9,
+   "listed": false,
+   "short": "Nets",
+   "aliases": [
+    "nets",
+    "practice nets"
+   ],
+   "caption": "Nets pe mil, ek over daalna hai."
+  },
+  {
+   "id": "d_105",
+   "name": "D-105",
+   "category": "academic",
+   "x": 410.4,
+   "z": -134.1,
+   "radius": 5,
+   "confidence": 0.9,
+   "listed": false,
+   "src": "OSM node/13751863001. research/raw/academic.md §3.",
+   "short": "D105",
+   "aliases": [
+    "D105",
+    "D 105"
+   ]
+  },
+  {
+   "id": "d_151_computational_lab",
+   "name": "D-151 Computational Lab",
+   "category": "academic",
+   "x": 491.8,
+   "z": -91.9,
+   "radius": 6,
+   "confidence": 0.9,
+   "listed": false,
+   "src": "OSM node/13752030602. research/raw/academic.md §3.",
+   "short": "D151",
+   "aliases": [
+    "D151",
+    "D 151",
+    "computational lab"
+   ]
+  },
+  {
+   "id": "d_mess",
+   "name": "D-Mess",
+   "category": "mess",
+   "x": 671.8,
+   "z": -195.3,
+   "radius": 32,
+   "osm": "w969278392",
+   "confidence": 0.9,
+   "interior": true,
+   "short": "D-Mess",
+   "aliases": [
+    "D Mess",
+    "DMess",
+    "DNC",
+    "D NC",
+    "D night canteen",
+    "night canteen",
+    "night mess",
+    "NC"
+   ],
+   "caption": "DNC ke Schezwan noodles yaad hain?"
+  },
+  {
+   "id": "d_spine",
+   "name": "D-Spine",
+   "category": "academic",
+   "x": 402.12,
+   "z": -119.67,
+   "radius": 22,
+   "confidence": 0.9,
+   "osm": "w1257351317",
+   "caption": "Compres ke baad itni khaali lagti thi yeh jagah.",
+   "aliases": [
+    "Grand Spine",
+    "D spine",
+    "Dspine",
+    "D side walkway"
+   ],
+   "src": "OSM way/1257351317, midpoint along covered footway.",
+   "short": "Spine"
+  },
+  {
+   "id": "dh1",
+   "name": "DH-1",
+   "category": "hostel",
+   "x": 543.4,
+   "z": -182.1,
+   "radius": 29,
+   "osm": "w969278388",
+   "confidence": 0.9,
+   "short": "DH-1",
+   "aliases": [
+    "DH1",
+    "DH 1",
+    "D hostel 1",
+    "D side 1"
+   ],
+   "caption": "DH-4 waalon ko bulao, aaj dekhte hain!"
+  },
+  {
+   "id": "dh2",
+   "name": "DH-2",
+   "category": "hostel",
+   "x": 603.6,
+   "z": -198.3,
+   "radius": 29,
+   "osm": "w969278389",
+   "confidence": 0.9,
+   "short": "DH-2",
+   "aliases": [
+    "DH2",
+    "DH 2",
+    "D hostel 2",
+    "D side 2"
+   ],
+   "caption": "DH-3 se phir muqabla karein kya?"
+  },
+  {
+   "id": "dh3",
+   "name": "DH-3",
+   "category": "hostel",
+   "x": 614.1,
+   "z": -159.4,
+   "radius": 29,
+   "osm": "w969278391",
+   "confidence": 0.9,
+   "short": "DH-3",
+   "aliases": [
+    "DH3",
+    "DH 3",
+    "D hostel 3",
+    "D side 3"
+   ],
+   "caption": "Common room mein TT ya carrom? Toss kar le."
+  },
+  {
+   "id": "dh4",
+   "name": "DH-4",
+   "category": "hostel",
+   "x": 553.9,
+   "z": -143.2,
+   "radius": 29,
+   "osm": "w969278390",
+   "confidence": 0.9,
+   "short": "DH-4",
+   "aliases": [
+    "DH4",
+    "DH 4",
+    "D hostel 4",
+    "D side 4"
+   ],
+   "caption": "DH-1 se dosti apni jagah, muqabla apni jagah."
+  },
+  {
+   "id": "dh5",
+   "name": "DH-5",
+   "category": "hostel",
+   "x": 570.1,
+   "z": -80.8,
+   "radius": 36,
+   "osm": "w1257351315",
+   "confidence": 0.9,
+   "short": "DH-5",
+   "aliases": [
+    "DH5",
+    "DH 5",
+    "D hostel 5",
+    "D side 5"
+   ],
+   "caption": "Single room mil gaya. Ab baaki wing kidhar hai?"
+  },
+  {
+   "id": "dh6",
+   "name": "DH-6",
+   "category": "hostel",
+   "x": 631.8,
+   "z": -109.0,
+   "radius": 32,
+   "osm": "w1257351316",
+   "confidence": 0.9,
+   "short": "DH-6",
+   "aliases": [
+    "DH6",
+    "DH 6",
+    "D hostel 6",
+    "D side 6"
+   ],
+   "caption": "Single room ka sukoon, D-Mess bas paas mein."
+  },
+  {
+   "id": "dlt10",
+   "name": "DLT-10",
+   "category": "academic",
+   "x": 410.5,
+   "z": -103.3,
+   "radius": 14,
+   "osm": "w1257355121",
+   "confidence": 0.9,
+   "short": "DLT-10",
+   "aliases": [
+    "DLT10",
+    "DLT 10",
+    "lecture theatre 10",
+    "lecture theater 10"
+   ],
+   "caption": "Acads se aao toh dus number sabse pehle!"
+  },
+  {
+   "id": "dlt5",
+   "name": "DLT-5",
+   "category": "academic",
+   "x": 455.6,
+   "z": -157.2,
+   "radius": 14,
+   "osm": "w1502383554",
+   "confidence": 0.9,
+   "short": "DLT-5",
+   "aliases": [
+    "DLT5",
+    "DLT 5",
+    "lecture theatre 5",
+    "lecture theater 5"
+   ],
+   "caption": "DLT-5 aur 6, dono Spine ki ek hi taraf hain."
+  },
+  {
+   "id": "dlt6",
+   "name": "DLT-6",
+   "category": "academic",
+   "x": 483.7,
+   "z": -164.2,
+   "radius": 14,
+   "osm": "w1257355130",
+   "confidence": 0.9,
+   "short": "DLT-6",
+   "aliases": [
+    "DLT6",
+    "DLT 6",
+    "lecture theatre 6",
+    "lecture theater 6"
+   ],
+   "caption": "DLT-5 cross kar liya? Bas agli waali."
+  },
+  {
+   "id": "dlt7",
+   "name": "DLT-7",
+   "category": "academic",
+   "x": 494.0,
+   "z": -125.8,
+   "radius": 14,
+   "osm": "w1257355122",
+   "confidence": 0.9,
+   "short": "DLT-7",
+   "aliases": [
+    "DLT7",
+    "DLT 7",
+    "lecture theatre 7",
+    "lecture theater 7"
+   ],
+   "caption": "Saat ya aath? Ek baar timetable dekh le."
+  },
+  {
+   "id": "dlt8",
+   "name": "DLT-8",
+   "category": "academic",
+   "x": 466.3,
+   "z": -118.4,
+   "radius": 14,
+   "osm": "w1502383555",
+   "confidence": 0.9,
+   "short": "DLT-8",
+   "aliases": [
+    "DLT8",
+    "DLT 8",
+    "lecture theatre 8",
+    "lecture theater 8"
+   ],
+   "caption": "DLT-7 ke bagal mein hoon, tu kahaan hai?"
+  },
+  {
+   "id": "dlt9",
+   "name": "DLT-9",
+   "category": "academic",
+   "x": 438.2,
+   "z": -110.1,
+   "radius": 14,
+   "osm": "w1502383556",
+   "confidence": 0.9,
+   "aliases": [
+    "DLT9",
+    "DLT 9",
+    "lecture theatre 9",
+    "lecture theater 9",
+    "Mini Auditorium",
+    "Mini Audi"
+   ],
+   "short": "DLT-9",
+   "caption": "Mini Audi bola tha na, bade waale mein kyun gaye?"
+  },
+  {
+   "id": "dominos",
+   "name": "Domino's",
+   "category": "food",
+   "x": 551.08,
+   "z": -25.99,
+   "radius": 10,
+   "osm": "w1465670505",
+   "confidence": 0.5,
+   "interior": false,
+   "aliases": [
+    "Dominos",
+    "Dominoe's",
+    "Domino's Pizza",
+    "pizza"
+   ],
+   "src": "OSM node/9756344566, junction of ways 1077605598 and 1061961423. Approach only. Shop way/1465670505 is outside play (research/raw/food_shops.md, Domino's).",
+   "short": "Pizza",
+   "caption": "D side tak chale aaye, ab pizza toh banta hai."
+  },
+  {
+   "id": "flag_lawns",
+   "name": "Flag Lawns",
+   "category": "nature",
+   "x": 176.9,
+   "z": -113.6,
+   "radius": 28,
+   "confidence": 0.9,
+   "short": "Flag",
+   "aliases": [
+    "flag lawn",
+    "flagpole",
+    "flag post"
+   ],
+   "caption": "Jhanda dikha? Bas uske aage B-Dome hai."
+  },
+  {
+   "id": "food_king",
+   "name": "Food King",
+   "category": "food",
+   "x": 259.7,
+   "z": -25.9,
+   "radius": 10,
+   "confidence": 0.9,
+   "short": "FK",
+   "caption": "Lib mein ghot ke baad FK ka dosa pakka.",
+   "aliases": [
+    "FK",
+    "FoodKing"
+   ]
+  },
+  {
+   "id": "football_ground",
+   "name": "Football Ground",
+   "category": "sports",
+   "x": -76.7,
+   "z": -259.5,
+   "radius": 56,
+   "confidence": 0.9,
+   "short": "Footy",
+   "aliases": [
+    "football field",
+    "football pitch",
+    "soccer"
+   ],
+   "caption": "Ek aur goal, phir mess chalte hain."
+  },
+  {
+   "id": "gaza",
+   "name": "Gaza · Gajalaxmi Snacks",
+   "category": "food",
+   "x": -49.8,
+   "z": -44.2,
+   "radius": 10,
+   "confidence": 0.9,
+   "short": "Gaza",
+   "caption": "Mess ka mood nahi? Cheese palti pav ho jaaye.",
+   "aliases": [
+    "Gaza",
+    "Gaja",
+    "Gajja",
+    "Gajalaxmi",
+    "Gajlaxmi",
+    "Gajalakshmi",
+    "Shree Gajlaxmi Snacks",
+    "Shree Gajalaxmi Snacks"
+   ]
+  },
+  {
+   "id": "green_house",
+   "name": "Green House",
+   "category": "academic",
+   "x": 364.9,
+   "z": -197.7,
+   "radius": 8,
+   "osm": "w1371613508",
+   "confidence": 0.9,
+   "listed": false,
+   "short": "Green",
+   "aliases": [
+    "greenhouse"
+   ]
+  },
+  {
+   "id": "guest_house",
+   "name": "Visitors' Guest House",
+   "category": "landmark",
+   "x": -145.2,
+   "z": 359.8,
+   "radius": 25,
+   "osm": "w346559952",
+   "confidence": 0.9,
+   "short": "VGH",
+   "aliases": [
+    "VGH",
+    "guest house",
+    "visitors guesthouse",
+    "visitor's guest house"
+   ],
+   "caption": "Gate se aaye? Woh lawn waala VGH hai."
+  },
+  {
+   "id": "gym",
+   "name": "Gym",
+   "category": "sports",
+   "x": -264.4,
+   "z": -118.5,
+   "radius": 10,
+   "confidence": 0.5,
+   "src": "SAC way/360813949 centre only. research/raw/youtube_interiors.md §7.",
+   "interior": true,
+   "aliases": [
+    "gymnasium",
+    "SAC gym"
+   ],
+   "short": "Gym",
+   "caption": "Chappalon mein apni jodi dhoondh ke dikha."
+  },
+  {
+   "id": "hair_salon",
+   "name": "Maharaja Hair Dressers",
+   "short": "Salon",
+   "category": "shop",
+   "x": -172.6,
+   "z": -103,
+   "radius": 6,
+   "confidence": 0.5,
+   "src": "Shopping Complex relation/5571278 centre only. Shop 3 filmed in research/raw/youtube_interiors.md §8.",
+   "interior": true,
+   "caption": "Shop no. 3 ka handsome waala board yaad hai?",
+   "aliases": [
+    "hair salon",
+    "barber",
+    "salon",
+    "saloon",
+    "haircut",
+    "Maharaja",
+    "shop 3"
+   ]
+  },
+  {
+   "id": "ic",
+   "name": "Institute Cafeteria",
+   "category": "food",
+   "x": 256.5,
+   "z": -186.9,
+   "radius": 10,
+   "confidence": 0.9,
+   "short": "IC",
+   "caption": "Dome se neeche utar, coffee pe milte hain.",
+   "aliases": [
+    "IC",
+    "Insti cafe",
+    "cafeteria",
+    "Shetty Sons",
+    "Nescafe counter",
+    "CCD",
+    "Cafe Coffee Day"
+   ]
+  },
+  {
+   "id": "ice_n_spice",
+   "name": "Ice n Spice",
+   "category": "food",
+   "x": 114.8,
+   "z": -158.0,
+   "radius": 11,
+   "confidence": 0.9,
+   "short": "INS",
+   "caption": "Shawarma khatam? Cheese Maggi aur Oreo shake de do.",
+   "aliases": [
+    "INS",
+    "Ice and Spice",
+    "Ice & Spice",
+    "Ice 'n' Spice",
+    "Caffe Ice 'n' Spice",
+    "Juice Centre"
+   ]
+  },
+  {
+   "id": "laundry",
+   "name": "Laundry",
+   "category": "shop",
+   "x": -172.6,
+   "z": -103,
+   "radius": 6,
+   "confidence": 0.5,
+   "src": "Shopping Complex relation/5571278 centre only. Counter filmed in research/raw/youtube_interiors.md §8.",
+   "listed": false,
+   "short": "Wash",
+   "aliases": [
+    "laundry service",
+    "dhobi"
+   ],
+   "caption": "Kapdon ka bag laaya? Laundry bhi nipta le."
+  },
+  {
+   "id": "library",
+   "name": "Library",
+   "category": "academic",
+   "x": 258.1,
+   "z": -49.8,
+   "radius": 33,
+   "osm": "w374521827",
+   "confidence": 0.9,
+   "short": "Lib",
+   "interior": true,
+   "caption": "Lib ke paas Mongi ka Coke float yaad hai?",
+   "aliases": [
+    "Lib",
+    "Central Library",
+    "reading hall",
+    "Mongi",
+    "Monginis"
+   ]
+  },
+  {
+   "id": "lovers_lane",
+   "name": "Lovers Lane",
+   "category": "landmark",
+   "x": 248.8,
+   "z": -320.1,
+   "radius": 19,
+   "osm": "w346559957",
+   "confidence": 0.9,
+   "src": "OSM service road named 'Lovers Lane'",
+   "short": "L Lane",
+   "aliases": [
+    "Lovers' Lane",
+    "Lover's Lane",
+    "loverslane"
+   ],
+   "caption": "LT ke peechhe waali road pe ek chakkar aur?"
+  },
+  {
+   "id": "lt1",
+   "name": "LT-1",
+   "category": "academic",
+   "x": 345.9,
+   "z": -143.6,
+   "radius": 16,
+   "osm": "w374527287",
+   "confidence": 0.9,
+   "interior": true,
+   "aliases": [
+    "LT1",
+    "LT 1",
+    "lecture theatre 1",
+    "lecture theater 1"
+   ],
+   "short": "LT-1",
+   "caption": "MATH F211 ka lecture hai, seat rakhna!"
+  },
+  {
+   "id": "lt2",
+   "name": "LT-2",
+   "category": "academic",
+   "x": 337.8,
+   "z": -177.1,
+   "radius": 18,
+   "osm": "w374527286",
+   "confidence": 0.9,
+   "interior": true,
+   "aliases": [
+    "LT2",
+    "LT 2",
+    "lecture theatre 2",
+    "lecture theater 2"
+   ],
+   "short": "LT-2",
+   "caption": "LT-1 se nikal, bagal mein hi toh LT-2 hai."
+  },
+  {
+   "id": "lt3",
+   "name": "LT-3",
+   "category": "academic",
+   "x": 245.2,
+   "z": -269.7,
+   "radius": 16,
+   "osm": "w374535099",
+   "confidence": 0.9,
+   "interior": true,
+   "aliases": [
+    "LT3",
+    "LT 3",
+    "lecture theatre 3",
+    "lecture theater 3"
+   ],
+   "short": "LT-3",
+   "caption": "Dome ke peechhe aa, LT-3 pe milte hain."
+  },
+  {
+   "id": "lt4",
+   "name": "LT-4",
+   "category": "academic",
+   "x": 213.7,
+   "z": -278.6,
+   "radius": 18,
+   "osm": "w374535100",
+   "confidence": 0.9,
+   "interior": true,
+   "aliases": [
+    "LT4",
+    "LT 4",
+    "lecture theatre 4",
+    "lecture theater 4"
+   ],
+   "short": "LT-4",
+   "caption": "Arre yeh LT-3 hai, apna wala toh bagal mein hai."
+  },
+  {
+   "id": "main_building",
+   "name": "Main Academic Building",
+   "category": "academic",
+   "x": 233.1,
+   "z": -224.6,
+   "radius": 53,
+   "osm": "r5571281",
+   "confidence": 0.9,
+   "short": "Acads",
+   "aliases": [
+    "Acads",
+    "Main Building",
+    "A wing",
+    "B wing",
+    "C wing",
+    "academic block"
+   ],
+   "caption": "A wing jaana tha? Dome se left lena tha yaar."
+  },
+  {
+   "id": "main_gate",
+   "name": "Main Gate",
+   "category": "landmark",
+   "x": -241.6,
+   "z": 401.7,
+   "radius": 20,
+   "osm": "w1479724986",
+   "confidence": 0.9,
+   "interior": true,
+   "caption": "Saadhe dus hone waale hain, gate kitna door hai?",
+   "aliases": [
+    "gate",
+    "security",
+    "entrance gate",
+    "main gate security",
+    "NH 566",
+    "NH17B"
+   ],
+   "short": "Gate"
+  },
+  {
+   "id": "medical_centre",
+   "name": "Medical Centre",
+   "short": "Med C",
+   "category": "landmark",
+   "x": -207.6,
+   "z": -58.2,
+   "radius": 21,
+   "osm": "r5571267",
+   "confidence": 0.9,
+   "src": "research/raw/sports_misc.md: masterplan 5.2 = OSM relation 5571267",
+   "aliases": [
+    "Med C",
+    "MedC",
+    "Medical Center",
+    "hospital",
+    "clinic",
+    "OPD"
+   ],
+   "caption": "Woh hara board dikha? Haan, wahi Med C."
+  },
+  {
+   "id": "nab",
+   "name": "New Academic Block",
+   "category": "academic",
+   "x": 514.3,
+   "z": -45.8,
+   "radius": 38,
+   "osm": "w1257355125",
+   "confidence": 0.9,
+   "short": "NAB",
+   "aliases": [
+    "NAB",
+    "New Acads",
+    "D block"
+   ],
+   "caption": "Raat ko NAB dekha? Ek chakkar aur laga lete hain."
+  },
+  {
+   "id": "nescafe",
+   "name": "Nescafe",
+   "category": "food",
+   "x": 265.1,
+   "z": -32.3,
+   "radius": 6,
+   "confidence": 0.7,
+   "src": "research/raw/food_shops.md, Nescafe. SWD 2023–24 plan 5.6 near Food King. Separate IC counter filmed, outdoor status uncertain.",
+   "aliases": [
+    "Nescafé",
+    "Nes",
+    "coffee"
+   ],
+   "short": "Nes",
+   "caption": "Garam Maggi ke saath thandi iced tea chalegi?"
+  },
+  {
+   "id": "physics_observatory",
+   "name": "Physics Observatory",
+   "category": "academic",
+   "x": 515.7,
+   "z": -5.2,
+   "radius": 8,
+   "osm": "w1489509108",
+   "confidence": 0.7,
+   "listed": false,
+   "src": "OSM way/1489509108. Official tour pin is ~150 m west. research/raw/official.md §8.",
+   "short": "Obs",
+   "aliases": [
+    "observatory",
+    "telescope"
+   ]
+  },
+  {
+   "id": "red_chillies",
+   "name": "Red Chillies",
+   "category": "food",
+   "x": -190.1,
+   "z": -120.7,
+   "radius": 11,
+   "confidence": 0.9,
+   "short": "RC",
+   "interior": true,
+   "caption": "Treat teri hai? RC ka cheese garlic naan pakka.",
+   "aliases": [
+    "RC",
+    "Red Chilly",
+    "Red Chilli",
+    "Red Chilies",
+    "Red Chilly Restaurant",
+    "restaurant"
+   ]
+  },
+  {
+   "id": "relish",
+   "name": "Relish food truck",
+   "category": "food",
+   "x": 479.2,
+   "z": -207.2,
+   "radius": 8,
+   "confidence": 0.7,
+   "listed": false,
+   "src": "OSM node/12308515371. research/raw/food_shops.md, Relish. Current parking spot unknown.",
+   "short": "Truck",
+   "aliases": [
+    "Relish",
+    "food truck",
+    "D side truck"
+   ],
+   "caption": "D side ka food truck yaad hai?"
+  },
+  {
+   "id": "sac",
+   "name": "Student Activity Centre",
+   "category": "sports",
+   "x": -264.4,
+   "z": -118.5,
+   "radius": 43,
+   "osm": "w360813949",
+   "confidence": 0.9,
+   "short": "SAC",
+   "interior": true,
+   "caption": "Chaar court hain, badminton ka number aaya kya?",
+   "aliases": [
+    "SAC",
+    "Student Activity Center",
+    "Students Activity Centre",
+    "badminton",
+    "TT",
+    "table tennis",
+    "squash",
+    "indoor games",
+    "carrom",
+    "dance hall",
+    "pool table"
+   ]
+  },
+  {
+   "id": "sbi",
+   "name": "SBI and ATM",
+   "category": "shop",
+   "x": -183.4,
+   "z": -92.6,
+   "radius": 7,
+   "confidence": 0.9,
+   "short": "SBI",
+   "aliases": [
+    "bank",
+    "ATM",
+    "State Bank of India",
+    "SBI ATM"
+   ],
+   "caption": "ATM ki line mein tu bhi? Chal, saath rukte hain."
+  },
+  {
+   "id": "shopping_complex",
+   "name": "Shopping Complex",
+   "category": "shop",
+   "x": -172.6,
+   "z": -103,
+   "radius": 28,
+   "confidence": 0.9,
+   "short": "SC",
+   "osm": "r5571278",
+   "interior": true,
+   "aliases": [
+    "SC",
+    "shopping",
+    "shopping centre",
+    "shops",
+    "tailor",
+    "Xerox",
+    "Pragati",
+    "stationery",
+    "beauty parlour"
+   ],
+   "caption": "Workshop coat ka naap deke, laundry bhi le aana."
+  },
+  {
+   "id": "smokers_lane",
+   "name": "Smokers Lane",
+   "category": "landmark",
+   "x": -78.3,
+   "z": -361.2,
+   "radius": 16,
+   "osm": "w362814378",
+   "confidence": 0.9,
+   "src": "OSM service road named 'Smokers Lane'",
+   "aliases": [
+    "Smokers' Lane",
+    "Smoker's Lane",
+    "smokerslane"
+   ],
+   "short": "S Lane",
+   "caption": "Court ke peechhe lambi walk yaad hai?"
+  },
+  {
+   "id": "solar_farm",
+   "name": "Solar Farm",
+   "category": "landmark",
+   "x": 120.2,
+   "z": 356.2,
+   "radius": 51,
+   "confidence": 0.9,
+   "listed": false,
+   "short": "Solar",
+   "aliases": [
+    "solar plant",
+    "solar panels"
+   ],
+   "caption": "Highway ke paas itne saare solar panel!"
+  },
+  {
+   "id": "squash",
+   "confidence": 0.7,
+   "name": "Squash Court",
+   "category": "sports",
+   "x": -276.52,
+   "z": -133.64,
+   "listed": false,
+   "src": "OSM node/14288340132 names Squash Court but tags tennis. research/raw/sports_misc.json #squash and youtube_interiors.md §7 support squash.",
+   "short": "Squash",
+   "radius": 6,
+   "aliases": [
+    "squash court"
+   ],
+   "caption": "Non-marking shoes laaye ho na?"
+  },
+  {
+   "id": "subspot",
+   "name": "SubSpot",
+   "category": "food",
+   "x": 282.2,
+   "z": -54.7,
+   "radius": 7,
+   "confidence": 0.9,
+   "aliases": [
+    "Sub Spot",
+    "Sub-Spot"
+   ],
+   "short": "Sub",
+   "caption": "Laal table pe mil, veg sub leke aata hoon."
+  },
+  {
+   "id": "supermarket",
+   "name": "Shetty Mart",
+   "category": "shop",
+   "x": -174.4,
+   "z": -85.5,
+   "radius": 9,
+   "confidence": 0.9,
+   "interior": true,
+   "caption": "Borkar's, Malakar ya Shetty's? Apna batch batao.",
+   "aliases": [
+    "supermarket",
+    "super market",
+    "supermart",
+    "J V Shetty Mega Mart",
+    "JV Shetty",
+    "Shetty's",
+    "Shettys",
+    "Malakar",
+    "Malakar's",
+    "Malakar Super Market",
+    "Borkar",
+    "Borkars",
+    "Borkar's",
+    "Borkar's Super Store"
+   ],
+   "short": "Mart"
+  },
+  {
+   "id": "temple",
+   "name": "Birla Radha Krishna Mandir",
+   "category": "landmark",
+   "x": -282.6,
+   "z": 357.7,
+   "radius": 32,
+   "osm": "w1479724991",
+   "confidence": 0.9,
+   "short": "Mandir",
+   "aliases": [
+    "temple",
+    "mandir",
+    "Birla Mandir",
+    "Birla temple"
+   ],
+   "src": "OSM way/1479724991 outside play. View from the gate side.",
+   "caption": "Gate ke paas waala safed mandir yaad hai?"
+  },
+  {
+   "id": "tennis",
+   "name": "Tennis Courts",
+   "category": "sports",
+   "x": -124.5,
+   "z": -333,
+   "radius": 21,
+   "confidence": 0.9,
+   "src": "Pair of OSM ways 362814500 and 1257355133.",
+   "short": "Tennis",
+   "aliases": [
+    "lawn tennis",
+    "tennis court"
+   ],
+   "caption": "Hari fence ke andar dono court yaad hain?"
+  },
+  {
+   "id": "volleyball",
+   "name": "Volleyball Courts",
+   "category": "sports",
+   "x": -76.5,
+   "z": -174.5,
+   "radius": 21,
+   "confidence": 0.9,
+   "src": "Pair of OSM ways 790847487 and 790847488.",
+   "short": "Volley",
+   "aliases": [
+    "volley",
+    "volleyball ground",
+    "volleyball court"
+   ],
+   "caption": "Laal mitti pe ek serve aur, phir pakka chalte hain."
+  },
+  {
+   "id": "workshop",
+   "name": "Workshop",
+   "category": "academic",
+   "x": 116.8,
+   "z": -278.1,
+   "radius": 24,
+   "confidence": 0.9,
+   "short": "Wkshop",
+   "aliases": [
+    "Workshop Practice",
+    "ME F112",
+    "mechanical workshop"
+   ],
+   "caption": "Workshop coat silwa liya? ME F112 hai bhai."
+  }
+ ]
+}

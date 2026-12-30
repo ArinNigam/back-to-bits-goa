@@ -1,0 +1,31 @@
+{
+  "id": "ah_78",
+  "glb": "models/ah_78.glb",
+  "x": -41.99,
+  "z": -118.37,
+  "angle": 44.5,
+  "replaces": [
+    "r5571277"
+  ],
+  "detailDistance": 75,
+  "priority": 60,
+  "vars": {
+    "name": "AH-7",
+    "place": "ah7"
+  },
+  "copies": [
+    {
+      "id": "ah8",
+      "x": -98.78,
+      "z": -61.57,
+      "angle": 45.65,
+      "replaces": [
+        "r5571272"
+      ],
+      "vars": {
+        "name": "AH-8",
+        "place": "ah8"
+      }
+    }
+  ]
+}

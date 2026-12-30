@@ -1,0 +1,219 @@
+/* The order sheet looks like the laminated menu card lying on the counter. */
+.fd-sheet {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: max(14px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  background: rgba(20, 10, 5, 0.42);
+  pointer-events: auto;
+  font-family: var(--ui-font);
+  color: var(--ink, #2c1a12);
+}
+.fd-sheet[hidden] {
+  display: none;
+}
+.fd-card {
+  display: flex;
+  flex-direction: column;
+  width: min(720px, 100%);
+  max-height: 100%;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--cream, #fff3da), var(--plaster, #f7e9cb));
+  border-radius: 10px;
+  box-shadow: 0 0 0 3px var(--fd-bg), 0 24px 60px rgba(20, 8, 2, 0.55);
+}
+.fd-card header {
+  flex: none;
+  padding: 14px 20px 12px;
+  text-align: center;
+  background: var(--fd-bg);
+  color: var(--fd-fg);
+}
+.fd-card h2 {
+  margin: 0;
+  font-size: clamp(20px, 4vw, 30px);
+  font-weight: 800;
+  line-height: 1.1;
+}
+.fd-card header p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+.fd-items {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 10px;
+  padding: 12px;
+}
+.fd-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 3px 12px 3px 6px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  font: 700 16px/1.2 var(--ui-font);
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.fd-item canvas {
+  width: 48px;
+  height: 48px;
+  flex: none;
+}
+.fd-item span {
+  flex: 1;
+  min-width: 0;
+}
+.fd-item small {
+  display: block;
+  margin-top: 1px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2, #6b4d3a);
+}
+.fd-item b {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.fd-item:focus {
+  outline: none;
+  background: var(--fd-bg);
+  color: var(--fd-fg);
+}
+.fd-item:focus small {
+  color: inherit;
+}
+.fd-item:active {
+  transform: translateY(1px);
+}
+.fd-card footer {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
+  padding: 10px 14px 12px 18px;
+  border-top: 2px dashed rgba(107, 77, 58, 0.4);
+  font-size: 14px;
+  font-weight: 600;
+}
+.fd-keys {
+  color: var(--ink-2, #6b4d3a);
+}
+.fd-sheet kbd {
+  font: 800 11px/1 var(--ui-font);
+  padding: 3px 6px;
+  margin: 0 2px;
+  border-radius: 4px;
+  background: #fff;
+  color: var(--ink, #2c1a12);
+  box-shadow: 0 1.5px 0 rgba(44, 26, 18, 0.45);
+}
+.fd-close {
+  margin-left: auto;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--tile, #b5533c);
+  color: var(--cream, #fff3da);
+  font: 800 15px/1 var(--ui-font);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.fd-close kbd {
+  margin-left: 8px;
+}
+.fd-close:focus-visible {
+  outline: 3px solid var(--marigold, #f4b13e);
+  outline-offset: 2px;
+}
+
+.fd-ticket {
+  position: absolute;
+  left: 50%;
+  bottom: calc(118px + env(safe-area-inset-bottom, 0px));
+  width: min(300px, 80vw);
+  padding: 8px 14px 10px;
+  background: var(--cream, #fff3da);
+  color: var(--ink, #2c1a12);
+  font-family: var(--ui-font);
+  border-radius: 3px;
+  box-shadow: 0 8px 20px rgba(20, 8, 2, 0.35);
+  opacity: 0;
+  transform: translate(-50%, 14px);
+  transition: opacity 0.2s, transform 0.2s;
+  pointer-events: none;
+}
+.fd-ticket.on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.fd-ticket small {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2, #6b4d3a);
+}
+.fd-ticket b {
+  font-size: 16px;
+  font-weight: 800;
+}
+.fd-ticket > i {
+  display: block;
+  height: 5px;
+  margin-top: 6px;
+  border-radius: 3px;
+  background: rgba(107, 77, 58, 0.25);
+  overflow: hidden;
+}
+.fd-ticket > i > i {
+  display: block;
+  height: 100%;
+  background: var(--tile, #b5533c);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.15s linear;
+}
+@media (max-width: 620px) {
+  .fd-items {
+    grid-template-columns: 1fr;
+  }
+  .fd-keys {
+    display: none;
+  }
+}
+@media (max-height: 460px) {
+  .fd-card header {
+    padding: 6px 16px;
+  }
+  .fd-card header p {
+    display: inline;
+  }
+  .fd-item {
+    min-height: 48px;
+  }
+  .fd-card footer {
+    padding: 5px 10px 6px 16px;
+  }
+  .fd-ticket {
+    bottom: 74px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fd-ticket {
+    transition: none;
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "sac",
+  "glb": "models/sac.glb",
+  "x": -256.65,
+  "z": -115.29,
+  "angle": 8.55,
+  "replaces": ["w360813949"],
+  "interiorDistance": 30,
+  "detailDistance": 150,
+  "vars": { "name": "Student Activity Centre" }
+}

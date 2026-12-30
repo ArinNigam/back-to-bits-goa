@@ -1,0 +1,289 @@
+{
+ "id": "lt1",
+ "osm": "w374527287",
+ "name": "LT-1",
+ "kind": "lecture",
+ "origin": [
+  345.9,
+  -143.51
+ ],
+ "angle": 14.05,
+ "size": [
+  25.48,
+  25.38
+ ],
+ "bounds": [
+  -12.74,
+  -12.69,
+  12.74,
+  12.69
+ ],
+ "base": 65.32,
+ "osm_levels": null,
+ "osm_height": 10.0,
+ "outer": [
+  [
+   -0.4,
+   12.69
+  ],
+  [
+   -12.74,
+   0.3
+  ],
+  [
+   -12.21,
+   -12.69
+  ],
+  [
+   0.23,
+   -12.63
+  ],
+  [
+   12.57,
+   -0.23
+  ],
+  [
+   12.74,
+   12.69
+  ]
+ ],
+ "holes": [],
+ "roads": [
+  {
+   "id": "w978901703",
+   "kind": "service",
+   "name": null,
+   "width": 4.2,
+   "covered": false,
+   "pts": [
+    [
+     31.45,
+     -37.42
+    ],
+    [
+     31.49,
+     -44.95
+    ]
+   ]
+  },
+  {
+   "id": "w362800559",
+   "kind": "service",
+   "name": null,
+   "width": 4.2,
+   "covered": false,
+   "pts": [
+    [
+     -22.72,
+     51.72
+    ],
+    [
+     -27.58,
+     46.88
+    ],
+    [
+     -34.31,
+     37.88
+    ],
+    [
+     -41.33,
+     35.36
+    ]
+   ]
+  },
+  {
+   "id": "w1257351317",
+   "kind": "footway",
+   "name": "D Spine",
+   "width": 2.0,
+   "covered": false,
+   "pts": [
+    [
+     -47.88,
+     -40.04
+    ],
+    [
+     17.06,
+     -37.89
+    ],
+    [
+     31.45,
+     -37.42
+    ],
+    [
+     39.34,
+     -37.12
+    ]
+   ]
+  },
+  {
+   "id": "w1257351319",
+   "kind": "service",
+   "name": null,
+   "width": 4.2,
+   "covered": false,
+   "pts": [
+    [
+     16.81,
+     -54.43
+    ],
+    [
+     17.06,
+     -37.89
+    ]
+   ]
+  },
+  {
+   "id": "w1371613506",
+   "kind": "track",
+   "name": null,
+   "width": 3.0,
+   "covered": false,
+   "pts": [
+    [
+     15.77,
+     57.54
+    ],
+    [
+     18.96,
+     52.28
+    ],
+    [
+     19.96,
+     41.45
+    ],
+    [
+     22.23,
+     30.01
+    ],
+    [
+     20.92,
+     19.36
+    ],
+    [
+     18.5,
+     14.4
+    ]
+   ]
+  },
+  {
+   "id": "w1371613509",
+   "kind": "footway",
+   "name": null,
+   "width": 2.0,
+   "covered": false,
+   "pts": [
+    [
+     20.92,
+     19.36
+    ],
+    [
+     56.88,
+     21.34
+    ]
+   ]
+  }
+ ],
+ "neighbours": [
+  {
+   "id": "w364881941",
+   "name": "B-Dome",
+   "kind": "dome",
+   "centre": [
+    -90.08,
+    56.06
+   ],
+   "area": 308
+  },
+  {
+   "id": "w374518627",
+   "name": "Admission office",
+   "kind": "academic",
+   "centre": [
+    -32.0,
+    -66.62
+   ],
+   "area": 27
+  },
+  {
+   "id": "w374518633",
+   "name": "CC-Labs",
+   "kind": "academic",
+   "centre": [
+    -46.23,
+    -62.38
+   ],
+   "area": 54
+  },
+  {
+   "id": "w374527286",
+   "name": "LT-2",
+   "kind": "lecture",
+   "centre": [
+    0.3,
+    34.59
+   ],
+   "area": 514
+  },
+  {
+   "id": "w1257355121",
+   "name": "DLT-10",
+   "kind": "lecture",
+   "centre": [
+    52.88,
+    -54.64
+   ],
+   "area": 621
+  },
+  {
+   "id": "w1257355127",
+   "name": null,
+   "kind": "generic",
+   "centre": [
+    62.99,
+    -16.55
+   ],
+   "area": 1406
+  },
+  {
+   "id": "w1257355128",
+   "name": "Chemistry Laboratory",
+   "kind": "academic",
+   "centre": [
+    38.98,
+    6.0
+   ],
+   "area": 658
+  },
+  {
+   "id": "w1257355129",
+   "name": "Animal House",
+   "kind": "academic",
+   "centre": [
+    48.77,
+    45.15
+   ],
+   "area": 170
+  },
+  {
+   "id": "w1371613508",
+   "name": "Green House",
+   "kind": "greenhouse",
+   "centre": [
+    31.59,
+    47.93
+   ],
+   "area": 180
+  },
+  {
+   "id": "w1502383556",
+   "name": "DLT-9",
+   "kind": "lecture",
+   "centre": [
+    81.43,
+    -54.8
+   ],
+   "area": 466
+  }
+ ]
+}

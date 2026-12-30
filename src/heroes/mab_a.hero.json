@@ -1,0 +1,11 @@
+{
+  "id": "mab_a",
+  "glb": "models/mab_a.glb",
+  "x": 171.46,
+  "z": -193.37,
+  "angle": -15,
+  "y": 62.81,
+  "replaces": ["w374535094"],
+  "interiorDistance": 9999,
+  "vars": { "name": "A Wing" }
+}

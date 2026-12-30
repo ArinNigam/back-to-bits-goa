@@ -1,0 +1,798 @@
+/* Challenges, collectibles, postcards and the first-ten-minutes thread. Uses the interface's own variables and
+   pieces (ui.css): green signboards for what is live on screen, cream plaster panels for what you read. */
+
+/* ---------- the run tracker */
+.md-hud {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: calc(var(--gap) + var(--st));
+  transform: translateX(-50%);
+  display: grid;
+  grid-template-columns: auto auto auto;
+  align-items: center;
+  gap: 4px 16px;
+  padding: 9px 12px 10px 18px;
+  min-width: 330px;
+  max-width: calc(100vw - 460px);
+  visibility: hidden;
+  font-variant-numeric: tabular-nums;
+}
+.bu.playing .md-hud {
+  visibility: visible;
+}
+.bu[data-modal] .md-hud,
+.bu[data-modal] .md-goal,
+.bu[data-modal] .md-go {
+  visibility: hidden;
+}
+.md-hud small {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  opacity: 0.85;
+  white-space: nowrap;
+}
+.md-hud-time {
+  display: block;
+  font-size: 34px;
+  line-height: 1;
+  font-weight: 800;
+  color: #ffd67a;
+}
+.md-hud[data-m='2'] .md-hud-time {
+  color: #eef1f3;
+}
+.md-hud[data-m='1'] .md-hud-time {
+  color: #f0b383;
+}
+.md-hud[data-m='0'] .md-hud-time {
+  color: var(--cream);
+}
+.md-hud-r {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  text-align: right;
+}
+.md-hud-obj {
+  font-size: 16px;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.md-hud-next {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--marigold);
+  white-space: nowrap;
+}
+.md-hud-btns {
+  display: flex;
+  gap: 6px;
+}
+.bu .md-hud-btns button {
+  position: relative;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 8px;
+  color: var(--cream);
+  font-weight: 800;
+  font-size: 14px;
+  background: rgba(255, 243, 218, 0.14);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 243, 218, 0.35);
+}
+.bu .md-hud-btns button[data-md='action'] {
+  background: var(--marigold);
+  color: var(--ink);
+  padding: 0 14px;
+  box-shadow: 0 3px 0 #a8741a;
+}
+.md-hud-meter {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12px;
+  font-weight: 800;
+}
+.md-hud-meter i {
+  flex: 1;
+  height: 9px;
+  border-radius: 5px;
+  background: rgba(255, 243, 218, 0.22);
+  overflow: hidden;
+}
+.md-hud-meter em {
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform-origin: left;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #ffd67a, #ff7a3d);
+}
+body.md-run #ui > .toasts {
+  top: calc(96px + var(--st));
+}
+/* "Taiyaar?" before the whistle */
+.md-go {
+  position: absolute;
+  left: 50%;
+  top: 34%;
+  transform: translate(-50%, -50%);
+  padding: 14px 34px;
+  font-size: 40px;
+  font-weight: 800;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.md-go.pop {
+  animation: md-pop 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+@keyframes md-pop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.6);
+  }
+}
+
+/* ---------- the thread's goal chip */
+.md-goal {
+  position: absolute;
+  z-index: 3;
+  left: calc(var(--gap) + var(--sl));
+  top: calc(var(--gap) + var(--st) + 118px);
+  width: min(300px, 46vw);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 8px;
+  padding: 10px 8px 11px 14px;
+  border-radius: 8px;
+  color: var(--ink);
+  background: linear-gradient(180deg, #fff8e8, var(--plaster));
+  box-shadow: inset 0 0 0 1.5px rgba(201, 96, 63, 0.55), 0 8px 20px rgba(20, 8, 2, 0.3);
+  visibility: hidden;
+  animation: md-slide 0.4s ease backwards;
+}
+.bu.playing .md-goal {
+  visibility: visible;
+}
+@keyframes md-slide {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+}
+.md-goal small {
+  grid-column: 1;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--tile-d);
+}
+.md-goal b {
+  grid-column: 1;
+  font-size: 17px;
+  line-height: 1.15;
+}
+.md-goal em {
+  grid-column: 1 / -1;
+  font-style: normal;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--ink-2);
+}
+.bu .md-goal button {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: start;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  color: var(--ink-2);
+}
+.bu .md-goal button:hover {
+  background: rgba(143, 61, 38, 0.14);
+}
+/* confetti for a goal reached and a medal won */
+.md-confetti {
+  position: absolute;
+  left: 50%;
+  top: 24%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 12;
+}
+.md-confetti i {
+  position: absolute;
+  width: 10px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--c);
+  animation: md-fly 1.25s cubic-bezier(0.15, 0.7, 0.4, 1) forwards;
+}
+@keyframes md-fly {
+  to {
+    transform: translate(var(--x), var(--y)) rotate(var(--r));
+    opacity: 0;
+  }
+}
+/* the "found" toast borrows the album postcard; its stamp is marigold */
+#ui .toast.md-found .bu-stamp {
+  --c: #c98a12;
+}
+
+/* ---------- the panel: list, card of one challenge, result, campus card */
+.md-panel {
+  width: min(100%, 640px);
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 32px 26px 22px;
+}
+.md-panel.wide {
+  width: min(100%, 900px);
+}
+.md-sub {
+  margin: 3px 0 0;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+.md-body {
+  min-height: 0;
+  overflow: auto;
+  margin-top: 14px;
+  padding: 2px 4px 6px;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+}
+.md-disc {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: rgba(44, 26, 18, 0.55);
+  font-size: 17px;
+  background: radial-gradient(circle at 35% 30%, #e9dcc0, #bfae8c);
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.35), 0 2px 0 rgba(44, 26, 18, 0.25);
+}
+.md-disc[data-m='0'] {
+  opacity: 0.55;
+}
+.md-disc[data-m='1'] {
+  background: radial-gradient(circle at 35% 30%, #f3bd8c, #b5682d);
+  color: #5c2f10;
+}
+.md-disc[data-m='2'] {
+  background: radial-gradient(circle at 35% 30%, #ffffff, #a7b0b8);
+  color: #4d555c;
+}
+.md-disc[data-m='3'] {
+  background: radial-gradient(circle at 35% 30%, #fff0a8, #e2a21f);
+  color: #7a5206;
+}
+.md-list {
+  display: grid;
+  gap: 9px;
+}
+.bu .md-row {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  min-height: 66px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  text-align: left;
+  background: rgba(255, 250, 238, 0.7);
+  box-shadow: inset 0 0 0 1.5px rgba(107, 77, 58, 0.3);
+}
+.bu .md-row:hover {
+  background: #fffaf0;
+  box-shadow: inset 0 0 0 2px var(--tile);
+}
+.md-row-t {
+  flex: 1;
+  min-width: 0;
+}
+.md-row-t b,
+.md-row-t em {
+  display: block;
+}
+.md-row-t b {
+  font-size: 17px;
+  line-height: 1.15;
+}
+.md-row-t em {
+  margin-top: 2px;
+  font-style: normal;
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--ink-2);
+}
+.md-row-b {
+  flex: none;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.md-row-b small {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+.md-row-b b {
+  font-size: 18px;
+}
+.md-now {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 10px 12px 10px 15px;
+  border-radius: 8px;
+  color: var(--cream);
+  background: var(--board);
+  font-weight: 700;
+}
+.md-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+.md-foot > * {
+  flex: 1 1 auto;
+}
+.md-tag {
+  margin: 0 0 12px;
+  font-size: 17px;
+  line-height: 1.4;
+}
+.md-box {
+  padding: 12px 15px;
+  border-radius: 8px;
+  background: rgba(255, 250, 238, 0.7);
+  box-shadow: inset 0 0 0 1.5px rgba(107, 77, 58, 0.25);
+}
+.md-box small {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--tile-d);
+}
+.md-box p {
+  margin: 2px 0 9px;
+  font-size: 15px;
+  line-height: 1.42;
+}
+.md-box p:last-child {
+  margin-bottom: 0;
+}
+.md-medals {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+  margin: 12px 0;
+}
+.md-medals > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 8px;
+  background: rgba(255, 250, 238, 0.7);
+  box-shadow: inset 0 0 0 1.5px rgba(107, 77, 58, 0.25);
+  font-variant-numeric: tabular-nums;
+}
+.md-medals > div.got {
+  box-shadow: inset 0 0 0 2px var(--board);
+  background: #fffaf0;
+}
+.md-medals b,
+.md-medals small {
+  display: block;
+}
+.md-medals b {
+  font-size: 18px;
+  line-height: 1.1;
+}
+.md-medals small {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+.md-best {
+  margin: 0 0 4px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+.md-act {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+.md-act .bu-btn {
+  flex: 1 1 auto;
+}
+.md-act .bu-btn.big {
+  flex: 2 1 100%;
+}
+.md-act kbd {
+  margin-left: 2px;
+}
+/* result */
+.md-res {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 2px;
+}
+.md-res canvas {
+  width: 150px;
+  height: 180px;
+  animation: md-drop 0.55s 0.1s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+}
+@keyframes md-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-40px) scale(1.3) rotate(-10deg);
+  }
+}
+.md-res-k {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tile-d);
+}
+.md-res-v {
+  font-size: 62px;
+  line-height: 1.05;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.md-res-best {
+  margin: 2px 0 0;
+  font-size: 15px;
+  font-weight: 800;
+  color: #17694a;
+}
+.md-res-best.old {
+  color: var(--ink-2);
+  font-weight: 700;
+}
+.md-res-line {
+  margin: 10px 0 0;
+  max-width: 440px;
+  font-size: 17px;
+  line-height: 1.4;
+  font-style: italic;
+}
+.md-res-next {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+/* campus card and the postcard composer */
+.md-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 250px;
+  gap: 20px;
+  align-items: start;
+}
+.md-view {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+.md-view canvas {
+  display: block;
+  max-width: 100%;
+  max-height: min(66vh, 720px);
+  width: auto;
+  height: auto;
+  border-radius: 6px;
+  box-shadow: 0 12px 30px rgba(20, 8, 2, 0.4);
+}
+.md-side {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+.md-side label {
+  display: grid;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--tile-d);
+}
+.bu .md-side input[type='text'] {
+  min-height: 42px;
+  padding: 6px 11px;
+  border: 0;
+  border-radius: 7px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  background: #fffaf0;
+  box-shadow: inset 0 0 0 1.5px rgba(107, 77, 58, 0.4);
+  pointer-events: auto;
+}
+.md-side .bu-btn {
+  width: 100%;
+}
+.md-note {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+.md-pc {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 26px;
+  align-items: center;
+  padding: calc(34px + var(--st)) calc(26px + var(--sr)) calc(22px + var(--sb)) calc(26px + var(--sl));
+  background: rgba(30, 13, 6, 0.78);
+  pointer-events: auto;
+  animation: bu-fade 0.16s ease;
+}
+/* the whole postcard always fits the space it is given, whatever its shape */
+.md-pc .md-view {
+  position: relative;
+  height: 100%;
+  min-height: 0;
+}
+.md-pc .md-view canvas {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  max-width: 100%;
+  max-height: 100%;
+}
+.md-pc-side {
+  display: grid;
+  gap: 12px;
+  padding: 30px 20px 20px;
+  max-height: 100%;
+  overflow: auto;
+}
+.md-pc-side h2 {
+  font-size: 24px;
+}
+.md-pc-side small {
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--tile-d);
+}
+.md-lines {
+  display: grid;
+  gap: 6px;
+}
+.bu .md-lines button {
+  padding: 9px 12px;
+  border-radius: 7px;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.35;
+  font-style: italic;
+  background: rgba(255, 250, 238, 0.75);
+  box-shadow: inset 0 0 0 1.5px rgba(107, 77, 58, 0.28);
+}
+.bu .md-lines button[aria-pressed='true'] {
+  background: #fffaf0;
+  box-shadow: inset 0 0 0 2.5px var(--tile);
+}
+.bu .md-ph-btn {
+  width: 100%;
+}
+/* the album's page of things found */
+.bu .bu-mem.md-item .bu-mem-i {
+  color: #c98a12;
+}
+.bu .bu-mem.md-item:not(.seen) b {
+  letter-spacing: 0.12em;
+  color: var(--ink-2);
+}
+.md-grid-h {
+  grid-column: 1 / -1;
+  margin: 8px 0 -2px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tile-d);
+}
+/* two more tiles in the pause menu */
+.bu-tiles:has(.md-tile) {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+@media (max-width: 760px) {
+  .md-hud {
+    left: auto;
+    right: calc(12px + var(--sr));
+    top: calc(118px + var(--st));
+    transform: none;
+    width: calc(100vw - 166px);
+    min-width: 0;
+    max-width: none;
+    grid-template-columns: 1fr auto;
+    gap: 5px 8px;
+    padding: 8px 9px 9px 12px;
+  }
+  .md-hud-time {
+    font-size: 27px;
+  }
+  .md-hud-r {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    text-align: left;
+  }
+  .md-hud-obj {
+    font-size: 14px;
+  }
+  .md-hud-btns {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .bu .md-hud-btns button {
+    min-width: 36px;
+    height: 36px;
+    padding: 0 7px;
+  }
+  .md-hud-btns kbd {
+    display: none;
+  }
+  body.md-run #ui > .toasts {
+    top: calc(262px + var(--st));
+    width: calc(100vw - 24px);
+  }
+  .md-go {
+    font-size: 30px;
+  }
+  .md-goal {
+    left: auto;
+    right: calc(12px + var(--sr));
+    top: calc(118px + var(--st));
+    width: calc(100vw - 166px);
+    padding: 8px 6px 9px 11px;
+  }
+  .md-goal b {
+    font-size: 15px;
+  }
+  .md-goal em {
+    font-size: 12px;
+  }
+  body.md-goal-on #ui > .toasts {
+    top: calc(262px + var(--st));
+    width: calc(100vw - 24px);
+  }
+  .md-panel {
+    padding: 30px 16px 16px;
+  }
+  .md-medals {
+    gap: 6px;
+  }
+  .md-medals > div {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    padding: 8px;
+  }
+  .md-res-v {
+    font-size: 52px;
+  }
+  .md-res canvas {
+    width: 120px;
+    height: 144px;
+  }
+  .md-card {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .md-view canvas {
+    max-height: 46vh;
+  }
+  .md-pc {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 12px;
+    padding: calc(12px + var(--st)) 12px calc(12px + var(--sb));
+  }
+  .md-pc-side {
+    padding: 26px 14px 14px;
+    gap: 8px;
+    max-height: 44vh;
+  }
+  .md-pc .md-act {
+    margin-top: 4px;
+  }
+  .md-pc .md-act .bu-btn {
+    flex: 1 1 30%;
+    padding: 9px 10px !important;
+  }
+  .md-pc-side h2 {
+    display: none;
+  }
+  .bu .md-lines button {
+    padding: 7px 10px;
+    font-size: 13px;
+  }
+  .bu-tiles:has(.md-tile) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-height: 500px) {
+  .md-hud {
+    top: calc(8px + var(--st));
+  }
+  .md-goal {
+    display: none;
+  }
+  .md-card {
+    grid-template-columns: minmax(0, 1fr) 220px;
+  }
+  .md-view canvas {
+    max-height: 62vh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .md-confetti,
+  .md-go.pop,
+  .md-res canvas,
+  .md-goal {
+    animation: none;
+  }
+}
+/* the goal chip steps aside for a running challenge */
+body.md-run .md-goal {
+  display: none;
+}
+.md-panel > header {
+  align-items: flex-start;
+}
+@media (max-width: 760px) {
+  body.md-goal-on:not(.md-run) #ui > .toasts {
+    top: calc(226px + var(--st));
+  }
+  .bu-ph-foot:has(.md-ph-btn) {
+    flex-wrap: wrap;
+  }
+  .bu .md-ph-btn {
+    flex: 1 1 100%;
+  }
+}
+@media (max-height: 500px) {
+  .bu-tiles:has(.md-tile) {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}

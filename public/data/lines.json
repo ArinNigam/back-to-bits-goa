@@ -1,0 +1,1251 @@
+{
+ "greet": [
+  "Aur bhai, kya haal?",
+  "Arre! Kahan gayab tha itne din?",
+  "Kya scene hai?",
+  "Haan bol, sab badhiya?",
+  "Oye, tu yahan?",
+  "Bhai! Bahut din baad.",
+  "Aur, kaisa chal raha hai sem?",
+  "Hello hello! Kidhar?",
+  "Sab lite?",
+  "Arre waah, aaj darshan ho gaye.",
+  "Kya bolti public?",
+  "Chal, phir milte hain."
+ ],
+ "generic": [
+  "Lite le yaar.",
+  "Lite le, sab ho jayega.",
+  "Chal ek chakkar maar ke aate hain.",
+  "Bhai CG ki baat mat kar abhi.",
+  "Aaj class jaana hai ya nahi, yahi soch {raha|rahi} hoon.",
+  "Attendance zero, confidence full.",
+  "Wingie ne phir charger le liya.",
+  "Assignment kal submit hai. Aaj raat shuru karenge.",
+  "Kal se pakka padhai. Aaj lite.",
+  "Cycle ki chain phir utar gayi.",
+  "Group pe message dekha? Plan ban raha hai.",
+  "Phoda bhai, tut test mein phoda!",
+  "Ghotu log lib mein, hum yahan.",
+  "Treat kab de raha hai? Bahut din ho gaye.",
+  "Bog chalein is weekend?",
+  "Laundry utha li? Barsaat aane wali hai.",
+  "Mera ID card kisi ne dekha?",
+  "Proxy laga dena, main paanch minute late hoon.",
+  "Yaar, ghar ka khaana yaad aa raha hai.",
+  "Ek sem aur, phir PS.",
+  "Notes bhej dena, please.",
+  "Bhai ye campus kitna hara hai na.",
+  "Chhutti mein ghar ja raha hai?",
+  "Waves ki practice chal rahi hai, isi liye late.",
+  "Quark ka kaam hai, raat ko {milta|milti} hoon.",
+  "Spree mein team ban gayi apni?",
+  "Chappal mein hi chal, kaun dekh raha hai.",
+  "Batch jacket aa gayi teri? Meri abhi tak nahi.",
+  "Chhatri band kar, yahan se covered hai.",
+  "Bolte the ek chakkar. Phir kisi aur ki wing mil jaati thi."
+ ],
+ "time": {
+  "morning": [
+   "Aath baje ki class kisne banayi thi yaar.",
+   "Breakfast chhoot gaya. Ab IC hi sahara hai.",
+   "Uth gaya? Class mein proxy nahi chalegi aaj.",
+   "Subah subah itni dhoop.",
+   "Mess mein poha hai aaj. Jaldi chal.",
+   "Neend poori nahi hui. Pehli class mein so {jaunga|jaungi}.",
+   "Nau baje tak breakfast milta hai. Bhaag!",
+   "Good morning! Itni jaldi kaise uth gaya?"
+  ],
+  "noon": [
+   "Lunch ke baad neend aa rahi hai.",
+   "Dhoop mein kaun chalega, corridor se chal.",
+   "Do baje lab hai. Lunch jaldi kar.",
+   "Mess band hone wala hai, sawa do baj gaye.",
+   "Dopahar ki class sabse mushkil hoti hai.",
+   "Lunch mein kya tha? Main toh so {gaya tha|gayi thi}.",
+   "Garmi bahut hai. Shake peene chalein?"
+  ],
+  "evening": [
+   "Shaam ho gayi, SAC chalein?",
+   "Snacks mein samosa hai aaj. Jaldi chal.",
+   "Sunset dekh, kya colour hai.",
+   "Football khelega? Ek banda kam hai.",
+   "Chai peene chal, din bhar lab mein tha.",
+   "Shaam ki hawa aur lawns. Bas.",
+   "Paanch baje class khatam. Ab din apna.",
+   "Cricket ground pe match chal raha hai. Dekhne chalein?"
+  ],
+  "night": [
+   "Dinner ke baad ek chakkar toh banta hai.",
+   "Saadhe nau tak dinner hai. Chal jaldi.",
+   "Raat ko campus alag hi lagta hai.",
+   "10:30 ho gaya. In-time ke baad bas campus ke andar ghoom.",
+   "Aaj raat padhna hai. Pehle chai.",
+   "Gaja chalein? Bhookh lag rahi hai.",
+   "Movie night hai common room mein.",
+   "Night canteen gyarah baje khulega. Tab tak ruk.",
+   "ANC, CNC ya DNC? Vote kar, bhookh lagi hai.",
+   "Kal ka alarm laga diya. Ab noodles khaate hain."
+  ],
+  "late": [
+   "Itni raat ko? Tu bhi nishachar nikla.",
+   "Night canteen band hone wala hai, do baj rahe hain.",
+   "Kal aath baje class hai aur hum yahan.",
+   "Raat ke teen baje ka chakkar. Yaad rahega.",
+   "So ja bhai. Ya phir ek chai aur?",
+   "Submission subah hai. Abhi aadha bacha hai.",
+   "Sab so gaye. Bas hum aur dogs jaag rahe hain."
+  ]
+ },
+ "rain": [
+  "Chhatri laya hai? Share kar le.",
+  "Goa ki baarish hai bhai, rukegi nahi.",
+  "Corridor se chal, bheeg jayega.",
+  "Baarish mein Maggi. Plan pakka.",
+  "Laundry bahar sukh rahi thi. Gayi.",
+  "Chappal fisal rahi hai, dheere chal.",
+  "Class cancel hogi kya baarish mein?",
+  "Ek chhatri, teen log. Chalo adjust.",
+  "Monsoon mein campus aur bhi hara ho jata hai.",
+  "Phone bacha ke rakh, bag mein daal.",
+  "Bheeg gaye toh bheeg gaye. Lite.",
+  "Baarish ruki toh nikalte hain.",
+  "Itni baarish mein bhi dog aaram se so raha hai.",
+  "Jacket nahi laya. Ab bhaagna padega."
+ ],
+ "exam": [
+  "Compre sar pe hai aur syllabus aadha.",
+  "Lib mein seat nahi mil rahi. Compre season.",
+  "Kitna hua? Mera toh unit ek bhi nahi.",
+  "Compre ke baad seedha ghar.",
+  "Raat bhar ghot ke {aaya|aayi} hoon. Kuch yaad nahi.",
+  "PYQ kar liye? Wahi aate hain.",
+  "Open book hai. Matlab aur mushkil.",
+  "Bas pass ho jaun. CG baad mein dekhenge.",
+  "Compre khatam, phir Bog pakka.",
+  "Ghotu log ke notes mil gaye. Ab chance hai.",
+  "Chai pe chai. Compre aise hi nikalta hai.",
+  "Kal ka paper kaunsa hai? Sach mein pooch {raha|rahi} hoon."
+ ],
+ "place": {
+  "ah1": [
+   "Single room mila, ab desk pe jagah kaise milegi?",
+   "AH-1 se {nikla tha|nikli thi}. Ice & Spice pe ruk {gaya|gayi}.",
+   "Wingie ko utha de, class hai uski.",
+   "Common room mein match laga hai. Aa ja."
+  ],
+  "ah2": [
+   "Aaj toh mess tak chappal mein hi chal.",
+   "Do minute mein aa {raha|rahi} hoon. Abhi AH-2 se {nikla|nikli} bhi nahi.",
+   "Room pe chal, charger wahin hai.",
+   "Aaj wing ka dinner saath mein."
+  ],
+  "ah3": [
+   "Shower head badal gaya. Bucket pe naam ab bhi mera hi hai.",
+   "AH-3 pe ruk, baaki wing ko {bulaata|bulaati} hoon.",
+   "Wingie ko utha de, class hai uski.",
+   "Common room mein match laga hai. Aa ja."
+  ],
+  "ah4": [
+   "AH-4 pe baarish halki hui. Ab bhaagein?",
+   "Class ke liye nikle the, poori wing mil gayi.",
+   "Room pe chal, charger wahin hai.",
+   "Aaj wing ka dinner saath mein."
+  ],
+  "ah5": [
+   "Tera five minutes aur AH-5 ka five minutes alag hai.",
+   "Ek notebook ke liye poora raasta wapas?",
+   "Wingie ko utha de, class hai uski.",
+   "Common room mein match laga hai. Aa ja."
+  ],
+  "ah6": [
+   "Chhatri kiski hai? AH-6 tak saath le chalo.",
+   "Room lock kiya tha na? Chal, ek baar aur.",
+   "Room pe chal, charger wahin hai.",
+   "Aaj wing ka dinner saath mein."
+  ],
+  "ah7": [
+   "Laundry lene {aaya tha|aayi thi}, bag toh room pe hai.",
+   "AH-7 pe mil, ek hi trip mein sab le aayenge.",
+   "Wingie ko utha de, class hai uski.",
+   "Common room mein match laga hai. Aa ja."
+  ],
+  "ah8": [
+   "Aath ke bahar hoon. Aur kitna ready hoga?",
+   "Dinner ke baad wala chakkar aaj bhi?",
+   "Room pe chal, charger wahin hai.",
+   "Aaj wing ka dinner saath mein."
+  ],
+  "ah9": [
+   "AH-9 se {nikla|nikli} hoon, tu abhi uth sakta hai.",
+   "Last stretch pe hi baarish tez honi thi.",
+   "Wingie ko utha de, class hai uski.",
+   "Common room mein match laga hai. Aa ja."
+  ],
+  "ch1": [
+   "FK jaana hai? CH-1 pe ruk, main bhi aa {raha|rahi} hoon.",
+   "Bas chai ka plan tha. Ab dosa bhi?",
+   "Wingie ko utha de, class hai uski.",
+   "Common room mein match laga hai. Aa ja."
+  ],
+  "ch2": [
+   "CH-2 pe headcount kar. Ek banda phir se missing hai.",
+   "Kal se lib daily. Aaj walk karte hain.",
+   "Room pe chal, charger wahin hai.",
+   "Aaj wing ka dinner saath mein."
+  ],
+  "ch3": [
+   "C-Mess ka menu bhej, phir neeche {aata|aati} hoon.",
+   "Chappal badal gayi yaar. Meri wali kaun le gaya?",
+   "Wingie ko utha de, class hai uski.",
+   "Common room mein match laga hai. Aa ja."
+  ],
+  "ch4": [
+   "CH-4 se chaar log bole the. Ab table kitne ki chahiye?",
+   "Woh mera umbrella tha. Chalo, saath hi chalte hain.",
+   "Room pe chal, charger wahin hai.",
+   "Aaj wing ka dinner saath mein."
+  ],
+  "ch5": [
+   "CH-5 se ek aur round? Kal ke steps bhi ho jayenge.",
+   "Wing ka plan phir se corridor mein hi bana.",
+   "Wingie ko utha de, class hai uski.",
+   "Common room mein match laga hai. Aa ja."
+  ],
+  "ch7": [
+   "Room ka view chhod, corridor wali khidki pe aa.",
+   "Bas thoda sa baadal hatne de. Ek aur photo.",
+   "Wingie ko utha de, class hai uski.",
+   "Common room mein match laga hai. Aa ja."
+  ],
+  "dh1": [
+   "DH-4 waale aa gaye? Poore floor ko bula.",
+   "Ek week pehle naam nahi pata the. Ab sab apni team.",
+   "Wingie ko utha de, class hai uski.",
+   "Common room mein match laga hai. Aa ja."
+  ],
+  "dh2": [
+   "Teen waalon ko bol, do bhi ready hai.",
+   "Fresher hoon bhai, abhi tak apna floor yaad kar {raha|rahi} hoon.",
+   "Room pe chal, charger wahin hai.",
+   "Aaj wing ka dinner saath mein."
+  ],
+  "dh3": [
+   "Kal tak sab ghot the. Aaj DH-2 ka naam sunte hi sab bahar.",
+   "Carrom rehne de. TT ka next mera hai.",
+   "Wingie ko utha de, class hai uski.",
+   "Common room mein match laga hai. Aa ja."
+  ],
+  "dh4": [
+   "Roommate aaya nahi, DH-1 se rivalry shuru.",
+   "Bas dekhne {aaya tha|aayi thi}. Ab gala baith gaya.",
+   "Room pe chal, charger wahin hai.",
+   "Aaj wing ka dinner saath mein."
+  ],
+  "dh5": [
+   "Single room ke liye khush {tha|thi}. Ab dost ka room dhoondh {raha|rahi} hoon.",
+   "DH-5 tak aa ja, phir saath chalte hain.",
+   "Wingie ko utha de, class hai uski.",
+   "Common room mein match laga hai. Aa ja."
+  ],
+  "dh6": [
+   "Unpack karun ya allotment ka wait karun?",
+   "Room apna hai, par dinner toh saath hi karenge.",
+   "Room pe chal, charger wahin hai.",
+   "Aaj wing ka dinner saath mein."
+  ],
+  "a_mess": [
+   "Aaj menu achha hai. Pehle seat pakad!",
+   "Roti pe debate baad mein. Pehle jagah pakad.",
+   "ANC khul gaya kya? Gyarah baj gaye.",
+   "Aaj mess mein kya hai? Group pe daal na.",
+   "Thali le, main paani {bharta|bharti} hoon."
+  ],
+  "c_mess": [
+   "C ka menu screenshot kisne bheja tha?",
+   "Seat mil gayi. Ab plate leke aa.",
+   "CNC chal, noodles ka mood hai.",
+   "C-Mess ki line lambi hai. Paanch minute ruk."
+  ],
+  "d_mess": [
+   "Aaj A tak chalein? Chal rehne de, D aa gaya.",
+   "Ek din DNC ke liye poora campus paar kiya tha.",
+   "DNC tak kaun chalega? Door hai yaar."
+  ],
+  "gaza": [
+   "A-Mess ke paas mil. Haan, Gajalakshmi ki taraf.",
+   "Mess ka menu dekha? Chal, bahar milte hain.",
+   "Cheese palti pav bol de, do plate.",
+   "Raat ko bhookh lage toh raasta ek hi hai: Gaja.",
+   "Bhurjee pav ke bina din poora nahi hota.",
+   "Bhaiya, ek chai aur. Khata mein likh lo."
+  ],
+  "ice_n_spice": [
+   "Ek plate momos share karenge bola tha na?",
+   "Sandwich leke nikalne waale the. Phir baarish.",
+   "INS ka shawarma? Line dekh pehle.",
+   "Momos garam hain, baat baad mein.",
+   "INS pe mil, wahin se hostel chalenge."
+  ],
+  "food_king": [
+   "Lib mein jagah nahi mili. FK mein try karein?",
+   "Maggi bole the na? Dosa dekh ke plan badal gaya.",
+   "FK ki Maggi aur baarish. Bas, aur kya chahiye.",
+   "Lib se FK sirf do minute. Isi liye padhai nahi hoti.",
+   "Dosa ya Maggi? Dono bol de, share kar lenge."
+  ],
+  "dominos": [
+   "Pehli baar pizza ka plan bana aur poori wing ready.",
+   "Last slice ka decision abhi bhi pending hai."
+  ],
+  "red_chillies": [
+   "RC ka shawarma? Abhi toh dinner kiya tha.",
+   "Ek bite bola tha, aadha roll le gaya.",
+   "Treat RC pe hi banti hai, CG aayi hai.",
+   "RC ka shawarma ek baar kha, phir bolna.",
+   "Birthday tera, treat RC pe. Yahi rule hai."
+  ],
+  "ic": [
+   "IC pe ruk, paratha ka mood hai.",
+   "Dome pe milna tha. Tu idli lene kab chala gaya?",
+   "IC ka paratha aur subah ki class. Ek hi chalega.",
+   "Break mein IC, phir seedha LT."
+  ],
+  "subspot": [
+   "Veg sub kiska tha? Dono packets same hain.",
+   "Roll lete hain, walk karte karte kha lenge.",
+   "Roll haath mein, class paanch minute mein. Bhaag!"
+  ],
+  "relish": [
+   "Shake ka plan kisne banaya? Usko bhi bula.",
+   "D side tak aa gaye, ab Oreo toh banta hai."
+  ],
+  "shopping_complex": [
+   "Cake kaun laayega, group pe decide hua kya?",
+   "Candle le {aaya|aayi}. Matchbox bhool {gaya|gayi}.",
+   "Laundry, snacks, aur kya tha list mein?",
+   "Bag bhool {gaya|gayi}. Tu yahin ruk.",
+   "Shopping complex chal, sabun khatam ho gaya.",
+   "Laundry ka token kahan rakha tha?"
+  ],
+  "nescafe": [
+   "Coffee lene chalein? Padhna phir se kal se.",
+   "Ek cup se neend nahi gayi. Doosra tera hai.",
+   "Ek coffee, phir padhai pakki.",
+   "Nescafe pe mil, lib ke bahar hi hai."
+  ],
+  "supermarket": [
+   "Ek bucket lene {aaya tha|aayi thi}. Ab dono haath full.",
+   "Shetty’s jaa raha hai? List bhej {raha|rahi} hoon.",
+   "Maggi ke packet le le, raat ke liye."
+  ],
+  "hair_salon": [
+   "Haircut aaj hi karwa le, kal photo hai.",
+   "Thoda sa bola tha yaar. Ab cap kaun dega?"
+  ],
+  "sbi": [
+   "SBI pe mil, phir SAC saath chalenge.",
+   "Wallet toh le {aaya|aayi}. Card room mein hai."
+  ],
+  "library": [
+   "Lib mein padhne {aaya tha|aayi thi}. Pehle thoda thanda ho loon.",
+   "Compre ke pehle sabko ek hi din padhna hai kya?",
+   "Lib ka AC hi asli motivation hai.",
+   "Seat pakad le, main bag rakh ke {aaya|aayi}.",
+   "Yahan phone silent pe rakh, warna shh padega.",
+   "Aaj lib band hone tak baithenge. Pakka."
+  ],
+  "lt1": [
+   "LT-1 hai bhai. Tu do ke bahar kyun hai?",
+   "First lecture ka alarm wing mein sabne suna. Mere alawa.",
+   "LT-1 mein peeche ki seat bacha ke rakhna.",
+   "Attendance hai kya aaj? Sach bata."
+  ],
+  "lt2": [
+   "Notes chahiye toh pehle timetable bhej.",
+   "Aaj class chhodi aur aaj hi quiz?",
+   "LT-2 ka AC itna tez kyun hota hai?"
+  ],
+  "lt3": [
+   "LT-3 likha tha. Teen log teen jagah pahunch gaye.",
+   "Peechhe jagah hai? Bag hata na.",
+   "Slides upload hongi na? Phir kyun likh raha hai."
+  ],
+  "lt4": [
+   "Chaar ke bahar wait kar, saath nikalte hain.",
+   "Last lecture khatam. Ab poora din apna hai.",
+   "Tut test hai aaj. Kisi ne bataya nahi?"
+  ],
+  "dlt5": [
+   "DLT number bhi bhej, sirf DLT se kya hoga?",
+   "Paanch se dus tak sab dekh liye. Ab group khol."
+  ],
+  "dlt6": [
+   "DLT number bhi bhej, sirf DLT se kya hoga?",
+   "Paanch se dus tak sab dekh liye. Ab group khol."
+  ],
+  "dlt7": [
+   "DLT number bhi bhej, sirf DLT se kya hoga?",
+   "Paanch se dus tak sab dekh liye. Ab group khol."
+  ],
+  "dlt8": [
+   "DLT number bhi bhej, sirf DLT se kya hoga?",
+   "Paanch se dus tak sab dekh liye. Ab group khol."
+  ],
+  "dlt9": [
+   "DLT number bhi bhej, sirf DLT se kya hoga?",
+   "Paanch se dus tak sab dekh liye. Ab group khol."
+  ],
+  "dlt10": [
+   "DLT number bhi bhej, sirf DLT se kya hoga?",
+   "Paanch se dus tak sab dekh liye. Ab group khol."
+  ],
+  "b_dome": [
+   "Dome pe milna bola tha. Kaunsi side?",
+   "Ek photo aur. Is baar dome bhi frame mein la.",
+   "Dome ke neeche mil, wahin se chalenge."
+  ],
+  "d_spine": [
+   "Sem ke start mein jam, sem ke end mein bas apne footsteps.",
+   "Sab ghar chale gaye. D Spine ka dog abhi bhi yahin hai.",
+   "D Spine pe dog so raha hai. Side se nikal.",
+   "Class D side mein hai? Chal, lambi walk hai."
+  ],
+  "a_spine": [
+   "Wing ko bola seedha chal. Har hostel pe ruk gaye.",
+   "Ek chhatri mein teen log. Beech wala hi sukha hai."
+  ],
+  "main_building": [
+   "Last photo main building ki. Phir ek aur chakkar?",
+   "Photo mein building hai. Yaad toh saath chalne waalon ki aati hai.",
+   "Main building ke saamne ek photo toh banti hai."
+  ],
+  "nab": [
+   "NAB raat ko dekha hai? Abhi chal.",
+   "Wapas ka shortcut yaad hai na? Is baar tu lead kar.",
+   "NAB tak chalna hai? Cycle le lete hain."
+  ],
+  "cc_labs": [
+   "Room pe focus nahi ho raha. CC chalein?",
+   "File bheji? Galat version mat kholna.",
+   "CC mein jagah mili toh aaj assignment khatam."
+  ],
+  "workshop": [
+   "Coat toh le {aaya|aayi}. Measurement kab hua tha?",
+   "Workshop ke baad seedha tailor ke paas chal.",
+   "Workshop ka apron phir bhool {gaya|gayi}."
+  ],
+  "chemistry_laboratory": [
+   "Lab coat kiske bag mein hai?",
+   "Observation likh liya? Ab handwriting samjha de."
+  ],
+  "auditorium": [
+   "Rehearsal khatam bolke ek aur run kar liya.",
+   "Lights off hote hi apni wing ka cheer sunai diya.",
+   "Audi mein jagah rakh, main paanch minute mein {aaya|aayi}."
+  ],
+  "physics_observatory": [
+   "Clouds thode hat jaayein, bas.",
+   "Aaj sky clear hai. Ab kisi ko assignment yaad mat dila."
+  ],
+  "admission_office": [
+   "Photocopy rakhi thi na? File phir se check kar.",
+   "Pehli baar yahan parents ke saath {aaya tha|aayi thi}."
+  ],
+  "augsd": [
+   "Timetable sort ho gaya? Mere do clash abhi bhi hain.",
+   "Ek mail aur refresh kar le."
+  ],
+  "sac": [
+   "SAC tak walk hi warm-up tha.",
+   "Bas ek game bola tha. Dinner ka time dekh.",
+   "Next mera hai. Main do games se bol {raha|rahi} hoon.",
+   "Carrom waale bhi aa gaye final dekhne.",
+   "TT table khaali hai? Next mera.",
+   "Gym ke baad seedha mess. Protein wahin hai.",
+   "SAC chal, ek game badminton."
+  ],
+  "gym": [
+   "Set kitne baaki hain? Tab tak main paani le {aata|aati} hoon.",
+   "Gym buddy ko lene {gaya tha|gayi thi}. Dono late ho gaye."
+  ],
+  "badminton": [
+   "Shuttle kaun laaya? Racket toh teen hain.",
+   "Last rally jeetne waala score bhi yaad rakhega."
+  ],
+  "squash": [
+   "Court ke bahar se toh aasaan lag raha tha.",
+   "Paani laana tha. Bottle phir room pe."
+  ],
+  "cricket_ground": [
+   "Match dekhne nikle the, ab fielding kara rahe hain.",
+   "Ek over aur. Phir pakka mess.",
+   "Shaam ko match hai. Aa raha hai na?"
+  ],
+  "cricket_nets": [
+   "Bas chhe ball. Phir turn tera.",
+   "Nets pe mil, aaj batting pehle meri."
+  ],
+  "football_ground": [
+   "Trial ke liye aaye the, ab har match pe milte hain.",
+   "Baarish ruk gayi. Team group pe message daal.",
+   "Football ke baad pair jawab de dete hain."
+  ],
+  "basketball_old": [
+   "Five bana le. Ek aur banda SAC se aa raha hai.",
+   "Score yaad nahi, last basket yaad hai."
+  ],
+  "basketball_new": [
+   "Five bana le. Ek aur banda SAC se aa raha hai.",
+   "Score yaad nahi, last basket yaad hai."
+  ],
+  "tennis": [
+   "Doubles ka plan tha. Do hi log aaye.",
+   "Ball ka dabba kaun laayega?"
+  ],
+  "volleyball": [
+   "Serve tera hai, sunset baad mein dekh.",
+   "Haath laal ho gaye. Ek set aur?"
+  ],
+  "main_gate": [
+   "Dus baje sab chill the. Ab har koi time dekh raha hai.",
+   "Gate ke andar aa gaye? Chal, ab campus ka round.",
+   "Cab ka split bata, phir decide karte hain.",
+   "Bus ke liye Zari? Chalo saath chalte hain.",
+   "ID card dikha de, guard bhaiya dekh rahe hain.",
+   "In-time se pehle wapas aa jaana.",
+   "Cab gate pe aa gayi. Jaldi kar!"
+  ],
+  "lovers_lane": [
+   "Lane ka naam chhod, walk pe chal.",
+   "Aaj koi jaldi nahi. Long way lete hain."
+  ],
+  "smokers_lane": [
+   "Woh khaali lane aur apne footsteps. Yaad hai?",
+   "Ek chakkar aur bolte bolte raat nikal gayi."
+  ],
+  "medical_centre": [
+   "Chal, main bhi saath {chalta|chalti} hoon.",
+   "Class notes baad mein. Pehle thoda rest.",
+   "Med C jaa {raha|rahi} hoon. Kal se gala kharab hai."
+  ],
+  "guest_house": [
+   "Parents ko campus tour dene ka time aa gaya.",
+   "Pehle bags rakhte hain. Phir tujhe apna hostel {dikhaunga|dikhaungi}."
+  ],
+  "central_lawns": [
+   "C se A? Lawns waala shortcut le.",
+   "Laundry ka bag de, umbrella tu pakad.",
+   "Lawns pe baith, hawa achhi chal rahi hai.",
+   "Yahin baithte hain. Class toh hoti rahegi.",
+   "Guitar kaun laya? Ek gaana toh banta hai.",
+   "Ghaas geeli hai kya? Pehle dekh le."
+  ],
+  "flag_lawns": [
+   "Flag waali side aa. Haan, ab dikh raha hai.",
+   "Group photo ke liye ek baar toh time pe aa ja."
+  ],
+  "childrens_park": [
+   "Walk mein park tak aa gaye. Wapas chalein?",
+   "Yahin ruk, shoelace phir khul gaya."
+  ],
+  "solar_farm": [
+   "Map pe solar farm bhi tha? Maine kabhi zoom hi nahi kiya.",
+   "Campus ka kitna hissa abhi bhi dekhna baaki hai?"
+  ],
+  "temple": [
+   "Mandir dikh gaya. Ab bags sambhaal.",
+   "Pehli baar {aaya tha|aayi thi} tab bhi yahin photo li thi.",
+   "Kaunsa mandir bol raha hai? Pin bhej na.",
+   "Ek hi jagah ke do naam toh nahi?"
+  ],
+  "amul": [
+   "Fries thande ho rahe hain, jaldi aa.",
+   "Share bolke saare khud kha gaya.",
+   "Amul se ice cream le, phir lawns pe baithte hain."
+  ]
+ },
+ "role": {
+  "guard": [
+   "ID card dikhaiye.",
+   "In-time saadhe dus baje hai, yaad rakhna.",
+   "Cycle side mein lagao, raasta mat roko.",
+   "Bahar ja rahe ho? Register mein entry karo.",
+   "Raat ko dhyaan se, beta.",
+   "Gate pe bheed mat lagao.",
+   "Parcel aaya hai toh gate se le jao.",
+   "Sab theek? Chalo chalo."
+  ],
+  "mess": [
+   "Roti garam hai, le lo.",
+   "Dal aur chahiye?",
+   "Thali udhar rakh do, beta.",
+   "Aaj special hai, meetha bhi hai.",
+   "Line mein aao, sabko milega.",
+   "Chawal khatam, paanch minute ruko.",
+   "Night canteen gyarah baje khulega.",
+   "Paani udhar hai, filter se bharo."
+  ],
+  "shopkeeper": [
+   "Bolo bhai, kya loge?",
+   "Chhutta dena bhaiya.",
+   "Paanch minute lagenge, garam bana {raha|rahi} hoon.",
+   "Khata mein likh doon?",
+   "Aaj ka special try karo.",
+   "Ek chai? Abhi laya.",
+   "Itni raat ko bhi bhookh? Baitho, {banata|banati} hoon.",
+   "UPI chalega, scan kar lo.",
+   "Aur kuch? Bas itna hi?"
+  ],
+  "librarian": [
+   "Shh! Library hai.",
+   "ID card ke bina book issue nahi hogi.",
+   "Bag cloak room mein rakhiye.",
+   "Book ki due date nikal gayi hai aapki.",
+   "Phone silent pe rakhiye."
+  ],
+  "staff": [
+   "Office paanch baje band hota hai.",
+   "Form bhar ke kal aana.",
+   "Line mein aaiye, please.",
+   "Signature yahan chahiye."
+  ],
+  "prof": [
+   "Assignment ki deadline nahi badhegi.",
+   "Kal quiz ho sakta hai. Ho bhi sakta hai, nahi bhi.",
+   "Office hours mein aana, tab baat karenge.",
+   "Yeh compre mein aayega, likh lo.",
+   "Attendance se zyada samajh zaroori hai."
+  ],
+  "wingie": [
+   "Bhai charger de na.",
+   "Aaj wing dinner hai, aa jaana.",
+   "Tera parcel aaya hai, common room mein rakha hai.",
+   "Bucket meri hai, naam likha hai."
+  ]
+ },
+ "overheard": [
+  "...aur phir sir ne bola, yeh toh trivial hai.",
+  "...nahi yaar, kal pakka padhenge.",
+  "...usne treat RC pe di thi, yaad hai?",
+  "...compre ke baad Bog chalte hain.",
+  "...meri cycle kisi ne phir le li.",
+  "...mess mein aaj paneer hai, suna?",
+  "...proxy pakdi gayi uski.",
+  "...CG mat pooch, dukh hota hai.",
+  "...wing mein kal raat kya hungama tha.",
+  "...INS ka shawarma ya RC ka? Debate purani hai.",
+  "...ghot ghot ke kya milega, lite le.",
+  "...PS station mil gaya use, Bangalore.",
+  "...lib mein AC ke neeche wali seat meri hai.",
+  "...Waves mein kaun aa raha hai is baar?",
+  "...raat ko Gaja pe milte hain.",
+  "...tut test tha aaj? Kisi ne bataya nahi!",
+  "...phoda usne, full marks.",
+  "...ek chakkar aur, phir so jayenge.",
+  "...ANC ke noodles alag hi hote hain.",
+  "...ghar se achaar aaya hai, room pe aa.",
+  "...laptop phir hang ho gaya, submission kal hai.",
+  "...bhai woh elective mat lena, bahut load hai.",
+  "...Quark ke liye robot bana rahe hain, chalega toh.",
+  "...monsoon mein yahan sab kuch hara ho jata hai.",
+  "...batch jacket ka size galat aa gaya.",
+  "...first year mein hum bhi aise hi the.",
+  "...snacks mein aaj kya hai?",
+  "...Spree ka match hai shaam ko, aa jaana.",
+  "...chai peene chalein? Bas paanch minute.",
+  "...in-time se pehle pahunch gaye the, bal bal bache.",
+  "Chhe bola tha ya saat? Group pe pooch na.",
+  "Pehle location bhej. Phir bolna bas do minute.",
+  "ANC, CNC ya DNC? Vote kar, bhookh lagi hai.",
+  "Kal ka alarm laga diya. Ab noodles khaate hain.",
+  "Pool ka plan? Pehle pool toh dikha.",
+  "Swimming poochha tha, sab beach ka plan bana rahe hain.",
+  "Clock tower? Bhai, campus ka naam dobara dekh.",
+  "Time phone pe dekh, group ko location bhej.",
+  "Pass kis ke paas hai? Sab gate pe khade hain.",
+  "Kal awaaz nahi niklegi. Aaj ek aur cheer.",
+  "Demo chal gaya? Ab jaake fest dekhein.",
+  "Pass le liya, schedule kisne save kiya?",
+  "Apne match ke baad doosri team ko cheer karne chalein?",
+  "Din bhar match, raat ko show. Ab pair jawab de rahe hain.",
+  "Yahan se dheere bolte hue chalte hain.",
+  "Campus kisi ka ghar bhi hai, yaad hai na?",
+  "Jaldi aa, light jaa rahi hai.",
+  "Photo mein woh colour kyun nahi aa raha?",
+  "Badal hatne de. Phir dekhte hain kya dikhta hai.",
+  "Aaj phone rehne de, bas do minute yahin ruk.",
+  "Bog chalein? Pehle return ka scene dekh.",
+  "Group mein baarah ready the. Bus mein hum teen.",
+  "Chhatri band kar, yahan se covered hai.",
+  "Bolte the ek chakkar. Phir kisi aur ki wing mil jaati thi."
+ ],
+ "friend": {
+  "answer": [
+   "Haan bol! Kahan hai tu?",
+   "Aa {raha|rahi} hoon, wahin ruk.",
+   "Do minute. Sach mein do minute.",
+   "Arre tu! Ruk, abhi {aaya|aayi}.",
+   "Bas nikal {raha|rahi} hoon. Hilna mat.",
+   "Haan haan, pahunch {raha|rahi} hoon.",
+   "Tu bulaye aur hum na aayein?",
+   "Room se nikal {gaya|gayi}, aa {raha|rahi} hoon."
+  ],
+  "arrive": [
+   "Aa {gaya|gayi}! Bol, kahan chalna hai?",
+   "Lo, pahunch {gaya|gayi}. Do minute bola tha na.",
+   "Aur bhai! Chal, ghoomte hain.",
+   "Haazir. Ab plan bata.",
+   "Bahut din baad! Chal ek chakkar maarte hain.",
+   "Tu yahan khada hai? Chal chal."
+  ],
+  "idle": [
+   "Yaad hai, first year mein yahin gum ho gaye the?",
+   "Campus badla nahi zyada. Hum badal gaye.",
+   "Ek chakkar aur?",
+   "Bhai woh din bhi kya din the.",
+   "Wing ki yaad aa rahi hai.",
+   "Yeh raasta kitni baar chale honge hum.",
+   "Chal na, thoda tez chal.",
+   "Photo le le yahan, achhi aayegi.",
+   "Phir se student ban jaun, bas ek sem ke liye.",
+   "Tujhe yaad hai kaun kahan rehta tha?",
+   "Aaj koi class nahi. Kitna achha lagta hai.",
+   "Itna chal liya, ab kuch khila de."
+  ],
+  "place": {
+   "food": [
+    "Yahan aaye aur kuch khaya nahi? Galat baat.",
+    "Order kar, bill tera.",
+    "Iski khushboo se hi bhookh lag gayi.",
+    "Purana khata abhi bhi chal raha hoga mera."
+   ],
+   "mess": [
+    "Mess ka khaana. Ab toh yeh bhi yaad aata hai.",
+    "Seat pakad, main thali {laata|laati} hoon.",
+    "Roti pe ghee lagwa lena."
+   ],
+   "hostel": [
+    "Apna purana hostel! Room number yaad hai?",
+    "Wing mein ab pata nahi kaun rehta hoga.",
+    "Yahin corridor mein cricket khelte the."
+   ],
+   "academic": [
+    "Yahan kitni classes bunk ki hain humne.",
+    "Peeche wali seat apni thi, yaad hai?",
+    "Is building mein ghuste hi neend aati thi."
+   ],
+   "sports": [
+    "Ek game ho jaye? Haarne wala treat dega.",
+    "Yahan shaam ko roz aate the.",
+    "Ab stamina nahi raha, sach bolun toh."
+   ],
+   "shop": [
+    "Kuch lena hai? Main bahar {rukta|rukti} hoon.",
+    "Yahin se saara saamaan aata tha."
+   ],
+   "nature": [
+    "Yahin baithte hain thodi der.",
+    "Hawa dekh. Yeh sheher mein kahan milti hai.",
+    "Lawns pe raat ko taare dikhte the."
+   ],
+   "landmark": [
+    "Yahan ek photo toh banti hai.",
+    "Yeh jagah yaad hai? Kitni baar aaye hain."
+   ],
+   "gate": [
+    "Yahin se pehli baar andar aaye the.",
+    "Gate dekh ke hi ghar jaisa lagta hai."
+   ],
+   "library": [
+    "Lib! Yahan toh bas compre ke time aate the.",
+    "Dheere bol, shh pad jayega."
+   ],
+   "gaza": [
+    "Gaja! Cheese palti pav bol de mere liye bhi.",
+    "Raat ke do baje yahin milte the, yaad hai?"
+   ],
+   "central_lawns": [
+    "Lawns. Yahan baithe bina din poora nahi hota tha.",
+    "Chal baithte hain, jaldi kya hai."
+   ],
+   "main_gate": [
+    "In-time ka darr yaad hai? Bhaag ke aate the."
+   ],
+   "red_chillies": [
+    "RC! Yaad hai kiski treat yahan sabse mehengi padi thi?"
+   ],
+   "ice_n_spice": [
+    "INS ka shawarma. Chal, ek ek ho jaye."
+   ],
+   "food_king": [
+    "FK ki Maggi ke bina lib ka kya matlab."
+   ],
+   "d_spine": [
+    "Dog ko mat jagana, D Spine uska hi hai."
+   ],
+   "sac": [
+    "SAC! TT khelega? Next mera."
+   ]
+  },
+  "rain": [
+   "Baarish! Chal corridor ke neeche.",
+   "Chhatri laya? Nahi? Main bhi nahi.",
+   "Goa ki baarish mein bheegna toh banta hai.",
+   "Jaldi chal, poora bheeg jayenge.",
+   "Aise mausam mein chai aur pakode.",
+   "Baarish mein campus sabse sundar lagta hai."
+  ],
+  "time": {
+   "morning": [
+    "Itni subah? Tu badal gaya hai.",
+    "Breakfast kiya? Mess chalein?",
+    "Subah ki hawa mein campus kitna shaant hai."
+   ],
+   "noon": [
+    "Dhoop tez hai, chhaon mein chal.",
+    "Lunch ka time ho gaya, pet bol raha hai.",
+    "Is garmi mein bas shake chahiye."
+   ],
+   "evening": [
+    "Shaam ho gayi. Sabse achha time yahi hai.",
+    "Sunset dekh. Photo le.",
+    "SAC ya lawns? Tu bol."
+   ],
+   "night": [
+    "Raat ka chakkar. Purani aadat.",
+    "Dinner ke baad walk, jaise pehle.",
+    "Night canteen khulne wala hai, yaad hai na?"
+   ],
+   "late": [
+    "Itni raat ho gayi. Ek chai aur, phir chalte hain.",
+    "Raat ke is waqt campus apna lagta hai.",
+    "Neend aa rahi hai, par ghar kaun jaye."
+   ],
+   "intime": [
+    "10:30 ho gaya. In-time! Achha hai hum andar hi hain.",
+    "10:30 ho gaya, guard bhaiya gate pe gin rahe honge."
+   ]
+  },
+  "suggest": [],
+  "suggestions": [
+   {
+    "place": "gaza",
+    "text": "Chal Gaja chalte hain. Cheese palti pav!",
+    "from": 17,
+    "to": 27
+   },
+   {
+    "place": "red_chillies",
+    "text": "RC chalein? Shawarma {khilata|khilati} hoon.",
+    "from": 12,
+    "to": 23
+   },
+   {
+    "place": "ice_n_spice",
+    "text": "INS chal, momos ka mood hai.",
+    "from": 11,
+    "to": 24
+   },
+   {
+    "place": "food_king",
+    "text": "FK chalte hain, Maggi khayenge.",
+    "from": 9,
+    "to": 23
+   },
+   {
+    "place": "central_lawns",
+    "text": "Lawns pe baithein thodi der?",
+    "from": 16,
+    "to": 26
+   },
+   {
+    "place": "library",
+    "text": "Lib dikhaun? Wahi purana AC.",
+    "from": 9,
+    "to": 22
+   },
+   {
+    "place": "sac",
+    "text": "SAC chal, ek game ho jaye.",
+    "from": 16,
+    "to": 21
+   },
+   {
+    "place": "a_mess",
+    "text": "Mess chalein? Khaane ka time hai.",
+    "from": 12,
+    "to": 14
+   },
+   {
+    "place": "a_mess",
+    "text": "Dinner ka time ho gaya, A-Mess chal.",
+    "from": 19.5,
+    "to": 21.3
+   },
+   {
+    "place": "a_mess",
+    "text": "ANC khul gaya hoga. Noodles?",
+    "from": 23,
+    "to": 26
+   },
+   {
+    "place": "main_building",
+    "text": "Main building tak chalein? Photo lenge.",
+    "from": 7,
+    "to": 19
+   },
+   {
+    "place": "lt1",
+    "text": "LT-1 dekhega? Peeche wali seat abhi bhi wahin hogi.",
+    "from": 8,
+    "to": 18
+   },
+   {
+    "place": "cricket_ground",
+    "text": "Cricket ground tak ek chakkar?",
+    "from": 6,
+    "to": 19
+   },
+   {
+    "place": "nescafe",
+    "text": "Coffee peene chalein? Nescafe.",
+    "from": 9,
+    "to": 22
+   },
+   {
+    "place": "d_spine",
+    "text": "D Spine tak chalein? Dog se mil ke aate hain.",
+    "from": 8,
+    "to": 22
+   }
+  ],
+  "lead": [
+   "Chal, mere peeche aa.",
+   "Is taraf. Shortcut pata hai mujhe.",
+   "Aa ja, zyada door nahi hai.",
+   "Chalo chalo, raasta yaad hai mujhe."
+  ],
+  "wait": [
+   "Aa na, ruk kyun gaya?",
+   "Jaldi chal, bhookh lagi hai.",
+   "Main yahin {khada|khadi} hoon, aa ja.",
+   "Kya dekh raha hai? Chal."
+  ],
+  "reached": [
+   "Lo, aa gaye.",
+   "Pahunch gaye! Kaha tha na paas hai.",
+   "Yeh raha. Ab bol, kya karna hai."
+  ],
+  "bye": [
+   "Chal, milte hain. Phone karna.",
+   "Theek hai bhai, room {jaata|jaati} hoon.",
+   "Bye! Agli baar treat teri.",
+   "Chal phir. Lite le.",
+   "{Nikalta|Nikalti} hoon, kal milte hain."
+  ],
+  "sit": [
+   "Haan, thoda baith lete hain.",
+   "Baithna hi tha. Pair dukh gaye.",
+   "Aah. Yeh hui na baat."
+  ],
+  "busy": [
+   "Do log already saath hain. Kitni bheed karega?",
+   "Pehle kisi ko bye bol, phir bulana."
+  ],
+  "decline": [
+   "Theek hai, phir kabhi.",
+   "Lite, tu bol kahan chalna hai."
+  ],
+  "declineNow": [
+   "Abhi nahi yaar, baad mein."
+  ],
+  "lost": [
+   "Kahan chala gaya tu? Ruk!",
+   "Arre dheere! Main peeche reh {gaya|gayi}.",
+   "Bhaag mat, aa {raha|rahi} hoon."
+  ],
+  "ring": [
+   "Tring tring..."
+  ],
+  "noanswer": [
+   "Phone nahi lag raha. Thodi der mein try kar."
+  ]
+ },
+ "friends": [
+  {
+   "id": "kabir",
+   "status": [
+    "ANC mein Maggi",
+    "Breakfast ki line mein",
+    "Mess mein",
+    "Gaza pe chai",
+    "Dinner round 2"
+   ],
+   "skin": 11366470,
+   "coming": "Aa raha hoon",
+   "name": "Kabir",
+   "sex": "m",
+   "about": "Hamesha bhookha. Mess ka menu sabse pehle isko pata hota hai.",
+   "hostel": "ah2",
+   "shirt": 13736491,
+   "pants": 2568783,
+   "shorts": true,
+   "hair": 1,
+   "pack": -1,
+   "answer": [
+    "Khaane ka plan hai? Aa raha hoon!",
+    "Bol bhai. Bhookh lagi hai, jaldi bol."
+   ],
+   "idle": [
+    "Kuch khaate hain? Bas pooch raha hoon.",
+    "Aaj mess mein kya hai, pata hai?",
+    "Pet mein chuhe daud rahe hain."
+   ],
+   "likes": [
+    "gaza",
+    "red_chillies",
+    "ice_n_spice",
+    "a_mess",
+    "food_king"
+   ]
+  },
+  {
+   "id": "tanvi",
+   "status": [
+    "Kal ke tut ki taiyaari",
+    "LT-2 ki first bench",
+    "Lib mein ghot rahi hai",
+    "Notes baant rahi hai",
+    "Compre ki taiyaari"
+   ],
+   "skin": 12945248,
+   "coming": "Aa rahi hoon",
+   "name": "Tanvi",
+   "sex": "f",
+   "about": "Ghotu number one. Notes inhi se milte hain, lib inka doosra ghar.",
+   "hostel": "ch4",
+   "shirt": 2914939,
+   "pants": 1579035,
+   "shorts": false,
+   "hair": 2,
+   "pack": 9055019,
+   "answer": [
+    "Lib mein thi. Ruk, aa rahi hoon.",
+    "Haan bol. Paanch minute, chapter khatam kar loon."
+   ],
+   "idle": [
+    "Tujhe pata hai kal quiz hai? Mazaak kar rahi hoon.",
+    "Itna ghoom liya, thoda padh bhi lete.",
+    "Notes chahiye toh bol dena."
+   ],
+   "likes": [
+    "library",
+    "nescafe",
+    "food_king",
+    "lt1"
+   ]
+  },
+  {
+   "id": "rocky",
+   "status": [
+    "Match ke baad flat",
+    "Ground pe warm-up",
+    "LT-2 mein so raha hai",
+    "Football ground pe",
+    "SAC se laut raha hai"
+   ],
+   "skin": 8736309,
+   "coming": "Aa raha hoon",
+   "name": "Rocky",
+   "sex": "m",
+   "about": "SAC ka permanent resident. Har khel mein captain banna hai.",
+   "hostel": "ah7",
+   "shirt": 12071466,
+   "pants": 1842208,
+   "shorts": true,
+   "hair": 0,
+   "pack": -1,
+   "answer": [
+    "Game ke beech mein tha. Chal, aa raha hoon!",
+    "Bol champion! Kahan aana hai?"
+   ],
+   "idle": [
+    "Race lagayega? Agle mod tak.",
+    "Shaam ko match hai, aana.",
+    "Itna dheere kyun chal raha hai?"
+   ],
+   "likes": [
+    "sac",
+    "cricket_ground",
+    "football_ground",
+    "red_chillies"
+   ]
+  },
+  {
+   "id": "meher",
+   "status": [
+    "Lawns pe taare gin rahi hai",
+    "Campus walk pe",
+    "FK pe cold coffee",
+    "Sunset ki talaash mein",
+    "Photos chhaant rahi hai"
+   ],
+   "skin": 12089427,
+   "coming": "Aa rahi hoon",
+   "name": "Meher",
+   "sex": "f",
+   "about": "Har sunset pe photo, har raat ek chakkar. Campus ki har gali yaad hai.",
+   "hostel": "ch5",
+   "shirt": 15262938,
+   "pants": 3955333,
+   "shorts": false,
+   "hair": 3,
+   "pack": 2043213,
+   "answer": [
+    "Chakkar ka plan hai? Main toh ready hoon.",
+    "Ruk, camera le loon. Aa rahi hoon."
+   ],
+   "idle": [
+    "Ruk ruk, yahan light achhi hai.",
+    "Is ped ke neeche kitni photo li hain.",
+    "Ek chakkar aur? Please."
+   ],
+   "likes": [
+    "central_lawns",
+    "main_building",
+    "d_spine",
+    "cricket_ground",
+    "nescafe"
+   ]
+  },
+  {
+   "id": "dhruv",
+   "status": [
+    "Night canteen mein",
+    "Abhi bhi so raha hai",
+    "Abhi utha hai",
+    "Code chala raha hai",
+    "Bug dhoondh raha hai"
+   ],
+   "skin": 13801584,
+   "coming": "Aa raha hoon",
+   "name": "Dhruv",
+   "sex": "m",
+   "about": "Din mein gayab, raat ko night canteen. Code chal gaya toh hi sota hai.",
+   "hostel": "ah5",
+   "shirt": 2039587,
+   "pants": 3356219,
+   "shorts": false,
+   "hair": 1,
+   "pack": 1710621,
+   "answer": [
+    "Abhi utha hoon. Haan, aa raha hoon.",
+    "Build chal raha tha. Chal, break le leta hoon."
+   ],
+   "idle": [
+    "Neend aa rahi hai. Chai milegi kahin?",
+    "Raat ko aata toh aur maza aata.",
+    "Mera code abhi bhi chal raha hoga."
+   ],
+   "likes": [
+    "gaza",
+    "a_mess",
+    "nescafe",
+    "ice_n_spice"
+   ]
+  }
+ ],
+ "dog": {
+  "pet": [
+   "*poonch hila raha hai*",
+   "Bhow!",
+   "*haath chaat liya*",
+   "*pet dikha diya*",
+   "Woof!",
+   "*aankhen band, full maze mein*",
+   "*aur pyaar chahiye*",
+   "*khush ho ke ghoom gaya*"
+  ],
+  "bark": [
+   "Bhow bhow!",
+   "Woof!",
+   "Grrr... bhow!"
+  ]
+ },
+ "names": [
+  "Aarav",
+  "Ishaan",
+  "Kunal",
+  "Neel",
+  "Rhea",
+  "Sana",
+  "Varun",
+  "Aditi",
+  "Parth",
+  "Zoya",
+  "Yash",
+  "Tara",
+  "Mihir",
+  "Anika",
+  "Rudra",
+  "Diya",
+  "Kartik",
+  "Naina",
+  "Sahil",
+  "Ira",
+  "Aryan",
+  "Mitali",
+  "Dev",
+  "Pooja",
+  "Nikhil",
+  "Avni",
+  "Samar",
+  "Kavya",
+  "Tejas",
+  "Riya",
+  "Arnav",
+  "Shruti",
+  "Vivaan",
+  "Esha",
+  "Omkar",
+  "Jiya",
+  "Harsh",
+  "Sneha",
+  "Atharv",
+  "Maya",
+  "Joel",
+  "Anjali",
+  "Pranav",
+  "Simran",
+  "Manav",
+  "Lavanya",
+  "Chirag",
+  "Nidhi"
+ ],
+ "girls": [
+  "Rhea",
+  "Sana",
+  "Aditi",
+  "Zoya",
+  "Tara",
+  "Anika",
+  "Diya",
+  "Naina",
+  "Ira",
+  "Mitali",
+  "Pooja",
+  "Avni",
+  "Kavya",
+  "Riya",
+  "Shruti",
+  "Esha",
+  "Jiya",
+  "Sneha",
+  "Maya",
+  "Anjali",
+  "Simran",
+  "Lavanya",
+  "Nidhi"
+ ]
+}

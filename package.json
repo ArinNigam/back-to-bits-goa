@@ -1,0 +1,34 @@
+{
+  "name": "bits-goa-ride",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Unofficial 3D walk-and-cycle tour of BITS Pilani K K Birla Goa Campus",
+  "scripts": {
+    "predev": "node tools/get_rig.mjs",
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "prebuild": "node tools/get_rig.mjs",
+    "build": "node tools/hero_manifest.mjs && tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "typecheck": "tsc --noEmit",
+    "data": "python3 tools/build_campus.py",
+    "shot": "node tests/shot.mjs",
+    "test:boundary": "node tests/boundary.mjs",
+    "models": "node tools/hero_manifest.mjs"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.21.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "@types/three": "^0.188.0",
+    "meshoptimizer": "^1.3.0",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  },
+  "license": "MIT"
+}

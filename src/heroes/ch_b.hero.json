@@ -1,0 +1,31 @@
+{
+  "id": "ch_b",
+  "glb": "models/ch_b.glb",
+  "x": 185.1,
+  "z": -5.12,
+  "angle": 134.86,
+  "replaces": [
+    "r5571280"
+  ],
+  "detailDistance": 75,
+  "priority": 60,
+  "vars": {
+    "name": "CH-2",
+    "place": "ch2"
+  },
+  "copies": [
+    {
+      "id": "ch3",
+      "x": 156.04,
+      "z": 41.93,
+      "angle": 45.05,
+      "replaces": [
+        "r5571266"
+      ],
+      "vars": {
+        "name": "CH-3",
+        "place": "ch3"
+      }
+    }
+  ]
+}

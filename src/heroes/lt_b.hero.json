@@ -1,0 +1,32 @@
+{
+  "id": "lt_b",
+  "glb": "models/lt_b.glb",
+  "x": 337.51,
+  "z": -176.76,
+  "angle": 330.45,
+  "y": 63.42,
+  "replaces": ["w374527286"],
+  "interiorDistance": 3,
+  "vars": {
+    "id": "lt2",
+    "name": "LT-2",
+    "board": "8:00  CS F407|9:00  MATH F212|10:00  MGTS F211|11:00  ECE F214|12:00  EEE F215|2:00  ECON F355|3:00  FIN F414|4:00  MATH F211",
+    "schedule": "8:00 CS F407 | 9:00 MATH F212 | 10:00 MGTS F211 | 11:00 ECE F214 | 12:00 EEE F215 | 2:00 ECON F355 | 3:00 FIN F414 | 4:00 MATH F211. Projector kharab hai, blackboard zindabad."
+  },
+  "copies": [
+    {
+      "id": "lt4",
+      "x": 213.72,
+      "z": -278.42,
+      "angle": 30.23,
+      "y": 62.0,
+      "replaces": ["w374535100"],
+      "vars": {
+        "id": "lt4",
+        "name": "LT-4",
+        "board": "Aaj koi class|listed nahi hai|Room locked",
+        "schedule": "Is hafte yahan koi class listed nahi hai. Darwaza band hai. LT-1 ya LT-2 dekh lo."
+      }
+    }
+  ]
+}

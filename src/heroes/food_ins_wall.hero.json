@@ -1,0 +1,9 @@
+{
+  "id": "food_ins_wall",
+  "glb": "models/food_ins_wall.glb",
+  "x": 116.56,
+  "z": -158.57,
+  "angle": 315,
+  "y": 66.45,
+  "priority": 60
+}

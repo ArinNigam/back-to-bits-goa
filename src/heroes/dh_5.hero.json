@@ -1,0 +1,16 @@
+{
+  "id": "dh_5",
+  "glb": "models/dh_5.glb",
+  "x": 572.66,
+  "z": -76.76,
+  "angle": 104.54,
+  "replaces": [
+    "w1257351315"
+  ],
+  "detailDistance": 75,
+  "priority": 60,
+  "vars": {
+    "name": "DH-5",
+    "place": "dh5"
+  }
+}

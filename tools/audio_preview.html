@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campus listening room · BITS Goa Ride</title>
+<link rel="icon" href="data:,">
+<style>
+  :root{font:16px/1.5 system-ui,sans-serif;color:#183c34;background:#f6f5ec}
+  body{max-width:960px;margin:auto;padding:20px}
+  h1{font:normal clamp(2rem,5vw,3.4rem) Georgia,serif;margin:18px 0 4px}
+  h2{font-size:1.1rem;margin:1.5em 0 .55em}
+  p{margin:4px 0 12px}
+  section,header{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+  header{position:sticky;top:0;background:#f6f5ec;padding:14px 0;border-bottom:1px solid #bad0c1}
+  output{flex:1 1 190px;font-size:.92rem}
+  button,input{font:inherit;accent-color:#14634d}
+  button{color:inherit;cursor:pointer;border:1px solid #baccc3;background:#fffefa;border-radius:6px;padding:6px 12px;font-size:.91rem}
+  button:hover{border-color:#165a45;background:#e6efe3}
+  button[aria-pressed=true]{background:#14543f;color:white}
+  button:disabled{opacity:.5;cursor:wait}
+  #stop{background:#944426;color:#fff;border-color:#944426}
+  label{display:flex;gap:.5rem;align-items:center;font-size:.9rem}
+  small{letter-spacing:.12em;text-transform:uppercase}
+</style>
+<body>
+<small>BITS Goa Ride · Unofficial</small>
+<h1>Campus listening room</h1>
+<p>Play a scene, then layer individual sounds over it. Select a scene or a loop again to turn it off.</p>
+<header><output aria-live="polite">Generating sounds…</output><label>Volume <input type="range" min="0" max="1" value=".65" step=".01"></label><button id="stop">Stop all</button></header>
+<main></main>
+<script type="module">
+import { Bank } from '/src/plugins/audio/bank.ts';
+import { beds, shots, emitters } from '/src/plugins/audio/catalog.ts';
+import { Mixer } from '/src/plugins/audio/mixer.ts';
+import { Scape, Conditions } from '/src/plugins/audio/scape.ts';
+
+const presets = {
+  'Dawn chorus': {hours:6.3}, 'Warm morning': {hours:8.3}, 'Noon on the lawns': {},
+  'Lunch at the mess': {hours:13,food:true,crowd:.86}, 'By the rain trees': {hours:16,trees:true},
+  'Evening roost': {hours:18.1,trees:true}, 'After dark': {hours:23},
+  'Wet night': {hours:22,wetness:1,rain:.21}, 'Palm avenue': {wind:.83,palms:1},
+  'Light rain': {rain:.2,wetness:.44}, 'Monsoon': {rain:.72,wind:.7,wetness:1},
+  'Downpour': {rain:1,wind:1,wetness:1}, 'Tin roof': {roof:true,rain:.78,wetness:1},
+  'Rain through a window': {rain:.81,indoor:1,wetness:1}, 'After rain': {wetness:.92},
+  'Hostel room': {indoor:1}, 'Lecture hall': {indoor:1,hall:true},
+  'Main gate': {x:-243,z:402}, 'Flyover': {plane:{active:true,x:0,y:205,z:0}},
+  'Title music': {music:'title'}, 'Photo mode': {music:'photo'},
+};
+const bank=new Bank(), output=document.querySelector('output'), slider=document.querySelector('input');
+let mixer,scape,scene,selection,loop,loopButton,epoch;
+const settings=()=>mixer?.settings({volume:Number(slider.value),muted:false,music:true});
+function start(){
+  if(!mixer){
+    const c=new AudioContext({sampleRate:48000});
+    mixer=new Mixer(c,bank,true,false);
+    scape=new Scape(mixer);
+    settings();
+  }
+  void mixer.context.resume();
+}
+function tick(){
+  if(!scene) return;
+  if(scene.plane) scene.plane.x=((mixer.context.currentTime-epoch)%25-12.5)*85;
+  scape.mix(scene);
+}
+function clearScene(){
+  selection?.setAttribute('aria-pressed','false');
+  scene=selection=null;
+  scape?.stop();
+}
+function clearLoop(){
+  loopButton?.setAttribute('aria-pressed','false');
+  loop?.stop();
+  loop=loopButton=null;
+}
+function group(title,names,action){
+  const h=document.createElement('h2'), row=document.createElement('section');
+  h.textContent=title;
+  document.querySelector('main').append(h,row);
+  for(const name of names){
+    const button=document.createElement('button');
+    button.textContent=name.replaceAll('_',' ');
+    button.disabled=true;
+    button.onclick=()=>{start(); settings();output.value=name.replaceAll('_',' ');action(name,button)};
+    row.append(button);
+  }
+}
+group('Campus scenes',Object.keys(presets),(name,button)=>{
+  const active=selection===button;
+  clearScene();clearLoop();
+  if(active){output.value='Scene off';return}
+  scene=Object.assign(new Conditions(),presets[name]);
+  epoch=mixer.context.currentTime;
+  mixer.listen({position:scene,quaternion:{x:0,y:0,z:0,w:1}});
+  selection=button;button.setAttribute('aria-pressed','true');
+  mixer.ambience.gain.setTargetAtTime(1,epoch,.05);
+  mixer.voices.gain.setTargetAtTime(1,epoch,.05);
+  tick();
+});
+const play=name=>mixer.play(name);
+group('One-shots',Object.keys(shots).filter(n=>!n.startsWith('step_')).sort(),play);
+group('Footsteps',Object.keys(shots).filter(n=>n.startsWith('step_')),play);
+function solo(name,button){
+  const active=loopButton===button;
+  clearScene();clearLoop();
+  if(active){output.value='Loop off';return}
+  mixer.voices.gain.setTargetAtTime(1,mixer.context.currentTime,.04);
+  loop=mixer.loop(name,{volume:.36});
+  button.setAttribute('aria-pressed','true');loopButton=button;
+}
+group('Local emitters',Object.keys(emitters).sort(),solo);
+group('Outdoor and indoor layers',Object.keys(beds).filter(n=>n!=='score'),solo);
+slider.oninput=settings;
+document.querySelector('#stop').onclick=()=>{
+  clearScene();clearLoop();
+  if(mixer){const c=mixer.context;mixer.master.gain.setTargetAtTime(0,c.currentTime,.016);setTimeout(()=>c.close(),120)}
+  mixer=scape=null;output.value='Stopped';
+};
+document.addEventListener('visibilitychange',()=>document.hidden?mixer?.context.suspend():mixer?.context.resume());
+setInterval(tick,160);
+await bank.ready;
+document.querySelectorAll('button').forEach(b=>b.disabled=false);
+output.value='Ready · '+Object.keys(shots).length+' one-shots';
+</script>
+</body></html>

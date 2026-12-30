@@ -1,0 +1,13 @@
+{
+  "id": "food_ins",
+  "glb": "models/food_ins.glb",
+  "x": 116.56,
+  "z": -158.57,
+  "angle": 315,
+  "y": 66.45,
+  "replaces": [
+    "w360813952"
+  ],
+  "interiorDistance": 45,
+  "priority": 42
+}

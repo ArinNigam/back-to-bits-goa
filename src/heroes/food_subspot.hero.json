@@ -1,0 +1,9 @@
+{
+  "id": "food_subspot",
+  "glb": "models/food_subspot.glb",
+  "x": 283.0,
+  "z": -50.0,
+  "angle": 139.5,
+  "interiorDistance": 45,
+  "priority": 43
+}

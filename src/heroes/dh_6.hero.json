@@ -1,0 +1,17 @@
+{
+  "id": "dh_6",
+  "glb": "models/dh_6.glb",
+  "x": 634.42,
+  "z": -105.66,
+  "angle": 15.2,
+  "replaces": [
+    "w1257351316"
+  ],
+  "detailDistance": 75,
+  "priority": 60,
+  "vars": {
+    "name": "DH-6",
+    "place": "dh6"
+  },
+  "y": 68.64
+}

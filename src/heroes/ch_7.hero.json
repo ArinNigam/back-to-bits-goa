@@ -1,0 +1,16 @@
+{
+  "id": "ch_7",
+  "glb": "models/ch_7.glb",
+  "x": 125.78,
+  "z": 163.44,
+  "angle": 17.03,
+  "replaces": [
+    "w1257355131"
+  ],
+  "detailDistance": 75,
+  "priority": 60,
+  "vars": {
+    "name": "CH-7",
+    "place": "ch7"
+  }
+}

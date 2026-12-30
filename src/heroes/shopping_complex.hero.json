@@ -1,0 +1,11 @@
+{
+  "id": "shopping_complex",
+  "glb": "models/shopping_complex.glb",
+  "x": -172.56,
+  "z": -102.71,
+  "angle": 144.46,
+  "replaces": ["r5571278"],
+  "interiorDistance": 25,
+  "detailDistance": 110,
+  "vars": { "name": "Shopping Complex" }
+}

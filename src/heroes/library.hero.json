@@ -1,0 +1,11 @@
+{
+  "id": "library",
+  "glb": "models/library.glb",
+  "x": 289.17,
+  "z": -48.53,
+  "angle": 49.68,
+  "y": 71.0,
+  "replaces": ["r6039406", "w374521827", "w360813974", "w374518633", "w374518627"],
+  "interiorDistance": 12,
+  "vars": { "name": "Library" }
+}

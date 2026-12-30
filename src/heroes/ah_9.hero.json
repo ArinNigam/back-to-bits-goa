@@ -1,0 +1,16 @@
+{
+  "id": "ah_9",
+  "glb": "models/ah_9.glb",
+  "x": -205.18,
+  "z": 145.2,
+  "angle": 134.15,
+  "replaces": [
+    "w1089934382"
+  ],
+  "detailDistance": 75,
+  "priority": 60,
+  "vars": {
+    "name": "AH-9",
+    "place": "ah9"
+  }
+}

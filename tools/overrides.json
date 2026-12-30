@@ -1,0 +1,47 @@
+{
+  "_comment": "Manual fixes on top of OpenStreetMap. Coordinates are game coordinates [x east, z south] in metres.",
+  "forecourt": {
+    "_comment": "Main gate forecourt: the roundabout and its link roads, up to the near edge of NH566.",
+    "center": [-241, 432],
+    "gate": [-243, 402],
+    "radius": 78,
+    "buffer": 8.0,
+    "shoulder": 0.6,
+    "highway_ref": "NH566",
+    "road_ids": ["w274058591", "w274058592", "w274058593", "w274058594", "w308000511", "w274058595", "w359871143"]
+  },
+  "patch": {
+    "r5571281": { "name": "Main Academic Building", "kind": "academic" },
+    "w1479724986": { "name": "Main Gate Security", "kind": "generic", "levels": 1 }
+  },
+  "_comment_d_side": "D side, as the owner (an alumnus) remembers it: an open lane straight from the D-Mess door to the end of the D-Spine and a covered way round DH-1..4. The four hostel outlines are the 57 x 34 m rings of the models, 6.3 m apart, not the touching boxes of the map. The old crossroad ring and the dirt path to the mess are dropped. The plaza areas are the paved ground under and beside the covered way (no grass through the floor). The lane ends at the foot of the D-Mess main steps; x_d_cw_m is the covered link from the ring to the north door of the mess verandah (the oval board on the Spine-side gateway sends people to the D-Mess that way).",
+  "drop": ["w1257355138", "w1568380298", "w969278388", "w969278389", "w969278390", "w969278391"],
+  "extra_roads": [
+    {"id": "x_d_lane", "kind": "footway", "name": "D lane", "width": 3.4, "covered": false, "surface": "paved", "pts": [[509.54, -150.88], [512.17, -152.63], [649.07, -189.58]]},
+    {"id": "x_d_cw_w", "kind": "footway", "name": "D walkway", "width": 3.0, "covered": true, "pts": [[504.18, -192.21], [514.68, -153.3], [525.49, -113.24]]},
+    {"id": "x_d_cw_n", "kind": "footway", "name": "D walkway", "width": 3.0, "covered": true, "pts": [[504.18, -192.21], [568.26, -209.51], [627.76, -225.56]]},
+    {"id": "x_d_cw_e", "kind": "footway", "name": "D walkway", "width": 3.0, "covered": true, "pts": [[627.76, -225.56], [638.26, -186.65], [649.07, -146.59]]},
+    {"id": "x_d_cw_s", "kind": "footway", "name": "D walkway", "width": 3.0, "covered": true, "pts": [[525.49, -113.24], [589.57, -130.53], [649.07, -146.59]]},
+    {"id": "x_d_cw_gn", "kind": "footway", "name": "D walkway", "width": 3.0, "covered": true, "pts": [[568.26, -209.51], [572.95, -192.13]]},
+    {"id": "x_d_cw_gs", "kind": "footway", "name": "D walkway", "width": 3.0, "covered": true, "pts": [[589.57, -130.53], [584.49, -149.35]]},
+    {"id": "x_d_cw_m", "kind": "footway", "name": "D walkway", "width": 3.0, "covered": true, "pts": [[632.95, -206.33], [643.75, -209.24]]}
+  ],
+  "extra_areas": [
+    {"id": "x_d_pv_w", "kind": "plaza", "surface": "paved", "outer": [[502.09, -193.41], [505.38, -194.29], [510.35, -175.85], [515.18, -177.16], [516.54, -172.14], [511.71, -170.83], [520.85, -136.95], [525.68, -138.25], [527.04, -133.23], [522.21, -131.93], [527.58, -112.04], [524.29, -111.15]]},
+    {"id": "x_d_pv_n", "kind": "plaza", "surface": "paved", "outer": [[502.09, -193.41], [628.96, -227.65], [630.18, -223.11], [503.32, -188.87]]},
+    {"id": "x_d_pv_e", "kind": "plaza", "surface": "paved", "outer": [[625.43, -226.7], [628.96, -227.65], [651.16, -145.39], [647.63, -144.44]]},
+    {"id": "x_d_pv_s", "kind": "plaza", "surface": "paved", "outer": [[523.41, -114.43], [650.27, -148.67], [651.16, -145.39], [524.29, -111.15]]},
+    {"id": "x_d_pv_gn", "kind": "plaza", "surface": "paved", "outer": [[566.46, -205.91], [571.63, -207.31], [576.78, -188.19], [571.62, -186.8]]},
+    {"id": "x_d_pv_gs", "kind": "plaza", "surface": "paved", "outer": [[580.71, -153.1], [585.88, -154.5], [591.71, -132.87], [586.55, -131.48]]},
+    {"id": "x_d_pv_gw", "kind": "plaza", "surface": "paved", "outer": [[510.95, -155.61], [516.74, -157.17], [518.41, -150.99], [512.62, -149.43]]},
+    {"id": "x_d_pv_ge", "kind": "plaza", "surface": "paved", "outer": [[634.53, -188.96], [640.32, -190.53], [641.99, -184.35], [636.2, -182.78]]},
+    {"id": "x_d_pv_m", "kind": "plaza", "surface": "paved", "outer": [[633.65, -208.33], [643.4, -210.96], [644.32, -207.58], [634.57, -204.95]]}
+  ],
+  "extra_buildings": [
+    {"id": "w969278388", "name": "DH-1", "kind": "hostel", "outer": [[511.43, -191.06], [566.46, -205.91], [575.32, -173.09], [520.29, -158.23]]},
+    {"id": "w969278389", "name": "DH-2", "kind": "hostel", "outer": [[571.63, -207.31], [626.66, -222.16], [635.52, -189.33], [580.48, -174.48]]},
+    {"id": "w969278391", "name": "DH-3", "kind": "hostel", "outer": [[582.13, -168.4], [637.16, -183.25], [646.02, -150.42], [590.98, -135.57]]},
+    {"id": "w969278390", "name": "DH-4", "kind": "hostel", "outer": [[521.93, -152.15], [576.96, -167.0], [585.82, -134.18], [530.79, -119.33]]}
+  ],
+  "level_groups": []
+}

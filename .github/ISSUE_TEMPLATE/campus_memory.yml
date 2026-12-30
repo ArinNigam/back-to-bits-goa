@@ -1,0 +1,14 @@
+name: That is not how I remember it
+description: A place is wrong, missing or in the wrong spot, or you have an idea
+labels: [campus]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What should it be like?
+      description: Which place, what is wrong, and roughly which years you were there. Your own photos help.
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: Issues are public. Only post photos you took yourself, without other people's faces.

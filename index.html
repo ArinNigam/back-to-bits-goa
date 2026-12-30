@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#1b1410" />
+    <!-- "Add to Home Screen" on a phone opens the game without browser bars -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Goa Ride" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/icon-180.png" />
+    <title>BITS Goa Ride (unofficial)</title>
+    <meta name="description" content="Wake up in your AH-2 room and walk the BITS Goa campus again in 3D: hostels, messes, Gaza, the library, LTs, B-Dome, SAC and the grounds. Free, in your browser. Unofficial fan project." />
+    <!-- link preview cards (WhatsApp, Instagram, X, LinkedIn). %SITE_URL% is filled in at build time: SITE_URL=https://example.com npm run build -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="BITS Goa Ride" />
+    <meta property="og:title" content="BITS Goa Ride: walk your campus again" />
+    <meta property="og:description" content="Wake up in your AH-2 room and walk the BITS Goa campus in 3D: hostels, messes, Gaza, the library, LTs, B-Dome, SAC and the grounds. Free, in your browser. Unofficial fan project." />
+    <meta property="og:image" content="%SITE_URL%/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The B-Dome of the BITS Goa campus in the game, with the title BITS Goa Ride" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="BITS Goa Ride: walk your campus again" />
+    <meta name="twitter:description" content="An unofficial 3D walk through the BITS Goa campus, free in your browser." />
+    <meta name="twitter:image" content="%SITE_URL%/og.jpg" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="/src/ui/style.css" />
+  </head>
+  <body>
+    <canvas id="game" tabindex="0"></canvas>
+    <div id="ui"></div>
+    <div id="loading">
+      <div class="loading-card">
+        <div class="loading-title">BITS Goa Ride</div>
+        <div class="loading-sub">an unofficial walk down memory lane</div>
+        <div class="loading-bar"><div id="loading-fill"></div></div>
+        <div id="loading-msg">Waking up the campus…</div>
+        <div id="loading-net"></div>
+        <div class="loading-note">Not affiliated with BITS Pilani. Map data © OpenStreetMap contributors.</div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

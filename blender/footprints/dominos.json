@@ -1,0 +1,175 @@
+{
+ "id": "dominos",
+ "osm": "w1465670505",
+ "name": "Dominoe's",
+ "kind": "food",
+ "origin": [
+  550.36,
+  -6.19
+ ],
+ "angle": 33.2,
+ "size": [
+  23.2,
+  10.38
+ ],
+ "bounds": [
+  -11.6,
+  -5.19,
+  11.6,
+  5.19
+ ],
+ "base": 73.85,
+ "osm_levels": null,
+ "osm_height": null,
+ "outer": [
+  [
+   -11.59,
+   5.16
+  ],
+  [
+   -11.6,
+   -5.19
+  ],
+  [
+   11.6,
+   -5.19
+  ],
+  [
+   11.6,
+   5.19
+  ]
+ ],
+ "holes": [],
+ "roads": [
+  {
+   "id": "w428719732",
+   "kind": "residential",
+   "name": null,
+   "width": 5.0,
+   "covered": false,
+   "pts": [
+    [
+     -55.79,
+     -13.62
+    ],
+    [
+     15.4,
+     -12.85
+    ],
+    [
+     55.96,
+     -12.41
+    ]
+   ]
+  },
+  {
+   "id": "w1077605598",
+   "kind": "service",
+   "name": null,
+   "width": 4.2,
+   "covered": false,
+   "pts": [
+    [
+     -45.27,
+     34.93
+    ],
+    [
+     11.45,
+     16.17
+    ]
+   ]
+  },
+  {
+   "id": "w1479801007",
+   "kind": "track",
+   "name": null,
+   "width": 3.0,
+   "covered": false,
+   "pts": [
+    [
+     51.39,
+     -26.17
+    ],
+    [
+     42.84,
+     -26.77
+    ],
+    [
+     25.23,
+     -22.15
+    ],
+    [
+     15.4,
+     -12.85
+    ]
+   ]
+  },
+  {
+   "id": "w1061961423",
+   "kind": "service",
+   "name": null,
+   "width": 4.2,
+   "covered": false,
+   "pts": [
+    [
+     19.56,
+     49.44
+    ],
+    [
+     11.45,
+     16.17
+    ],
+    [
+     45.71,
+     11.5
+    ],
+    [
+     56.07,
+     11.71
+    ]
+   ]
+  }
+ ],
+ "neighbours": [
+  {
+   "id": "w1489509108",
+   "name": "Physics Observatory",
+   "kind": "academic",
+   "centre": [
+    -29.53,
+    18.09
+   ],
+   "area": 74
+  },
+  {
+   "id": "w1257351315",
+   "name": "DH-5",
+   "kind": "hostel",
+   "centre": [
+    57.34,
+    51.59
+   ],
+   "area": 4320
+  },
+  {
+   "id": "w1257355125",
+   "name": "NAB",
+   "kind": "academic",
+   "centre": [
+    -8.46,
+    52.89
+   ],
+   "area": 1883
+  },
+  {
+   "id": "w1257355126",
+   "name": null,
+   "kind": "generic",
+   "centre": [
+    -2.44,
+    100.08
+   ],
+   "area": 1592
+  }
+ ]
+}

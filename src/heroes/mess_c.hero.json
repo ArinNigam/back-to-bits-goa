@@ -1,0 +1,17 @@
+{
+  "id": "mess_c",
+  "glb": "models/mess_c.glb",
+  "x": 102.12,
+  "z": 83.91,
+  "angle": 44.11,
+  "replaces": [
+    "w360816636"
+  ],
+  "interiorDistance": 32,
+  "detailDistance": 130,
+  "priority": 30,
+  "vars": {
+    "name": "C-Mess"
+  },
+  "y": 77.42
+}

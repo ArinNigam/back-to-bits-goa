@@ -1,0 +1,11 @@
+{
+  "id": "b_dome",
+  "glb": "models/b_dome.glb",
+  "x": 244.215,
+  "z": -176.749,
+  "angle": -46,
+  "y": 62.81,
+  "replaces": ["w364881941", "r5571281", "w360813921"],
+  "interiorDistance": 8,
+  "vars": { "name": "B-Dome" }
+}

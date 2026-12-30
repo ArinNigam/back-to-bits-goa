@@ -1,0 +1,14 @@
+{
+  "id": "main_gate",
+  "glb": "models/main_gate.glb",
+  "x": -243.008,
+  "z": 400.57,
+  "angle": 0.639,
+  "y": 82.8,
+  "replaces": [
+    "w1479724986"
+  ],
+  "interiorDistance": 14,
+  "detailDistance": 220,
+  "priority": 20
+}

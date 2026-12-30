@@ -1,0 +1,61 @@
+{
+  "id": "dh_a",
+  "glb": "models/dh_a.glb",
+  "x": 543.37,
+  "z": -182.07,
+  "angle": 15.1,
+  "replaces": [
+    "w969278388"
+  ],
+  "detailDistance": 75,
+  "priority": 60,
+  "vars": {
+    "name": "DH-1",
+    "place": "dh1"
+  },
+  "copies": [
+    {
+      "id": "dh2",
+      "x": 603.57,
+      "z": -198.32,
+      "angle": 15.1,
+      "replaces": [
+        "w969278389"
+      ],
+      "vars": {
+        "name": "DH-2",
+        "place": "dh2"
+      },
+      "y": 64.1
+    },
+    {
+      "id": "dh3",
+      "x": 614.07,
+      "z": -159.41,
+      "angle": 15.1,
+      "replaces": [
+        "w969278391"
+      ],
+      "vars": {
+        "name": "DH-3",
+        "place": "dh3"
+      },
+      "y": 65.3
+    },
+    {
+      "id": "dh4",
+      "x": 553.87,
+      "z": -143.17,
+      "angle": 15.1,
+      "replaces": [
+        "w969278390"
+      ],
+      "vars": {
+        "name": "DH-4",
+        "place": "dh4"
+      },
+      "y": 65.75
+    }
+  ],
+  "y": 64.4
+}
