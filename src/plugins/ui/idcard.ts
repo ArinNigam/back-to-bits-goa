@@ -57,15 +57,14 @@ const batchText = (p: Profile): string => (typeof p.batch === 'number' ? `Batch 
 
 // ---------------------------------------------------------------- the two fields, for the title and for Edit
 
-/** What happens to the name, in one line, and the switch where there is something to switch. */
+/** What happens to the name and what is counted, in one line. The switch itself is in the pause menu. */
 function note(game: Game): string {
   const v = game.service<Visitors>('visitors');
-  const sw = `<button type="button" class="bu-nocount" role="switch" data-nocount aria-checked="${v?.optOut === true}">Don't count me</button>`;
   switch (v?.state) {
     case 'on':
-      return `Your name stays on this device. We count your batch and the places you explore, so we know how many people visit. ${sw}`;
+      return 'Your name stays on this device. We count visits, batch and places explored. You can turn this off in the pause menu.';
     case 'off':
-      return `You are not counted. Your name stays on this device. ${sw}`;
+      return 'You are not counted. Your name stays on this device.';
     case 'signal':
       return 'Your browser asks sites not to track you, so you are not counted. Your name stays on this device.';
     default:
@@ -85,14 +84,7 @@ export function fields(game: Game, p: Profile | null): HTMLElement {
   const text = $(el, '.bu-who-note');
   input.value = p?.name ?? '';
   select.value = p?.batch ? String(p.batch) : '';
-  text.innerHTML = note(game);
-  text.addEventListener('click', (e) => {
-    if (!(e.target as HTMLElement).closest('[data-nocount]')) return;
-    const v = game.service<Visitors>('visitors')!;
-    v.optOut = !v.optOut;
-    text.innerHTML = note(game);
-    text.querySelector<HTMLElement>('[data-nocount]')?.focus({ preventScroll: true });
-  });
+  text.textContent = note(game);
   // what is typed here belongs to the field: no key of it may reach the game or another plugin
   input.addEventListener('keydown', (e) => {
     // Enter after the name goes on to the batch; once there is one (or no name at all) it sends the form

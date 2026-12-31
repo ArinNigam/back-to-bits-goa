@@ -5,6 +5,7 @@ import { captionOf, esc, groupOf, GROUPS, html, icon, metres, $ } from './dom';
 import { drawArrow, drawPin, haloText } from './mapdraw';
 import type { Guide } from './guide';
 import type { Modal, Shell } from './shell';
+import type { Travel } from './travel';
 
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 
@@ -31,14 +32,13 @@ export class FullMap implements Modal {
   private pts = new Map<number, { x: number; y: number }>();
   private moved = 0;
   private pinch = 0;
-  private debug: boolean;
 
   constructor(
     private game: Game,
     private shell: Shell,
     private guide: Guide,
+    private travel: Travel,
   ) {
-    this.debug = game.url.has('debug');
     const chips = [{ id: 'all', label: 'All', color: '#14503b' }, ...GROUPS]
       .map((g) => `<button type="button" class="bu-chip" data-cat="${g.id}" style="--c:${g.color}" aria-pressed="${g.id === 'all'}">${icon(g.id)}<span>${g.label}</span></button>`)
       .join('');
@@ -203,10 +203,10 @@ export class FullMap implements Modal {
     } else if ('stop' in d) {
       this.game.events.emit('guide', { placeId: null });
       this.select(this.sel, false);
-    } else if ('tp' in d && this.sel && this.debug) {
+    } else if ('jump' in d && this.sel) {
       const p = this.sel;
       this.shell.closeAll();
-      this.game.bot.teleport(p.door?.x ?? p.x, p.door?.z ?? p.z);
+      void this.travel.go(p);
     }
   }
 
@@ -252,7 +252,7 @@ export class FullMap implements Modal {
     const seen = this.game.places.isVisited(p.id);
     this.cardEl.innerHTML = `<button type="button" class="bu-x" data-shut aria-label="Close">${icon('close')}</button>
       <div class="bu-pc-top"><span class="bu-dot" style="--c:${g.color}">${icon(g.id)}</span><div><h3>${esc(p.name)}</h3><small>${metres(this.distTo(p))} door${seen ? ' · dekh liya' : ' · abhi baaki'}</small></div></div>
-      <p>${esc(captionOf(p))}</p><div class="bu-pc-act">${here ? `<button type="button" class="bu-btn" data-stop>${icon('close')}Stop guidance</button>` : `<button type="button" class="bu-btn" data-go>${icon('arrow')}Show route</button>`}${this.debug ? '<button type="button" class="bu-btn alt" data-tp>Teleport</button>' : ''}</div>`;
+      <p>${esc(captionOf(p))}</p><div class="bu-pc-act">${here ? `<button type="button" class="bu-btn" data-stop>${icon('close')}Stop guidance</button>` : `<button type="button" class="bu-btn" data-go>${icon('arrow')}Show route</button>`}${seen ? `<button type="button" class="bu-btn alt" data-jump>${icon('jumpTo')}Go there now</button>` : ''}</div>${seen ? '' : '<small class="bu-pc-lock">Walk here once, then you can jump straight to it from the map.</small>'}`;
     if (centre && this.s) {
       this.s = Math.max(this.s, this.fit * 2.2);
       this.cx = p.x;

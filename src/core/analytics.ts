@@ -76,7 +76,7 @@ export class Analytics implements Visitors {
   private dead = false;
   private notBefore = 0;
   private flight: AbortController | null = null;
-  /** nothing leaves while the title is up (the "Don't count me" switch is on it), except when the page goes away */
+  /** nothing leaves while the title is up, except when the page goes away */
   private held = true;
 
   constructor() {
@@ -114,8 +114,7 @@ export class Analytics implements Visitors {
     this.save.remove('visitor');
     this.id = '';
     this.flight?.abort();
-    // on the title the waiting events stay a little longer: the switch may be flipped back
-    if (!this.held) this.queue.length = 0;
+    this.queue.length = 0;
   }
 
   /** this browser has been counted before */

@@ -72,7 +72,7 @@ Instagram often hide where a click came from, so without the tag most of those v
 | `enter` | Enter campus or Skip | `returning`, `name_given` (true / false, never the name), and `batch` (a year or `visitor`) if chosen |
 | `place_first_visit` | a place is ticked off for the first time | `place`, `places` (how many so far), `minutes` |
 | `interior_enter` | first time inside a building in this visit | `interior` |
-| `activity` | a challenge, shop, food, photo, call or cycle | `type`, `id` (each one 3 times at most) |
+| `activity` | a challenge, shop, food, photo, call, cycle or quick travel (`id` is the place) | `type`, `id` (each one 3 times at most) |
 | `progress` | every 2 minutes of actual playing | `minutes`, `places`, `percent` |
 | `performance` | once, after a minute of playing | `tier`, `fps` (a range such as `30-44`) |
 | `leave` | the tab is hidden or closed | `minutes`, `places`, `percent`, `last_place` |
@@ -81,14 +81,15 @@ Instagram often hide where a click came from, so without the tag most of those v
 Every event also carries the time and a random id kept in that browser's storage. Never sent: the first
 name or anything else the player types, email, phone, roll number, the page address or the exact position. No cookies, and no PostHog person profile (`$process_person_profile: false`).
 
-Nobody is counted when "Don't count me" is on (title screen, and Settings in the pause menu), when the browser sends
+Nobody is counted when "Don't count me" is on (Settings in the pause menu), when the browser sends
 Do Not Track or Global Privacy Control, on `localhost` and home-network addresses, in automated browsers, or on
 screenshot addresses (`?freeze`, `?cam`).
 
 Three things to know, and to say if somebody asks:
 
 - **Somebody who leaves before pressing Enter is still counted**, as one `visit` with a random id and no name.
-  Otherwise events wait until the player enters, so that the switch on the title works first.
+  Otherwise events wait until the player enters. The title says what is counted and where to turn it off; the
+  switch is in the pause menu, so somebody who turns it off there has been counted up to that moment.
 - **The player's IP address reaches PostHog's server**, as with any website. The IP switch tells PostHog not to
   store it with the event.
 - **"Don't count me" stops new events and forgets the id.** It does not delete what was already sent.

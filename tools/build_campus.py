@@ -204,6 +204,8 @@ def main():
 
     campus_el = by_id[('way', CAMPUS_WAY)]
     campus = Polygon([P(p) for p in campus_el['geometry']])
+    for add in over.get('campus_add', []):
+        campus = fix_poly(campus.union(Polygon([(x, -z) for x, z in add])))
     campus_soft = campus.buffer(45)
 
     # ---- playable polygon: campus plus manual additions/removals (gate forecourt etc.)

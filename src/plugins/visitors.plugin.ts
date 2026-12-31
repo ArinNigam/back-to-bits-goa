@@ -99,6 +99,7 @@ export default function install(game: Game): void {
     done.set(k, n + 1);
     counter.capture('activity', { type, id });
   };
+  events.onAny('quicktravel', (e) => did('quick_travel', tidy(e?.id)));
   events.onAny('challenge', (e) => did(e?.type === 'end' ? 'challenge_end' : 'challenge_start', tidy(e?.id)));
   events.onAny('bought', (e) => did('shop', tidy(`${e?.shop}:${e?.item}`)));
   events.onAny('foodEaten', (e) => did('food', tidy(`${e?.joint}:${e?.item}`)));

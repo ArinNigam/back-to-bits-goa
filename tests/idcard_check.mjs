@@ -346,7 +346,7 @@ try {
     const { page } = v;
     await v.open(keyed, { ...LEAN, analytics: 'test', s: 'wa' });
     const t = await page.evaluate(TITLE);
-    ok(t.note.startsWith('Your name stays on this device. We count your batch and the places you explore, so we know how many people visit.') && t.sw2 && t.over <= 1, 'with a key the line says what is counted, with the switch beside it', JSON.stringify(t));
+    ok(t.note === 'Your name stays on this device. We count visits, batch and places explored. You can turn this off in the pause menu.' && !t.sw2 && t.over <= 1, 'with a key the line says what is counted and where to turn it off; the switch is not on the title', JSON.stringify(t));
     await page.screenshot({ path: pic('title_phone_counted') });
     await sleep(1500);
     ok(!fake.hits.length, 'nothing goes out while the title is still up', JSON.stringify(sent()));
@@ -448,7 +448,7 @@ try {
     const cases = [
       ['a local address and an automated browser', { query: {} }, /stays on this device/],
       ['?freeze', { query: { freeze: '1', start: '1' } }, /stays on this device/],
-      ['"Don\'t count me" on the title', { query: { analytics: 'test' }, press: true }, /You are not counted/],
+      ['"Don\'t count me" from an earlier visit', { query: { analytics: 'test' }, init: () => localStorage.setItem('bgr.nocount', 'true') }, /You are not counted/],
       ['Global Privacy Control', { query: { analytics: 'test' }, init: () => Object.defineProperty(navigator, 'globalPrivacyControl', { get: () => true }) }, /not to track you/],
       ['Do Not Track', { query: { analytics: 'test' }, init: () => Object.defineProperty(navigator, 'doNotTrack', { get: () => '1' }) }, /not to track you/],
     ];
@@ -456,7 +456,6 @@ try {
       reset();
       const v = await visitor({ init: c.init });
       await v.open(keyed, { ...LEAN, ...c.query });
-      if (c.press) await v.page.click('.bu-start [data-nocount]');
       const text = await v.page.textContent('.bu-who-note');
       await v.page.fill('.bu-who input', 'Asha');
       await v.page.click('[data-go]');
@@ -468,6 +467,30 @@ try {
       ok(!fake.hits.length && !v.outside.length && id === null && says.test(text), `${name}: nothing is sent, no id is made, and the title says so`, `${fake.hits.length} requests, id ${id}, "${text}"`);
       await v.ctx.close();
     }
+  }
+
+  // ================================================================ the switch in the pause menu, during a visit
+  if (part('off')) {
+    reset();
+    const v = await visitor({ phone: [390, 844] });
+    const { page } = v;
+    await v.open(keyed, { ...LEAN, analytics: 'test' });
+    await page.tap('[data-skip]');
+    await v.playing();
+    await sleep(2600);
+    ok(named('visit').length === 1 && named('enter').length === 1, 'before the switch: the visit is counted', JSON.stringify(sent()));
+    await page.evaluate(() => window.__game.service('ui').open('pause'));
+    await page.tap('.bu-pause [data-tab="settings"]');
+    await page.tap('.bu-pause [data-nocount]');
+    await sleep(300);
+    const before = fake.hits.length;
+    const says = await page.textContent('.bu-pause [data-count] small');
+    await page.screenshot({ path: path.join(HERE, 'screenshots/wip/idcard_pause_switch.png') });
+    await page.evaluate(() => { const c = window.__game.service('visitors'); c.capture('activity', { type: 'x', id: 'after' }); c.flush(true); });
+    await page.goto('about:blank');
+    await sleep(600);
+    ok(fake.hits.length === before && says === 'You are not counted', 'after the switch in the pause menu nothing more is sent, not even when the page closes', `${before} -> ${fake.hits.length}, "${says}"`);
+    await v.ctx.close();
   }
 
   // ================================================================ the service is broken

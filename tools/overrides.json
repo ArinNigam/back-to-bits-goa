@@ -10,6 +10,8 @@
     "highway_ref": "NH566",
     "road_ids": ["w274058591", "w274058592", "w274058593", "w274058594", "w308000511", "w274058595", "w359871143"]
   },
+  "_comment_campus_add": "The mapped campus line cuts through Domino's. The wall goes round the shop instead, so it can be walked into.",
+  "campus_add": [[[533.89, -6.16], [542.65, 7.22], [565.74, -7.89], [556.98, -21.28]]],
   "patch": {
     "r5571281": { "name": "Main Academic Building", "kind": "academic" },
     "w1479724986": { "name": "Main Gate Security", "kind": "generic", "levels": 1 }

@@ -13,6 +13,7 @@ import './ui/ui.css';
 import { Album } from './ui/album';
 import { Cards } from './ui/cards';
 import { FullMap } from './ui/fullmap';
+import { Travel } from './ui/travel';
 import { Guide } from './ui/guide';
 import { IdCard } from './ui/idcard';
 import { HudLayer } from './ui/hud';
@@ -47,7 +48,8 @@ export default async function install(game: Game): Promise<void> {
   const mini = new Minimap(game, shell, guide);
   root.appendChild(mini.el);
   const hud = new HudLayer(game, shell);
-  shell.add(new FullMap(game, shell, guide));
+  const travel = new Travel(game, shell);
+  shell.add(new FullMap(game, shell, guide, travel));
   const idcard = new IdCard(game, shell, () => hud.progress());
   shell.add(idcard);
   shell.add(new Album(game, shell, idcard));
@@ -122,6 +124,7 @@ export default async function install(game: Game): Promise<void> {
     removeMarker: (id: string) => shell.markers.delete(id),
     photo,
     guide,
+    travel,
     /** average cost of the whole interface per frame, ms */
     cost: 0,
     /** worst frame since the last reset, ms */

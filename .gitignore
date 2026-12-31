@@ -27,6 +27,9 @@ reel/audio/raw/
 reel/video/node_modules/
 reel/video/out/
 reel/video/public/clips/
+reel/video/public/clips_wide/
+reel/clips_wide/
+reel/preview_wide/
 reel/audio/out/
 reel/audio/vo/say_*/
 reel/video/public/audio/

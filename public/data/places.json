@@ -910,8 +910,8 @@
    "id": "dominos",
    "name": "Domino's",
    "category": "food",
-   "x": 551.08,
-   "z": -25.99,
+   "x": 549.6,
+   "z": -15.1,
    "radius": 10,
    "osm": "w1465670505",
    "confidence": 0.5,
@@ -922,7 +922,7 @@
     "Domino's Pizza",
     "pizza"
    ],
-   "src": "OSM node/9756344566, junction of ways 1077605598 and 1061961423. Approach only. Shop way/1465670505 is outside play (research/raw/food_shops.md, Domino's).",
+   "src": "OSM way/1465670505. The point is the ground in front of the door; the campus line is drawn round the shop (tools/overrides.json, campus_add).",
    "short": "Pizza",
    "caption": "D side tak chale aaye, ab pizza toh banta hai."
   },
