@@ -1302,10 +1302,9 @@
    "id": "nab",
    "name": "New Academic Block",
    "category": "academic",
-   "x": 514.3,
-   "z": -45.8,
-   "radius": 38,
-   "osm": "w1257355125",
+   "x": 468.9,
+   "z": -60.2,
+   "radius": 49,
    "confidence": 0.9,
    "short": "NAB",
    "aliases": [

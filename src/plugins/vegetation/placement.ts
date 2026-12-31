@@ -211,7 +211,6 @@ export class Planter {
     this.near(SP.rain, 279, -44, 0.85, undefined, 6, 14); // the big tree at SubSpot / Food King
     this.near(SP.rain, -52, -62, 0.8, undefined, 6, 14);
     for (const [x, z] of [[-268, -200], [-270, -188], [-256, -216], [-272, -170], [-262, -226]] as XZ[]) this.near(SP.coconut, x, z, 0.9 + 0.25 * r(), undefined, 2.5, 8);
-    for (const [x, z] of [[500, -38], [512, -52], [527, -44], [520, -60], [498, -56]] as XZ[]) this.near(SP.frangipani, x, z, 0.95 + 0.2 * r(), undefined, 2, 12);
     const park = area('w1043640479');
     if (park) for (const [x, z] of resample([...park.outer, park.outer[0]], 6)) {
       const k = 1 - 3 / Math.max(5, Math.hypot(x - park.cx, z - park.cz));

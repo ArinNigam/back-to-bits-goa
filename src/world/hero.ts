@@ -115,6 +115,8 @@ interface PoolLight {
   power: number;
   range: number;
   always: boolean;
+  /** metres of head start when the nearest few are picked (stage lights over path lamps) */
+  lead?: number;
 }
 
 interface Sign {
@@ -728,6 +730,7 @@ export class Heroes implements System {
         power: Number(extras.power ?? 14),
         range: Number(extras.range ?? 12),
         always: !!extras.always,
+        lead: Number(extras.lead ?? 0),
       });
     }
   }
@@ -1084,6 +1087,7 @@ export class Heroes implements System {
         .map((l) => ({ l, d: l.position.distanceToSquared(_v) }))
         .filter((x) => x.d < 45 * 45)
         .sort((a, b) => a.d - b.d);
+      if (near.some((x) => x.l.lead)) near.sort((a, b) => Math.sqrt(a.d) - (a.l.lead ?? 0) - Math.sqrt(b.d) + (b.l.lead ?? 0));
       this.pool.forEach((light, i) => {
         const n = near[i];
         if (!n) {

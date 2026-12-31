@@ -1,0 +1,12 @@
+{
+  "id": "nab",
+  "glb": "models/nab.glb",
+  "x": 470,
+  "z": -44,
+  "angle": 14.4,
+  "y": 72.7,
+  "replaces": ["w1257355123", "w1257355124", "w1257355125", "w1257355126"],
+  "interiorDistance": 8,
+  "detailDistance": 110,
+  "vars": { "name": "New Academic Block" }
+}

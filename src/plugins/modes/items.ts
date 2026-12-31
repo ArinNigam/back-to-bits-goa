@@ -42,7 +42,7 @@ export const ITEMS: Item[] = [
   { id: 'guitar_pick', x: 400.43, z: -126.82, near: 'd_spine', title: 'Guitar pick', text: 'D-Spine ke jam ka. Wahi teen chords, har shaam.' },
   { id: 'seat_chit', x: 424.22, z: -112.46, near: 'dlt9', title: '"Seat rakhna" wali chit', text: 'Bag se seat roki thi. Banda lecture ke baad aaya.' },
   { id: 'parle_g', x: 457.87, z: -137.77, near: 'dlt5', title: 'Aadha Parle-G', text: 'D-Spine ke asli senior ke liye. Poonch hila ke thank you bola tha.' },
-  { id: 'earphone', x: 514, z: -46, near: 'nab', title: 'Earphone ka ek side', text: 'Raat ko NAB ka chakkar. Ek kaan tera, ek mera.' },
+  { id: 'earphone', x: 438.1, z: -41.6, near: 'nab', title: 'Earphone ka ek side', text: 'Raat ko NAB ka chakkar. Ek kaan tera, ek mera.' },
   { id: 'pizza_box', x: 545.1, z: -14.07, near: 'dominos', title: 'Khaali pizza box', text: 'D side tak chale aaye the. Box khaali, group khush.' },
   { id: 'dnc_fork', x: 649.87, z: -185.77, near: 'd_mess', title: 'DNC ka fork', text: 'Schezwan noodles, raat ke ek baje. Kal ka quiz kal dekhenge.' },
   // ---- shops, SAC and the grounds
