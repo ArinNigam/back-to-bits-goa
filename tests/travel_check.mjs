@@ -53,6 +53,8 @@ try {
         g.manual = true;
         g.bot.simWait(0.6);
         const q = g.player.body.position, s = { x: q.x, y: q.y, z: q.z };
+        const b = p.osm && g.campus.buildingsById.get(p.osm), H = g.player.heading, bl = b ? Math.hypot(b.cx - s.x, b.cz - s.z) : 0;
+        const facing = bl > 2 ? ((b.cx - s.x) * Math.sin(H) + (b.cz - s.z) * Math.cos(H)) / bl : 1;
         let far = 0;
         for (let k = 0; k < 8; k++) {
           const a = (k * Math.PI) / 4;
@@ -63,7 +65,7 @@ try {
         g.player.setWish(0, 0);
         g.player.respawnAt(s.x, s.y + 0.03, s.z);
         const d = Math.hypot((p.door?.x ?? p.x) - s.x, (p.door?.z ?? p.z) - s.z), up = s.y - g.campus.heightAt(s.x, s.z);
-        if (!went || !g.boundary.contains(s.x, s.z) || far < 1 || d > 45 || up < -0.5 || up > 4) bad.push({ id: p.id, went, far: +far.toFixed(2), d: +d.toFixed(1), up: +up.toFixed(2), at: [s.x, s.z].map((v) => +v.toFixed(1)) });
+        if (!went || !g.boundary.contains(s.x, s.z) || far < 1 || d > 45 || up < -0.5 || up > 4 || facing < 0.7) bad.push({ id: p.id, facing: +facing.toFixed(2), went, far: +far.toFixed(2), d: +d.toFixed(1), up: +up.toFixed(2), at: [s.x, s.z].map((v) => +v.toFixed(1)) });
       }
       window.setTimeout = nap;
       return { none, n: list.length, bad, breaches: g.boundary.breaches, guard: g.service('residence')?.breaches, ms: Math.round(performance.now() - t) };

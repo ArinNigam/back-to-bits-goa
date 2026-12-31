@@ -102,8 +102,10 @@ export class Travel {
       const n = g.nav?.nearest(x, z);
       if (n) ({ x, z } = n);
     }
-    const dx = p.x - x;
-    const dz = p.z - z;
+    // a place's own point may lie on the ground in front of the door: look at the middle of its building
+    const b = p.osm ? g.campus.buildingsById.get(p.osm) : undefined;
+    const dx = (b?.cx ?? p.x) - x;
+    const dz = (b?.cz ?? p.z) - z;
     const heading = Math.hypot(dx, dz) > 1 ? Math.atan2(dx, dz) : g.player.heading;
     g.events.emit('teleport', { x, y: y ?? g.campus.heightAt(x, z), z });
     g.bot.teleport(x, z, y, heading);
