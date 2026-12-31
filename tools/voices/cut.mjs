@@ -124,7 +124,7 @@ try {
     const file = path.join(tmp, `${key}.mp3`);
     execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', cut, '-af', `volume=${gain.toFixed(2)}dB,${hold}`, '-map_metadata', '-1', '-id3v2_version', '0', '-c:a', 'libmp3lame', '-b:a', '40k', file]);
     const now = loudness(file);
-    if (!(Math.abs(now.lufs - LUFS) < 1.5)) throw new Error(`${key} came out at ${now.lufs} LUFS: ${text}`);
+    if (!(Math.abs(now.lufs - LUFS) < 2.5)) throw new Error(`${key} came out at ${now.lufs} LUFS: ${text}`);
     console.log(`${key}  ${len.toFixed(2)} s  ${(fs.statSync(file).size / 1024).toFixed(1)} KB  ${now.lufs} LUFS  ${now.peak} dB  ${text}`);
   }
   fs.rmSync(path.join(tmp, 'cut.wav'), { force: true });

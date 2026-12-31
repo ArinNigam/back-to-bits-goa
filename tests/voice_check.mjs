@@ -367,7 +367,8 @@ try {
     });
     ok(clips.every((d) => d > 0.4 && d < 9), 'the clips decode', clips.map((d) => d.toFixed(2)).join(' '));
     await install();
-    await sleep(3500); // whoever is speaking now may finish
+    await page.evaluate(() => (window.__game.service('npc').crowd.agents.length = 0)); // nobody else may take the floor
+    await sleep(5500); // whoever is speaking now may finish
     await page.evaluate(() => { T.record(); window.__game.events.emit('say', { who: 'Guard', text: 'Beta, curfew hai. Highway pe mat jao, wapas aao!', ms: 3500 }); });
     await sleep(900);
     const line = await page.evaluate(() => window.__game.service('voice').speaking);

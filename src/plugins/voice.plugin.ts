@@ -89,7 +89,10 @@ class Voices implements System {
       this.on = s.voices;
       if (!this.on) this.silence();
     });
-    e.onAny('start', () => (this.started = true));
+    e.onAny('start', () => {
+      this.started = true;
+      this.ask();
+    });
     e.on('pause', ({ paused }) => paused && this.silence());
     document.addEventListener('visibilitychange', () => document.hidden && this.silence());
     e.on('interact', () => {
@@ -211,6 +214,18 @@ class Voices implements System {
     this.loading = false;
   }
 
+  /** A line that is certain to come in a moment (the knock on the door): its clip is fetched now, so a slow network does not mute it. */
+  prepare(s: Say): void {
+    if (!this.keys || !this.audio?.context) {
+      this.ahead = s;
+      return;
+    }
+    this.ahead = null;
+    const c = this.on ? this.cast(s) : null;
+    if (c && this.keys.has(c.key)) void this.clip(c.key);
+  }
+  private ahead: Say | null = null;
+
   private async clip(key: string): Promise<AudioBuffer | null> {
     let b = this.clips.get(key);
     try {
@@ -279,19 +294,24 @@ class Voices implements System {
     this.audio?.duck(false);
   }
 
+  /** the list of clips, once: at the press of the start button, so it is there for the first line */
+  private ask(): void {
+    if (this.asked || !this.on) return;
+    this.asked = true;
+    void json<{ v: string; keys: string }>('voices/index.json?i')
+      .then(({ v, keys }) => {
+        this.version = v;
+        this.keys = new Set(keys.match(new RegExp(`.{${KEY_LENGTH}}`, 'g')));
+        if (this.ahead) this.prepare(this.ahead);
+      })
+      .catch(() => {}); // no clips in this copy: a game with bubbles only
+  }
+
   update(): void {
     // without the UI (tests with ?only=) nobody presses start
     if (!this.started && this.game.frame > 5 && !this.game.services.has('ui')) this.started = true;
     if (!this.open) return;
-    if (!this.asked) {
-      this.asked = true;
-      void json<{ v: string; keys: string }>('voices/index.json?i')
-        .then(({ v, keys }) => {
-          this.version = v;
-          this.keys = new Set(keys.match(new RegExp(`.{${KEY_LENGTH}}`, 'g')));
-        })
-        .catch(() => {}); // no clips in this copy: a game with bubbles only
-    }
+    this.ask();
     const p = this.pick;
     if (p && performance.now() - p.said >= MOMENT) {
       this.pick = null;

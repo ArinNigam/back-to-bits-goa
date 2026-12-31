@@ -66,6 +66,7 @@ export default function install(game: Game): void {
     const wake = (): void => {
       // "9 baj gaye": the morning clock, unless the URL sets the time
       if (!url.has('t')) game.env.setTime(8.95);
+      game.service<{ prepare(s: { who: string; text: string }): void }>('voice')?.prepare({ who: WAKE_WHO, text: WAKE_LINE });
       scene.wake({ knock: true, say: { who: WAKE_WHO, text: WAKE_LINE }, hint: game.input.isTouch || matchMedia('(pointer: coarse)').matches ? WAKE_HINT_TOUCH : WAKE_HINT });
     };
     // without the ui plugin (?only=...) nobody presses start: begin at once
