@@ -351,9 +351,6 @@ try {
     const listed = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/voices/lines.json'), 'utf8')).map((l) => l.key));
     const missing = said.lines.filter(([k]) => !listed.has(k)).map(([, t]) => t);
     ok(said.lines.length > 80 && said.overheard > 20 && !missing.length, 'everything the crowd says is in tools/voices/lines.json', `${said.lines.length} different lines, ${said.overheard} people overheard${missing.length ? '; not listed: ' + missing.slice(0, +(process.env.ALL ?? 6)).join(' | ') : ''}`);
-    const { place } = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/data/lines.json'), 'utf8'));
-    const mute = said.posts.filter((p) => (place[p.place] ?? []).some((t) => !listed.has(clipKey(voiceFor('Kunal', { role: p.role, woman: false }, 'm'), t.replace(/\{([^{}|]*)\|[^{}]*\}/g, '$1')))));
-    ok(said.posts.length > 40 && !mute.length, 'and what guards, cooks and drivers say about the place they stand in', `${said.posts.length} posts${mute.map((p) => `; ${p.is} at ${p.place}`).join('')}`);
     ok(!said.men.length, 'no woman with a man\'s voice or the other way round', said.men.slice(0, 5).join(', '));
     console.log(`       without a voice: ${said.silent.join(', ') || 'nobody'}`);
 

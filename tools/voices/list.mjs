@@ -51,10 +51,8 @@ const d = JSON.parse(read('public/data/lines.json'));
 const places = JSON.parse(read('public/data/places.json'));
 const category = new Map((Array.isArray(places) ? places : places.places).map((p) => [p.id, p.category]));
 const J = 'lines.json';
-const talk = [];
 const students = (list, prio, where) => {
   add(list, BOTH, prio, where);
-  talk.push([list, where]);
 };
 students(d.greet, 1, `${J} greet`);
 students(d.generic, 1, `${J} generic`);
@@ -62,16 +60,11 @@ for (const [k, v] of Object.entries(d.time)) students(v, k === 'morning' || k ==
 students(d.rain, 2, `${J} rain`);
 students(d.exam, 2, `${J} exam`);
 add(d.overheard, BOTH, 1, `${J} overheard`);
-// at their post: guards, mess staff and shopkeepers also say the lines of the place they stand in
+// (people at work only say the lines of their own job, see Lines.talk: no clips of student talk in their voices)
 const NEAR = new Set(['ah1', 'ah2', 'a_mess', 'gaza']);
-// (the place nearest to the post, as in crowd.ts; tests/voice_check.mjs compares these two with the posts of the game)
-const GUARDED = new Set(['main_gate', 'library', 'b_dome', 'ah2', 'sac', 'shopping_complex', 'red_chillies']);
-const SERVED = new Set(['main_gate', 'shopping_complex', 'supermarket', 'auditorium']);
 for (const [id, list] of Object.entries(d.place)) {
   const sex = hostelSex(id);
   add(list, sex === 'm' ? M : sex === 'f' ? W : BOTH, NEAR.has(id) ? 1 : 2, `${J} place.${id}`);
-  if (GUARDED.has(id)) add(list, G, 2, `${J} place.${id} (staff)`);
-  if (SERVED.has(id) || category.get(id) === 'mess' || category.get(id) === 'food') add(list, B, 2, `${J} place.${id} (staff)`);
 }
 add(d.role.guard, G, 1, `${J} role.guard`);
 add(d.role.mess, B, 1, `${J} role.mess`);
@@ -81,7 +74,6 @@ add(d.role.shopkeeper, B, 1, `${J} role.shopkeeper`);
 add(d.role.shopkeeper, W, 2, `${J} role.shopkeeper (didi)`);
 add(d.role.librarian, [W, G], 2, `${J} role.librarian`);
 add(d.role.staff, [G, W], 2, `${J} role.staff`);
-for (const [list, where] of talk) add(list, [G, B], 3, `${where} (staff)`);
 const f = d.friend;
 add([f.arrive, f.bye, f.idle], BOTH, 1, `${J} friend`);
 add([f.answer, f.rain], BOTH, 2, `${J} friend`);
@@ -209,6 +201,7 @@ const CALLS = {
   'cycle.plugin.ts': { say: BOTH },
   'mess/meal.ts': { say: null, speak: B, friendSay: BOTH },
   'weather/director.ts': { say: null }, // toasts
+  'nab.plugin.ts': { say: null }, // the prom people have no clips yet
 };
 /** The fixed texts in an expression, and the ones that are put together at run time. */
 function texts(n, out = { fixed: [], built: [] }) {

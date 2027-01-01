@@ -60,6 +60,12 @@ try {
     const r = await walk(...l);
     ok(r.reached && Math.abs(r.floor) < 0.12 && (!r.want || r.zone === 'library:' + r.want) && r.place === 'library', `${r.name} ${JSON.stringify(r.reached ? { zone: r.zone, place: r.place, floor: r.floor } : r)}`);
   }
+  // the curved wings: tables along the back windows, the stacks in the middle, and still room to walk between them
+  const Pl = (r, t) => [-19 + r * Math.sin((t * Math.PI) / 180), 92.7 - r * Math.cos((t * Math.PI) / 180)];
+  for (const [n, ts] of [['west', [-6, -8, -10, -12, -14.0, -16, -18, -20]], ['east', [8, 10, 12, 14, 16, 18, 20]]]) {
+    const r = await walk(`aisle between the stacks and the window tables, ${n}`, Pl(77.1, ts[0]), ts.slice(1).map((t) => Pl(Math.abs(t) === 14 ? 77.05 : 76.95, t)), null);
+    ok(r.reached && Math.abs(r.floor) < 0.12 && r.place === 'library', `${r.name} ${JSON.stringify(r)}`);
+  }
   // the compartment in the wall across the passage (owner's photo): cooler at the end, washrooms on the left
   const H = (x, y) => [y - 10.1, -x - 29.05];      // the hall's own frame -> building
   const wash = [
@@ -75,6 +81,11 @@ try {
   }
   const shut = await page.evaluate((p) => { const g = window.__game, W = window.__w, a = W(p[0][0], p[0][1], 0.5); g.bot.teleport(a.x, a.z, a.y); g.bot.simWait(0.3); const q = W(p[1][0], p[1][1]); return g.bot.simPath([[q.x, q.z]], { hop: false, tol: 0.3, maxSteps: 200 }).reached; }, [H(-13.2, -2.2), H(-15.2, -2.2)]);
   ok(!shut, 'the girls washroom stays shut');
+  // where the portrait wall meets the stair hall there was a hole to the lawn (owner's screenshot), on both floors
+  for (const [z, t] of [[0.5, 'ground floor'], [3.95, 'first floor']]) {
+    const x = await page.evaluate((z) => { const g = window.__game, W = window.__w, a = W(-19.6, 0.7, z), q = W(-16.5, 0.7); g.bot.teleport(a.x, a.z, a.y); g.bot.simWait(0.3); return g.bot.simPath([[q.x, q.z]], { hop: false, tol: 0.3, maxSteps: 200 }).dist; }, z);
+    ok(x > 1.5, `no way out beside the portraits, ${t} (${x} m short)`);
+  }
   // upstairs, over the passage and round the gallery
   const up = await page.evaluate(() => {
     const g = window.__game, W = window.__w, a = W(-20.9, -2, 3.95);
@@ -133,7 +144,7 @@ try {
   if (process.argv[2] === 'pics') {
     const W = 'screenshots/wip/';
     const shots = { lib1_link: [-20.9, 12.6, 2.2, -21.1, -6, 1.6], lib2_passage: [-21.3, 0.6, 2.1, -20.9, -12, 1.7], lib3_conf: [-24.2, -7.3, 2.3, -28.2, -1, 1.1], lib4_hall: [-24.0, -20.6, 2.9, -40, -14.6, 2.7], lib5_back: [-38.9, -17.2, 2.4, -20, -17.25, 3.6],
-      lib6_lounge: [-31.6, -7.2, 2.2, -38, -1.5, 1.3], lib7_lounge_out: [-33.5, -13.4, 2.1, -31.5, -5, 1.6], lib8_air: [-75, -60, 42, -22, -8, 3], lib9_glass: [-20, -5.2, 2.0, -25.5, 0.2, 1.7], lib10_west: [-62, -18, 5, -42, -17, 4], lib11_picture: [-34.5, -17.25, 2.2, -42, -17.25, 2.3], lib12_gap1: [-21.5, -5.5, 2.1, -18.2, -8.1, 2.0], lib14_wash: [...H(-12.6, -12.6), 2.2, ...H(-13.4, -7.5), 1.6], lib15_cooler: [...H(-12.9, -6.6), 2.1, ...H(-13.5, -0.8), 1.4], lib16_boys: [...H(-14.7, -5.0), 2.1, ...H(-16.6, -5.2), 1.3], lib17_basin: [...H(-16.0, -6.3), 2.1, ...H(-15.2, -3.9), 1.4], lib13_gap2: [-27, -5.5, 2.2, -23.9, 0.9, 1.9] };
+      lib6_lounge: [-31.6, -7.2, 2.2, -38, -1.5, 1.3], lib7_lounge_out: [-33.5, -13.4, 2.1, -31.5, -5, 1.6], lib8_air: [-75, -60, 42, -22, -8, 3], lib9_glass: [-20, -5.2, 2.0, -25.5, 0.2, 1.7], lib10_west: [-62, -18, 5, -42, -17, 4], lib11_picture: [-34.5, -17.25, 2.2, -42, -17.25, 2.3], lib12_gap1: [-21.5, -5.5, 2.1, -18.2, -8.1, 2.0], lib14_wash: [...H(-12.6, -12.6), 2.2, ...H(-13.4, -7.5), 1.6], lib15_cooler: [...H(-12.9, -6.6), 2.1, ...H(-13.5, -0.8), 1.4], lib16_boys: [...H(-14.7, -5.0), 2.1, ...H(-16.6, -5.2), 1.3], lib17_basin: [...H(-16.0, -6.3), 2.1, ...H(-15.2, -3.9), 1.4], lib18_owner: [-22.6, 2.3, 2.1, -17.0, 0.3, 1.9], lib19_corner: [-39.5, -4.0, 2.2, -42.9, -8, 1.6], lib20_win: [...Pl(77.0, -6.0), 2.2, ...Pl(77.9, -14.5), 1.2], lib21_sock: [...Pl(76.9, -12.6), 2.0, ...Pl(78.9, -13.4), 1.25], lib22_east: [...Pl(77.0, 8.6), 2.2, ...Pl(77.9, 16.0), 1.2], lib13_gap2: [-27, -5.5, 2.2, -23.9, 0.9, 1.9] };
     for (const [k, c] of Object.entries(shots)) {
       if (process.argv[3] && !process.argv[3].split(',').some((q) => k.startsWith(q + '_'))) continue;
       await page.evaluate((c) => {

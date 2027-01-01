@@ -1301,7 +1301,7 @@ def furnish_ground():
     with b.into(FRONT):
         for i in range(8):
             t = -9.6 - i * 1.5
-            x, y = pol(74.6 if i > 0 else 75.2, t)
+            x, y = pol(73.9 if i > 0 else 74.5, t)
             rack(x, y, F0, t + 90, 4.4 if i > 0 else 3.2)
         for i, t in enumerate((-10.2, -13.0, -16.0, -19.0)):
             x, y = pol(66.55, t)
@@ -1318,13 +1318,10 @@ def furnish_ground():
             x, y = pol(66.55, t)
             table(x, y, F0, t + 90, 2.3, 1.05, 0, (2, 2, 0, 0), seats=(0,), name=f'ge{i}')
             desk_things(x, y, F0)
-        for i, t in enumerate((9.2, 11.4)):
-            x, y = pol(77.4, t)
-            table(x, y, F0, t, 1.5, 0.95, 0, (1, 1, 0, 0), seats=(0,), name=f'gb{i}')
-            desk_things(x, y, F0)
+        window_desks()
         for i in range(4):
             t = 17.0 + i * 1.6
-            x, y = pol(74.4, t)
+            x, y = pol(73.7, t)
             rack(x, y, F0, t + 90, 4.6)
         b.npc('searcher', (*pol(74.0, -12.0), F0), look=-12 + 180, role='student', pose='stand', line='GATE wali book kisne chhupa di yaar...')
         b.npc('laptop1', (*pol(67.1, -12.2), F0), look=-12.2 + 180, role='student', pose='sit', line='Lib mein aake bhi reels... bas paanch minute.')
@@ -1370,6 +1367,49 @@ def display(x, y, z):
                         q = [(r + 0.083 - 0.14 * k, yy, s * k + 0.002) for k, yy in ((0.62, -w * 0.8), (0.62, w * 0.8), (0.8, w * 0.8), (0.8, -w * 0.8))]
                         b.poly(F, q, face=(1, 0, 0.4))
         b.collider_cyl((0, 0, 0.9), 0.58, 0.9, name='display')
+
+
+def window_desks():
+    """Tables and chairs along the back windows, the stacks in the middle (owner, 1 Jan 2027). Everybody brought a laptop
+    and its charger, so there is a socket by every table and the seats beside it go first."""
+    people = {(-8.85, 0): ('m', 'Socket wali seat mil gayi. Aaj yahin se nahi uthna.'), (-13.35, 1): ('f', 'Yaar, charger hai kya? Laptop do percent pe hai.'),
+              (-17.85, 0): ('m', 'Extension board leke aaya hoon. Paanch log isi pe hain.'), (12.8, 1): ('f', 'Charger mat nikaalna, mera code chal raha hai.'),
+              (17.3, 0): ('m', 'Laptop, charger, bottle. Lib ka poora saamaan ready hai.')}
+    for i, t in enumerate((-20.1, -17.85, -15.6, -13.35, -11.1, -8.85, 10.55, 12.8, 15.05, 17.3, 19.55)):
+        x, y = pol(78.6, t)
+        taken = [k for k in (0, 1) if (t, k) in people]
+        table(x, y, F0, t, 1.9, 0.85, 0, (0, 2, 0, 0), seats=tuple(k for k in (0, 1) if k not in taken)[:1], name=f'win{i}')
+        with at_pol(78.6, t):                       # local -Y = the window wall, 0.47 m away
+            wy = -0.47
+            with b.c('#F4F4F0'):
+                b.box(F, (-0.13, wy, F0 + 0.8), (0.13, wy + 0.016, F0 + 0.9), skip='y')
+            with b.c('#26282C'):
+                for sx in (-0.07, 0.03):
+                    b.box(F, (sx - 0.02, wy + 0.016, F0 + 0.83), (sx + 0.02, wy + 0.019, F0 + 0.87), skip='y')
+            with b.c('#C4281C'):
+                b.box(F, (0.085, wy + 0.016, F0 + 0.84), (0.105, wy + 0.02, F0 + 0.865), skip='y')
+            z = F0 + 0.752
+            for k, lx in ((0, -0.42), (1, 0.42)):
+                if k not in taken and (i + k) % 3 == 0:
+                    continue
+                with b.at((lx, 0.08, z), 180 + (-6 if k else 6)):
+                    with b.c('#8D9298' if (i + k) % 2 else '#2B2D31'):
+                        b.box(F, (-0.17, -0.12, 0), (0.17, 0.12, 0.018), skip='z')
+                        b.quad(F, (-0.17, 0.12, 0.018), (0.17, 0.12, 0.018), (0.17, 0.19, 0.24), (-0.17, 0.19, 0.24), face=(0, 1, -0.3))
+                        b.quad(F, (-0.17, 0.118, 0.018), (0.17, 0.118, 0.018), (0.17, 0.188, 0.24), (-0.17, 0.188, 0.24), face=(0, -1, 0.3))
+                    with b.c('#DCE8F4'):
+                        b.quad(F, (-0.155, 0.12, 0.03), (0.155, 0.12, 0.03), (0.155, 0.183, 0.228), (-0.155, 0.183, 0.228), face=(0, -1, 0.3))
+                s = 1 if lx > 0 else -1
+                px = -0.07 if k == 0 else 0.03
+                with b.c('#17181A'):                # plug, charger brick, wire
+                    b.box(F, (px - 0.02, wy + 0.019, F0 + 0.832), (px + 0.02, wy + 0.06, F0 + 0.868), skip='y')
+                    b.box(F, (s * 0.14 - 0.05, -0.27, z), (s * 0.14 + 0.05, -0.21, z + 0.03), skip='z')
+                    b.tube(F, (px, wy + 0.055, F0 + 0.85), (s * 0.14, -0.27, z + 0.012), 0.005, 4)
+                    b.tube(F, (s * 0.19, -0.24, z + 0.008), (lx - s * 0.16, 0.02, z + 0.008), 0.005, 4)
+            for k in taken:
+                sex, line_ = people[(t, k)]
+                b.npc(f'win{i}', ((-0.317, 0.317)[k], 0.705, F0), look=-90, role='student', pose='sit', sex=sex, line=line_)
+    b.npc('nosocket', (*pol(77.0, -14.6), F0), look=180 - 14.6, role='student', pose='stand', sex='m', line='Saare socket bhar gaye. Ab kahan baithein?')
 
 
 def furnish_first():
@@ -1909,7 +1949,37 @@ def corridor(sp):
     with b.into(g), b.c(INLAY):                # threshold strip between the passage and the hall
         for z in (F0, F1):
             b.quad(S, (x0, y0 - 0.14, z + 0.004), (x1 + 0.1, y0 - 0.14, z + 0.004), (x1 + 0.1, y0 + 0.04, z + 0.004), (x0, y0 + 0.04, z + 0.004), face=(0, 0, 1))
+    close_gaps(sp)
     conference(sp)
+
+
+def close_gaps(sp):
+    """Where separately modelled parts meet: no daylight between them (tools/library_leaks.py looks for it)."""
+    PF, L, _ = sp['C']
+    (xa, ya), (xb, yb) = PF(0.0, 0.125), PF(L, 0.125)
+    top = max(ya, yb)                          # the real outline starts the portrait wall a metre short of the stair hall
+    print('[library] portrait wall', (xa, ya), (xb, yb))
+    xw = xa if ya > yb else xb
+    with b.into(LINK):
+        for z0, z1 in ((F0, C0), (F1, C1)):
+            with b.c(WALL):
+                b.box(P, (xw, top - 0.05, z0), (xw + 0.28, 1.2, z1 + 0.02), skip='z')
+            b.collider_box((xw + 0.14, (top + 1.15) / 2, (z0 + z1) / 2), (0.14, (1.25 - top) / 2, (z1 - z0) / 2), name='corw')
+            with b.c(INLAY):                   # the floor runs under the wall
+                b.box(S, (-18.3, -8.1, z0 - 0.06), (-17.95, 1.2, z0 - 0.001), skip='z')
+        with b.c(INLAY):
+            b.box(S, (LX1 - 0.1, LY0, F0 - 0.06), (LX1 + 0.3, 13.9, F0 - 0.001), skip='z')
+    with b.into(HALL):
+        with b.c(INLAY):
+            b.box(S, (-43.1, 0.8, F0 - 0.06), (-23.6, 1.15, F0 - 0.001), skip='z')
+            b.box(S, (-43.1, -8.25, F0 - 0.06), (-23.5, -7.9, F0 - 0.001), skip='z')       # doorways of the lounge and
+            b.box(S, (-23.8, -8.1, F0 - 0.06), (-23.5, 1.1, F0 - 0.001), skip='z')         # the conference room
+        with b.c(WHITE):
+            b.box(P, (-30.5, 0.8, C0 + 0.001), (-23.6, 1.15, C0 + 0.06), skip='Z')
+        with b.c('#EFE6CF'):                   # far corner of the reading lounge
+            b.box(P, (-43.0, -8.2, F0), (-42.2, -7.97, 3.5), skip='z')
+            b.box(P, (-43.1, 0.85, F0), (-42.86, 1.1, 3.5), skip='z')
+    b.collider_box((-42.6, -8.08, 2.0), (0.4, 0.11, 1.55), name='lounw')
 
 
 def conference(sp):
