@@ -37,7 +37,9 @@ body {
   pointer-events: none;
   z-index: 5;
 }
-#ui > * {
+/* :where() keeps this weaker than any class, so a window that says "pointer-events: auto" gets its taps.
+   (As "#ui > *" it beat them all: on phones no shop, food order or close button could be pressed.) */
+:where(#ui > *) {
   pointer-events: none;
 }
 

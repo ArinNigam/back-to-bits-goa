@@ -24,6 +24,8 @@ export class Interact implements System {
   private shown: string | null = null;
   /** key name shown in the hint; the mobile UI changes this to "Tap" */
   keyLabel = 'E';
+  /** things that stand back for now (true = no prompt): with food in hand, chatting and buckets wait */
+  mute: ((id: string) => boolean) | null = null;
 
   constructor(private game: Game) {}
 
@@ -55,6 +57,7 @@ export class Interact implements System {
         if (d2 > it.radius * it.radius) continue;
         if (Math.abs(it.position.y - (p.y + 0.9)) > (it.maxDy ?? 1.8)) continue;
         if (it.enabled && !it.enabled()) continue;
+        if (this.mute?.(it.id)) continue;
         const label = typeof it.label === 'function' ? it.label() : it.label;
         if (!label) continue;
         const score = Math.sqrt(d2) - (it.priority ?? 0) * 10;

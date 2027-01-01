@@ -328,6 +328,11 @@ export default async function install(game: Game): Promise<void> {
     onUse: bite,
   });
 
+  // The one button belongs to the food in your hand: at a busy counter there is always somebody to talk to or
+  // something to pick up, and then "Eat" never came up. Doors, counters and chairs still go first.
+  const WAIT = /^(npc|props|friend|photo|life)/;
+  game.interact.mute = (id) => !!held && id !== 'props:throw' && WAIT.test(id);
+
   const api = {
     joints: JOINTS,
     isOpen: (id: string) => shops.get(id)?.open ?? false,

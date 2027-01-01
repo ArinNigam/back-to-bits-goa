@@ -73,7 +73,7 @@ export class Props extends Pool {
       radius: 1,
       priority: 5,
       enabled: () => this.available() && !!this.held,
-      label: 'Throw  ·  click',
+      label: () => (g.input.isTouch ? 'Throw' : 'Throw  ·  click'),
       onUse: () => this.throwHeld(),
     });
     g.canvas.addEventListener('mousedown', (e) => {
@@ -100,7 +100,7 @@ export class Props extends Pool {
     if (large(a)) return a.spec.label + ' · Set upright';
     if (a.kind === 'football' && this.g.input.isTouch) return 'Kick';
     if (a.kind === 'football' && this.g.follow.pitch > 0.53) return 'Pick up ball  ·  F keep-up';
-    return a.spec.label + ' · Pick up' + (canKick(a) ? '  ·  Hold F to kick' : '');
+    return a.spec.label + ' · Pick up' + (canKick(a) && !this.g.input.isTouch ? '  ·  Hold F to kick' : '');
   }
   private use() {
     const a = this.target;

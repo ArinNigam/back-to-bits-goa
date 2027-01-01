@@ -126,7 +126,7 @@ export class TableTennis implements Play {
   private reset(): void {
     this.score.me = this.score.opp = 0;
     this.server = -1;
-    this.message = 'Move the bat with the mouse or the arrow keys';
+    this.message = this.session.touch ? 'Slide your finger to move the bat' : 'Move the bat with the mouse or the arrow keys';
     this.nextServe();
   }
 

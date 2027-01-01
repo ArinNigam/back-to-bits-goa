@@ -8,7 +8,7 @@ import type { PlayerMode } from '../../player/player';
 const CSS = `
 .sac-g{position:absolute;left:50%;top:calc(18px + env(safe-area-inset-top,0px));transform:translateX(-50%);min-width:290px;max-width:92vw;padding:10px 14px 12px;border-radius:8px;
  color:var(--cream,#fff3da);background:linear-gradient(180deg,var(--board-2,#1b6148),var(--board,#14503b));box-shadow:0 0 0 2px var(--cream,#fff3da) inset,0 6px 18px rgba(0,0,0,.35);
- font-family:var(--ui-font,system-ui,sans-serif);text-align:center;pointer-events:none;box-sizing:border-box}
+ font-family:var(--ui-font,system-ui,sans-serif);text-align:center;pointer-events:none;z-index:15;box-sizing:border-box}
 .sac-g[hidden]{display:none}
 .sac-g b{display:block;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:.02em}
 .sac-g small{display:block;font-size:13px;font-weight:700;opacity:.86}

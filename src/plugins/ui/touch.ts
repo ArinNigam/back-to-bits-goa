@@ -25,6 +25,7 @@ export class TouchControls {
   private running = false;
   private slow = 0;
   private wasFree = true;
+  private seated = false;
   /** first-time tips still to be learnt: gone for good once the control has been used */
   private tips: { move: boolean; look: boolean };
   private lookSeen = 0;
@@ -122,11 +123,28 @@ export class TouchControls {
     };
     for (const t of ['pointerup', 'pointercancel', 'lostpointercapture'] as const) look.addEventListener(t, lookEnd);
 
+    // The buttons act when the finger goes DOWN, so a menu may be open before it is lifted, and the browser then
+    // sends the click of that same tap to whatever has come up under the finger (it shut the menu or bought
+    // something). One press, one action: that click goes nowhere.
+    let pressed: HTMLElement | null = null;
+    window.addEventListener('pointerdown', () => (pressed = null), true);
+    window.addEventListener(
+      'click',
+      (e) => {
+        const from = pressed;
+        pressed = null;
+        if (!from || e.detail === 0 || from.contains(e.target as Node)) return;
+        e.stopImmediatePropagation();
+        e.preventDefault();
+      },
+      true,
+    );
     this.el.querySelectorAll<HTMLElement>('[data-act]').forEach((btn) => {
       const act = btn.dataset.act as Action;
       const hold = act === 'jump' || act === 'brake' || act === 'bell';
       btn.addEventListener('pointerdown', (e) => {
         e.preventDefault();
+        pressed = btn;
         btn.classList.add('down');
         if (hold) inp.setVirtual(act, true);
         else inp.press(act);
@@ -197,6 +215,15 @@ export class TouchControls {
       this.wasFree = free;
       if (!free) this.release();
       this.el.classList.toggle('away', !free);
+    }
+    // every seat lets go on a jump: while sitting the button says so, instead of leaving the player to find out
+    const seated = this.game.player.mode === 'seated';
+    if (seated !== this.seated) {
+      this.seated = seated;
+      const jump = $(this.el, '.jump');
+      const label = seated ? 'Get up' : 'Jump';
+      $(jump, 'span').textContent = label;
+      jump.setAttribute('aria-label', label);
     }
     this.slow -= dt;
     if (this.slow <= 0) {
