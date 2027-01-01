@@ -12,6 +12,8 @@ export class Plants {
   readonly yaw: Float32Array;
   readonly sp: Uint8Array;
   readonly tint: Float32Array;
+  /** true for a plant that would stand in front of the campus name */
+  hides: ((sp: number, x: number, z: number) => boolean) | null = null;
   constructor(cap: number) {
     this.pos = new Float32Array(cap * 4);
     this.yaw = new Float32Array(cap);
@@ -21,6 +23,8 @@ export class Plants {
   add(sp: number, x: number, y: number, z: number, s: number, yaw: number, r: number, g: number, b: number): void {
     const i = this.n;
     if (i >= this.sp.length) return;
+    // (checked here, after the dice are thrown, so leaving one tree out does not move all the others)
+    if (this.hides?.(sp, x, z)) return;
     this.pos.set([x, y, z, s], i * 4);
     this.yaw[i] = yaw;
     this.sp[i] = sp;
@@ -90,6 +94,21 @@ export class Planter {
   ) {
     this.plants = new Plants(Math.round(34000 * Math.max(1, game.quality.treeDensity)));
     this.y = (x, z) => game.campus.heightAt(x, z);
+    // nothing taller than a low shrub grows in front of a name board that asks for a clear view (the walls at the gate)
+    const boards = game.heroes
+      .markers('sign', true)
+      .filter((m) => Number(m.extras.clear ?? 0) > 0)
+      .map((m) => ({ x: m.position.x, z: m.position.z, fx: Math.sin(m.heading), fz: Math.cos(m.heading), half: Number(m.extras.w ?? 2) / 2 + 2.5 }));
+    this.plants.hides = (sp, x, z) => {
+      if (sp === SP.shrub || sp === SP.strap) return false;
+      for (const b of boards) {
+        const dx = x - b.x;
+        const dz = z - b.z;
+        const out = dx * b.fx + dz * b.fz;
+        if (out > -0.5 && out < 14 && Math.abs(dx * b.fz - dz * b.fx) < b.half) return true;
+      }
+      return false;
+    };
   }
 
   private room(x: number, z: number, rad: number): boolean {

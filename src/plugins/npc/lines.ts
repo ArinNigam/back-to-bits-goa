@@ -133,7 +133,7 @@ export class Lines {
     const pool = this.pool;
     pool.length = 0;
     for (const l of lists) if (l) for (const s of l) if (!this.recent.includes(s)) pool.push(s);
-    if (!pool.length) for (const l of lists) if (l) for (const s of l) pool.push(s);
+    if (!pool.length) for (const l of lists) if (l) for (const s of l) if (l.length < 2 || s !== this.recent[this.recent.length - 1]) pool.push(s);
     if (!pool.length) return 'Lite.';
     const s = pool[Math.floor(Math.random() * pool.length)];
     this.recent.push(s);
@@ -145,7 +145,12 @@ export class Lines {
   talk(c: LineContext): string {
     const d = this.data;
     const r = Math.random();
-    if (c.role && d.role[c.role]?.length && r < 0.8) return this.from(d.role[c.role], c.place ? d.place[c.place] : undefined);
+    if (c.role && d.role[c.role]?.length) {
+      // people at work (guards, librarians, professors...) only ever say their own lines: the lists for places,
+      // hours and rain are written for students
+      if (c.role !== 'wingie') return this.from(d.role[c.role]);
+      if (r < 0.8) return this.from(d.role[c.role], c.place ? d.place[c.place] : undefined);
+    }
     if (c.rain > 0.3 && r < 0.4) return this.from(d.rain);
     if (c.exam && r < 0.5) return this.from(d.exam);
     if (c.place && d.place[c.place]?.length && r < 0.72) return this.from(d.place[c.place]);

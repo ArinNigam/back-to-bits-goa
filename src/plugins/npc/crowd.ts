@@ -773,6 +773,25 @@ export class Crowd {
     return cur ? cur.id : null;
   }
 
+  /** Whose list of lines somebody speaks from; null = the students' ones. */
+  private speaksAs(a: Agent): string | null {
+    if (a.role === 'student') return null;
+    return a.role === 'staff' && a.place === 'library' ? 'librarian' : a.role;
+  }
+
+  /**
+   * People whose job has no list of its own: parents, the trainer, the barber, the auto driver, the bank. They
+   * repeat the line of their marker instead of borrowing a professor's, a cook's or a student's.
+   */
+  private ownLinesOnly(a: Agent): boolean {
+    const p = a.post;
+    if (!p || !p.line) return false;
+    if (/^(parent|trainer|barber|auto_driver|delivery)$/.test(p.role)) return true;
+    if (a.role !== 'shopkeeper' && a.role !== 'mess') return false;
+    const kind = p.place ? this.game.places.get(p.place)?.category : null;
+    return kind !== 'food' && kind !== 'mess';
+  }
+
   talk(a: Agent): void {
     const p = this.game.player.body.position;
     a.headingT = Math.atan2(p.x - a.position.x, p.z - a.position.z);
@@ -782,10 +801,10 @@ export class Crowd {
       return;
     }
     let text: string;
-    if (a.lines && a.lines.length && (a.lineI < a.lines.length || a.kind === K_EXT)) text = a.lines[a.lineI++ % a.lines.length];
+    if (a.lines && a.lines.length && (a.lineI < a.lines.length || a.kind === K_EXT || this.ownLinesOnly(a))) text = a.lines[a.lineI++ % a.lines.length];
     else {
       a.lineI++;
-      text = this.lines.talk({ place: this.ctxFor(a), role: a.role === 'student' ? null : a.role, hour: this.game.env.hours, rain: this.game.env.rain, exam: this.exam });
+      text = this.lines.talk({ place: this.ctxFor(a), role: this.speaksAs(a), hour: this.game.env.hours, rain: this.game.env.rain, exam: this.exam });
     }
     this.say(a, text, 3400);
   }
@@ -803,6 +822,7 @@ export class Crowd {
       if (a.kind === K_EXT || a.d2 > 13 * 13 || a.d2 < 2.5 * 2.5 || a.talkT > 0) continue;
       const company = a.leader !== null || a.followers > 0 || a.queue !== null;
       if (!company && a.kind !== K_SEAT) continue;
+      if (a.role !== 'student' && a.role !== 'wingie') continue; // the chatter is students' chatter
       n++;
       if (this.rand() * n < 1) pick = a;
     }
@@ -1556,6 +1576,8 @@ export class Crowd {
       if (p.role === 'professor') a.name = 'Professor';
       else if (p.role === 'trainer') a.name = 'Trainer';
       else if (p.role === 'parent') a.name = a.woman ? 'Aunty' : 'Uncle';
+      else if (p.role === 'auto_driver') a.name = 'Auto wale bhaiya';
+      else if (p.role === 'delivery') a.name = 'Delivery bhaiya';
       else if (p.role === 'barber') a.name = 'Barber bhaiya';
       else if (p.role === 'cook' || p.role === 'waiter') a.name = a.woman ? 'Didi' : 'Bhaiya';
       switch (p.pose) {

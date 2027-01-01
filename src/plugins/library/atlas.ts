@@ -25,7 +25,7 @@ function rng(seed: number): () => number {
 }
 
 /** pixels per metre: small lettering needs more than a big painting */
-const DENSITY: Record<string, number> = { sign: 150, section: 170, rules: 190, clock: 170, emblem: 150, posters: 110, inkart: 110, voxpop: 135, slats: 78, ocean: 80, jungle: 76, bigface: 78 };
+const DENSITY: Record<string, number> = { sign: 150, section: 170, rules: 190, clock: 170, emblem: 150, posters: 100, inkart: 100, voxpop: 135, slats: 78, ocean: 80, jungle: 76, bigface: 84 };
 
 function fitText(c: Ctx, lines: string[], r: Rect, color: string, font: string, weight = 700, fill = 0.9): void {
   let size = r.h / (lines.length * 1.22);
@@ -385,52 +385,70 @@ const PAINT: Record<string, (c: Ctx, r: Rect, e: Record<string, any>) => void> =
     c.restore();
   },
   // black board with a laughing face in white strokes (nobody in particular)
+  // the big framed portrait at the end of the hall: Dr A P J Abdul Kalam, drawn as a black-and-white mosaic
   bigface(c, r) {
     const R = rng(9);
-    c.fillStyle = '#121215';
-    c.fillRect(r.x, r.y, r.w, r.h);
-    const cx = r.x + r.w * 0.5;
-    const cy = r.y + r.h * 0.52;
-    c.strokeStyle = '#D9D4CC';
-    for (let i = 0; i < 260; i++) {
-      const a = R() * 6.283;
-      const q = Math.sqrt(R());
-      const x = cx + Math.cos(a) * q * r.h * 0.38;
-      const y = cy + Math.sin(a) * q * r.h * 0.46;
-      const lit = 0.35 + 0.65 * Math.max(0, 1 - Math.hypot(x - cx + r.h * 0.12, y - cy + r.h * 0.1) / (r.h * 0.5));
-      c.globalAlpha = lit * (0.35 + R() * 0.5);
-      c.lineWidth = 1 + R() * 2.4;
+    c.save();
+    c.beginPath(); c.rect(r.x, r.y, r.w, r.h); c.clip();
+    c.fillStyle = '#14161D'; c.fillRect(r.x, r.y, r.w, r.h);
+    const h = r.h, cx = r.x + r.w * 0.5, cy = r.y + h * 0.5;
+    const P = (x: number, y: number): [number, number] => [cx + x * h, cy + y * h];
+    // shape: list of points joined by smooth curves
+    const blob = (pts: number[][], fill: string) => {
       c.beginPath();
-      c.arc(cx, cy, Math.hypot(x - cx, y - cy), a, a + 0.18 + R() * 0.2);
-      c.stroke();
+      const q = pts.map((p) => P(p[0], p[1])), n = q.length;
+      c.moveTo((q[n - 1][0] + q[0][0]) / 2, (q[n - 1][1] + q[0][1]) / 2);
+      for (let i = 0; i < n; i++) { const b = q[(i + 1) % n]; c.quadraticCurveTo(q[i][0], q[i][1], (q[i][0] + b[0]) / 2, (q[i][1] + b[1]) / 2); }
+      c.closePath(); c.fillStyle = fill; c.fill();
+    };
+    const line = (pts: number[][], w: number, col: string) => {
+      c.beginPath(); c.lineCap = 'round'; c.lineWidth = w * h; c.strokeStyle = col;
+      const q = pts.map((p) => P(p[0], p[1])); c.moveTo(...q[0]);
+      for (let i = 1; i < q.length - 1; i++) c.quadraticCurveTo(...q[i], (q[i][0] + q[i + 1][0]) / 2, (q[i][1] + q[i + 1][1]) / 2);
+      c.lineTo(...q[q.length - 1]); c.stroke();
+    };
+    // jacket and collar
+    blob([[-0.62, 0.62], [-0.5, 0.36], [-0.2, 0.27], [0.1, 0.33], [0.4, 0.3], [0.62, 0.42], [0.72, 0.62]], '#3E414A');
+    // the long silver hair, behind the face: full on both sides, curling out at the jaw
+    blob([[-0.02, -0.47], [-0.22, -0.44], [-0.34, -0.28], [-0.37, -0.05], [-0.42, 0.12], [-0.3, 0.2], [-0.1, 0.15], [0.14, 0.16], [0.32, 0.22], [0.43, 0.12], [0.37, -0.06], [0.36, -0.28], [0.22, -0.45]], '#A9A8A6');
+    // face
+    blob([[0, -0.33], [-0.17, -0.3], [-0.235, -0.12], [-0.235, 0.06], [-0.17, 0.24], [-0.06, 0.345], [0.06, 0.345], [0.17, 0.24], [0.235, 0.06], [0.235, -0.12], [0.17, -0.3]], '#B9B2A8');
+    blob([[0.05, -0.3], [0.2, -0.26], [0.235, -0.05], [0.22, 0.1], [0.14, 0.27], [0.04, 0.34], [0.1, 0.15], [0.12, -0.05]], '#8F8981');
+    // hair in front: the middle parting, two heavy waves over the forehead
+    blob([[0.0, -0.44], [-0.2, -0.42], [-0.31, -0.26], [-0.34, 0.0], [-0.4, 0.14], [-0.27, 0.13], [-0.235, -0.06], [-0.2, -0.17], [-0.1, -0.23], [-0.01, -0.35]], '#DAD9D6');
+    blob([[0.0, -0.44], [0.2, -0.42], [0.31, -0.26], [0.34, 0.0], [0.41, 0.14], [0.27, 0.13], [0.235, -0.06], [0.2, -0.17], [0.1, -0.23], [0.01, -0.35]], '#C4C3C1');
+    for (let i = 0; i < 15; i++) for (const s of [-1, 1]) {
+      const t = i / 14;
+      line([[s * 0.012, -0.425 + t * 0.06], [s * (0.13 + 0.06 * (1 - t)), -0.42 + t * 0.17], [s * (0.33 - t * 0.1), -0.22 + t * 0.08], [s * (0.35 - t * 0.09), 0.0 + t * 0.03], [s * (0.41 - t * 0.12), 0.15 - t * 0.02]], 0.004 + 0.004 * R(), i % 3 ? 'rgba(245,244,240,.55)' : 'rgba(50,50,56,.6)');
     }
-    c.globalAlpha = 1;
-    c.fillStyle = '#121215';
+    // brows, eyes, nose, moustache-less wide smile, cheeks
+    const ink = '#23232A';
     for (const s of [-1, 1]) {
-      c.beginPath();
-      c.ellipse(cx + s * r.h * 0.15, cy - r.h * 0.1, r.h * 0.075, r.h * 0.03, s * 0.25, 0, 7);
-      c.fill();
+      line([[s * 0.045, -0.085], [s * 0.1, -0.125], [s * 0.175, -0.085]], 0.02, '#5B5855');
+      blob([[s * 0.05, -0.035], [s * 0.1, -0.062], [s * 0.155, -0.035], [s * 0.1, -0.012]], '#E9E5DC');
+      c.fillStyle = ink; c.beginPath(); c.arc(...P(s * 0.1, -0.037), 0.021 * h, 0, 7); c.fill();
+      line([[s * 0.045, -0.035], [s * 0.1, -0.068], [s * 0.165, -0.032]], 0.011, ink);
+      line([[s * 0.06, 0.012], [s * 0.11, 0.024], [s * 0.16, 0.002]], 0.007, '#77706A');
+      line([[s * 0.052, 0.085], [s * 0.1, 0.12], [s * 0.122, 0.18]], 0.009, '#6F6861');
     }
-    c.beginPath();
-    c.moveTo(cx - r.h * 0.19, cy + r.h * 0.11);
-    c.quadraticCurveTo(cx, cy + r.h * 0.42, cx + r.h * 0.19, cy + r.h * 0.11);
-    c.fill();
-    c.fillStyle = '#EDE9E0';
-    c.fillRect(cx - r.h * 0.14, cy + r.h * 0.125, r.h * 0.28, r.h * 0.045);
-    c.strokeStyle = '#EDE9E0';
-    c.lineWidth = 2;
-    c.beginPath();
-    c.arc(cx, cy + r.h * 0.02, r.h * 0.05, 0.2, 2.9);
-    c.stroke();
-    for (let i = 0; i < 60; i++) {
-      c.globalAlpha = 0.6;
-      const a = Math.PI * (1 + R());
-      c.beginPath();
-      c.moveTo(cx + Math.cos(a) * r.h * 0.36, cy + Math.sin(a) * r.h * 0.42);
-      c.lineTo(cx + Math.cos(a + 0.2) * r.h * 0.47, cy + Math.sin(a + 0.2) * r.h * 0.5);
-      c.stroke();
-    }
-    c.globalAlpha = 1;
+    line([[-0.03, -0.05], [-0.036, 0.04], [-0.056, 0.085]], 0.008, '#8A837B');
+    blob([[-0.06, 0.085], [-0.03, 0.06], [0.03, 0.06], [0.06, 0.085], [0.03, 0.112], [-0.03, 0.112]], '#A39B91');
+    line([[-0.05, 0.1], [-0.02, 0.112], [0.02, 0.112], [0.05, 0.1]], 0.01, '#4B4642');
+    line([[-0.1, 0.17], [-0.04, 0.188], [0.04, 0.188], [0.1, 0.168]], 0.013, ink);
+    line([[-0.06, 0.212], [0, 0.226], [0.06, 0.21]], 0.012, '#8A7F77');
+    line([[-0.07, -0.2], [0, -0.212], [0.07, -0.2]], 0.005, '#8A837B');
+    line([[-0.08, -0.165], [0, -0.177], [0.08, -0.165]], 0.005, '#8A837B');
+    // the hand under the cheek
+    blob([[-0.6, 0.62], [-0.44, 0.34], [-0.33, 0.24], [-0.22, 0.3], [-0.24, 0.42], [-0.36, 0.62]], '#9C958B');
+    for (let i = 0; i < 4; i++) line([[-0.35 + i * 0.03, 0.36 + i * 0.022], [-0.27 + i * 0.02, 0.22 + i * 0.042], [-0.2 + i * 0.022, 0.15 + i * 0.05]], 0.042, i % 2 ? '#ABA49A' : '#BBB4A9');
+    for (let i = 0; i < 3; i++) line([[-0.325 + i * 0.03, 0.365 + i * 0.022], [-0.245 + i * 0.02, 0.24 + i * 0.045], [-0.185 + i * 0.022, 0.175 + i * 0.05]], 0.006, '#57524D');
+    // mosaic: dark grout over everything, tiles slightly uneven
+    const g = h / 62;
+    c.lineWidth = Math.max(0.6, g * 0.16); c.strokeStyle = 'rgba(14,16,22,.5)';
+    for (let y = r.y; y < r.y + h; y += g) { c.beginPath(); c.moveTo(r.x, y); c.lineTo(r.x + r.w, y); c.stroke(); }
+    for (let x = r.x; x < r.x + r.w; x += g) { c.beginPath(); c.moveTo(x, r.y); c.lineTo(x, r.y + h); c.stroke(); }
+    for (let i = 0; i < 900; i++) { c.fillStyle = R() < 0.5 ? 'rgba(255,255,255,.13)' : 'rgba(0,0,0,.16)'; c.fillRect(r.x + Math.floor(R() * r.w / g) * g, r.y + Math.floor(R() * 62) * g, g, g); }
+    c.restore();
   },
   // pen drawing: courtyard steps, arches and trees
   inkart(c, r) {

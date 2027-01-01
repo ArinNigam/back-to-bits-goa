@@ -108,6 +108,7 @@ F = b.mat('flat_in', '#FFFFFF', rough=0.6)
 FB = b.mat('fabric_in', '#FFFFFF', rough=0.95)
 E = b.mat('emit_tubes', 'tube', emit=1.7)
 G = b.mat('glass_in', '#A9BDC2', alpha=0.16, two_sided=True)
+GF = b.mat('glass_frost', '#DCE6E6', alpha=0.62, two_sided=True)
 VC = {X, XS, XP, XF, P, S, W, F, FB}
 
 FRONT, R247, LINK, HALL = 'INT_front', 'INT_r247', 'INT_link', 'INT_hall'
@@ -934,9 +935,9 @@ def rear():
         key = None
         if abs(mx + 24.3) < 0.2 and L > 9: key = 'W'                      # link, west: lattice wall
         elif abs(mx + 9.57) < 0.2 and L > 9: key = 'E'                    # link, east
-        elif abs(my + 32.95) < 0.1 and L > 20: key = 'S'                  # hall, south
+        elif abs(my - 1.06) < 0.1 and L > 20: key = 'LN'                 # lounge and conference room, north
         elif abs(mx + 18.08) < 0.2 and L > 7: key = 'C'                   # corridor, east
-        elif abs(mx + 42.5) < 0.2 and L > 9: key = 'L'                    # lounge, west
+        elif abs(mx + 42.5) < 0.2 and L > 9: key = 'L'                    # hall, west: the lattice round the portrait
         elif abs(my - 0.3) < 0.2 and L > 5 and mx < -13: key = 'N'        # link, south wall
         holes = []
         spec = (None, X, WALL)
@@ -955,29 +956,23 @@ def rear():
             for k in range(n):
                 u = L * (k + 0.5) / n
                 for z0, z1 in ((1.35, 3.0), (4.75, 6.75)):
+                    if key == 'C' and z0 < 2:       # the portraits hang on this wall
+                        continue
                     h = (round(u - 0.65, 3), round(u + 0.65, 3), z0, z1, True)
                     holes.append(h)
                     pane(PF, *h[:4], 2, 3, None, CREAM, fw=0.07)
-        elif key == 'L':
-            for k in range(4):
-                u = L * (k + 0.5) / 4
+        elif key == 'LN':
+            for x in LWIN:
+                u = a[0] - x
                 h = (round(u - 0.42, 3), round(u + 0.42, 3), 1.2, 3.0, True)
                 holes.append(h)
                 pane(PF, *h[:4], 1, 2, None, CREAM, fw=0.08)
-        elif key == 'S':
-            for k in range(13):
-                u = 5.05 + 1.02 * k + 1.9
-                for z in (0.85, 1.75, 2.62):
-                    if 4 <= k <= 8 and z < 2.6:       # the portrait hangs in the middle
-                        continue
-                    h = (round(u - 0.36, 3), round(u + 0.36, 3), z, z + 0.62, True)
-                    holes.append(h)
-                    pane(PF, *h[:4], 1, 1, None, WHITE, fw=0.045, depth=0.05)
-            for k in range(8):
-                u = 7.03 + 1.72 * k
-                h = (round(u - 0.72, 3), round(u + 0.72, 3), 4.7, 6.6, True)
+        elif key == 'L':
+            for (y, hw, z0, z1, n_, m_) in LATTICE:
+                u = a[1] - y
+                h = (round(u - hw, 3), round(u + hw, 3), z0, z1, True)
                 holes.append(h)
-                pane(PF, *h[:4], 3, 4, None, CREAM, fw=0.07)
+                pane(PF, *h[:4], n_, m_, None, WHITE if z0 < 4 else CREAM, fw=0.045 if z0 < 4 else 0.07, depth=0.05 if z0 < 4 else 0.09)
         wall(PF, brk(0, L, 4.0), -1.2, 8.75, holes, 0.25, back=spec, reveal=spec, name='rw', cap=True)
         if key:
             special[key] = (PF, L, holes)
@@ -993,13 +988,13 @@ def rear():
             p, q = PF(0, -0.15), PF(L, -0.15)
             n_ = PF(0, -1)
             b.quad(X, (*p, -1.2), (*q, -1.2), (*q, F0), (*p, F0), face=(n_[0] - a[0], n_[1] - a[1], 0))
-        if not key and L > 3.0:          # plain windows (rooms nobody can enter)
+        if key in (None, 'LN') and L > 3.0:          # plain windows (rooms nobody can enter)
             n = max(1, int(L / 3.1))
             for k in range(n):
                 u = L * (k + 0.5) / n
                 door = abs(my + 0.36) < 0.1 and 30 < mx < 36
                 for fl, (z0, z1) in enumerate(((1.35, 2.95), (4.75, 6.6))):
-                    if door and fl == 0:
+                    if door and fl == 0 or key == 'LN' and fl == 0 and a[0] - u < -30.0 and a[0] - u > -44.0:
                         continue
                     p = PF(u, -0.13)
                     d = PF(u + 1, -0.13)
@@ -1023,17 +1018,28 @@ def rear():
         b.collider_ramp((0, 1.75, -0.66), (0, 0.45, F0), 3.0, 0.4, name='ccstep')
     b.sign('cc', (34.0, -0.36 + 0.2, 3.2), 90, 'COMPUTER CENTRE', 2.6, 0.42, bg='#1F634A', fg='#FFFFFF', border='#FFFFFF')
     # tiled gables (OSM building parts)
-    for (x0, y0, x1, y1) in ((-40.0, -22.3, -21.4, -12.2), (-48.8, -35.4, -21.4, -25.4), (-48.9, -10.2, -21.4, 0.6), (41.2, -33.1, 52.7, -24.9),
+    for (x0, y0, x1, y1) in ((-48.8, -35.4, -21.4, -25.4), (-48.9, -10.2, -21.4, 0.6), (41.2, -33.1, 52.7, -24.9),
                              (5.7, -38.3, 30.2, -24.5), (41.2, -19.5, 47.5, -15.2), (41.2, -9.8, 52.7, -1.6), (5.6, -23.3, 39.5, -11.5),
                              (5.6, -10.3, 30.0, 3.7), (32.3, -34.3, 38.4, -25.6), (31.8, -9.5, 38.4, -1.6), (-21.7, 1.4, -12.4, 11.5)):
         dx, dy = x1 - x0, y1 - y0
         with b.c(WHITE):
             b.roof(XT, x0 + 0.3, y0 + 0.3, x1 - 0.3, y1 - 0.3, ROOF + 0.1, pitch=22, overhang=0.3, kind='gable', ridge='x' if dx >= dy else 'y', gable=X, soffit=X, collide=False)
     # solid volumes nobody enters
-    for (x0, y0, x1, y1) in ((-49.3, -12.3, -24.0, 1.0), (-49.4, -35.6, -21.3, -22.6), (5.3, -32.8, 40.6, -0.6), (5.4, -0.6, 30.2, 4.0), (5.6, -38.5, 30.6, -32.8),
+    for (x0, y0, x1, y1) in ((-49.3, -12.3, -43.1, 1.0), (-49.4, -35.6, -42.7, -22.6), (-42.7, -35.6, -21.3, -33.0), (-17.9, -32.8, 5.4, -17.15), (-17.9, -11.2, 5.4, -8.4), (-9.2, -17.15, 5.4, -11.2), (5.3, -32.8, 40.6, -0.6), (5.4, -0.6, 30.2, 4.0), (5.6, -38.5, 30.6, -32.8),
                              (40.6, -33.6, 53.0, -24.5), (40.6, -19.8, 48.0, -14.3), (40.6, -10.4, 53.0, -0.8), (32.1, -34.9, 40.7, -32.8)):
         b.collider_box(((x0 + x1) / 2, (y0 + y1) / 2, 3.9), ((x1 - x0) / 2, (y1 - y0) / 2, 4.6), name='mass')
+    b.collider_box((-13.55, -14.17, (C0 + 8.5) / 2), (4.35, 2.98, (8.5 - C0) / 2), name='mass')     # above the washrooms
     return special
+
+
+# the reading hall: modelled in its own frame, then turned a quarter so that it lies to the RIGHT of the passage
+# (owner's photos, 1 Jan 2027): hall (x, y) -> building (y - 10.1, -x - 29.05). Its "south" wall with the portrait
+# faces west, its "west" aisle is the north one with the lounge and the conference room behind it.
+HALL_AT, HALL_ROT = (-10.1, -29.05, 0), -90
+HMID = -17.25                       # middle of the nave = middle of the recess in the real outline
+LATTICE = [(HMID + 1.08 * k, 0.36, z, z + 0.62, 1, 1) for k in range(-4, 5) for z in (0.85, 1.75, 2.62) if abs(k) > 1 or z > 2.6] + \
+          [(HMID + 1.72 * k, 0.72, 4.7, 6.6, 3, 4) for k in range(-2, 3)]
+LWIN = (-41.3, -39.9, -33.3, -31.9)  # lounge windows on the north wall
 
 
 # ================================================================================================ inside: the strip
@@ -1086,7 +1092,7 @@ def strip_inside():
                     b.tri(S, *[(*p, F1) for p in tri], face=(0, 0, 1))
                 with b.c(WHITE):
                     b.tri(P, *[(*p, C0) for p in tri], face=(0, 0, -1))
-            CORNERS.append(tri)
+            CORNERS.append([tuple(b.stack[-1] @ Vector((*p, 0)))[:2] for p in tri])
     # slab colliders of the first floor
     for r0, r1, t0, t1 in ((RU, VR0, -TW, 23.9), (VR1, RB, -TW, 23.9), (VR0, VR1, -TW, -VT), (VR0, VR1, VT, 23.9)):
         sector_boxes(r0, r1, t0, t1, C0, F1, name='f1')
@@ -1849,49 +1855,131 @@ def corridor(sp):
     grid(g, P, XY, brk(x0, x1, 1.8), brk(y0, y1 + 0.1, 1.9), C1, False, lambda x, y: WHITE)
     b.collider_box(((x0 + x1) / 2, (y0 + y1) / 2, 8.0), ((x1 - x0) / 2, (y1 - y0) / 2, 0.4), name='cor')
     PF, L, holes = sp['C']
+    door, panes = (7.0, 8.05, F0, F0 + 2.3, False), [(0.9, 4.2, F0 + 0.95, F0 + 2.4, True), (4.35, 5.9, F0 + 0.95, F0 + 2.4, True)]
+    P2, L2 = line((x0, y1), (x0, y0))
     for z0, z1 in ((F0, C0), (F1, C1)):
         hh = [h for h in holes if z0 < h[2] < z1]
         wall(PF, brk(0, L, 2.6), z0, z1, hh, 0.25, front=(g, P, WALL), reveal=(g, P, WALL), collide=False)
-        P2, L2 = line((x0, y1), (x0, y0))
-        wall(P2, brk(0, L2, 2.4), z0, z1, (), 0.16, front=(g, P, WALL), name='corw')
-        P3, L3 = line((x0, -8.0), (-20.95, -8.0))
-        wall(P3, [0, L3], z0, z1, (), 0.2, front=(g, P, WALL), name='corw')
+        low = z0 == F0
+        wall(P2, brk(0, L2, 2.4), z0, z1, panes + [door] if low else (), 0.16, front=(g, P, '#EFE6CF' if low else WALL), back=(g, P, WALL) if low else None,
+             reveal=(g, P, WHITE), name='corw')
+    for (u0, u1, z0, z1, _) in panes:          # frosted panes in black frames, clear at the top
+        pane(P2, u0, u1, z0, z1, 2 if u1 - u0 > 2 else 1, 1, g, '#1B1C1F', glass=None, mat=F, fw=0.05)
+        (ax, ay), (cx, cy) = P2(u0), P2(u1)
+        with b.into(g):
+            b.quad(GF, (ax, ay, z0), (cx, cy, z0), (cx, cy, z0 + 1.1), (ax, ay, z0 + 1.1))
+            b.quad(G, (ax, ay, z0 + 1.1), (cx, cy, z0 + 1.1), (cx, cy, z1), (ax, ay, z1))
+    with b.into(g), b.c('#EFE6CF'):            # two piers towards the hall, as in the photo
+        for y in (-5.55, -7.75):
+            b.box(P, (x0 + 0.06, y - 0.2, F0), (x0 + 0.34, y + 0.2, C0), skip='zZx')
+            b.collider_box((x0 + 0.2, y, 2.0), (0.14, 0.2, 1.5), name='corp')
     with b.into(g):
         for y in (-6, -3.2, -0.4):
             lamp(g, -20.9, y, C0, 0.3, 0.3); lamp(g, -20.9, y, C1, 1.1, 0.3, 90)
         # wall of framed portraits with a glowing wooden plaque (frames only, no real people)
-        for i in range(7):
-            y = 0.35 - i * 0.62
+        xw = -18.22
+        for i in range(8):
+            y = 0.1 - i * 0.66
             for j in range(2):
-                z = F0 + 1.35 + j * 0.62
-                with b.c('#2A211C'):
-                    b.box(W, (x0 + 0.08, y - 0.21, z - 0.26), (x0 + 0.115, y + 0.21, z + 0.26), skip='x')
-                with b.c(R.choice(['#C9BFA9', '#B9C2C4', '#D2C6B0'])):
-                    b.quad(F, (x0 + 0.118, y - 0.17, z - 0.22), (x0 + 0.118, y + 0.17, z - 0.22), (x0 + 0.118, y + 0.17, z + 0.22), (x0 + 0.118, y - 0.17, z + 0.22), face=(1, 0, 0))
-                with b.c(R.choice(['#4B4440', '#3B4450', '#5A4A3C'])):
-                    b.poly(F, [(x0 + 0.12, y - 0.13, z - 0.22), (x0 + 0.12, y + 0.13, z - 0.22), (x0 + 0.12, y + 0.1, z - 0.06), (x0 + 0.12, y - 0.1, z - 0.06)], face=(1, 0, 0))
-                    b.poly(F, [(x0 + 0.12, y + 0.07 * math.cos(q * math.pi / 4), z + 0.05 + 0.09 * math.sin(q * math.pi / 4)) for q in range(8)], face=(1, 0, 0))
-        decal('plaque', (x0 + 0.13, -4.9, F0 + 1.7), 0, 1.5, 0.5, 'sign', 'LEADERS WHO READ', fg='#FFE9B8', bg='#6B4326')
+                z = F0 + 1.35 + j * 0.66
+                with b.c('#3A2A1E'):
+                    b.box(W, (xw - 0.045, y - 0.22, z - 0.28), (xw, y + 0.22, z + 0.28), skip='X')
+                with b.c(R.choice(['#D9D2BE', '#CFD6D8', '#DDD3BE'])):
+                    b.quad(F, (xw - 0.048, y - 0.17, z - 0.22), (xw - 0.048, y + 0.17, z - 0.22), (xw - 0.048, y + 0.17, z + 0.22), (xw - 0.048, y - 0.17, z + 0.22), face=(-1, 0, 0))
+                xf = xw - 0.051
+                with b.c(R.choice(['#2F3A52', '#3B4450', '#4B4440', '#5A4A3C'])):      # jacket
+                    b.poly(F, [(xf, y - 0.14, z - 0.2), (xf, y + 0.14, z - 0.2), (xf, y + 0.1, z - 0.05), (xf, y - 0.1, z - 0.05)], face=(-1, 0, 0))
+                with b.c(R.choice(['#A9775A', '#B98767', '#8E6248'])):                 # a plain face: nobody in particular
+                    b.poly(F, [(xf, y + 0.062 * math.cos(q * math.pi / 5), z + 0.045 + 0.082 * math.sin(q * math.pi / 5)) for q in range(10)], face=(-1, 0, 0))
+                with b.c(R.choice(['#2A2622', '#8B8883', '#D8D5CE'])):                 # hair
+                    b.poly(F, [(xf - 0.002, y + 0.068 * math.cos(q * math.pi / 6), z + 0.075 + 0.062 * math.sin(q * math.pi / 6)) for q in range(7)], face=(-1, 0, 0))
+        decal('plaque', (xw - 0.03, -6.2, F0 + 1.7), 180, 1.2, 0.5, 'sign', 'LEADERSHIP', fg='#FFE9B8', bg='#6B4326')
+        rack(xw - 0.22, -7.15, F0, 90, 1.4, double=False, h=1.45, levels=4)
+        decal('confsign', (x0 + 0.1, y1 - 7.52, F0 + 2.5), 0, 1.15, 0.24, 'sign', 'CONFERENCE ROOM', fg='#FFFFFF', bg='#1E7A5C')
         table(-22.6, -3.0, F1, 90, 1.9, 0.9, 0, (1, 1, 0, 0), seats=(1,), name='co')
         b.light('corr', (-20.9, -3.2, 3.0), color='#F2F4FF', power=16, range=11, always=True)
         b.zone('corridor', (x0, y0 + 0.1, F0 - 0.1), (x1, y1 - 0.1, C1), cam=2.9, place='library', quiet=True)
+    with b.into(g), b.c(WHITE):                # corner posts: the walls of three separate parts meet here
+        for z0, z1 in ((F0, C0), (F1, C1)):
+            b.box(P, (-18.262, -8.4, z0), (-17.98, -7.5, z1), skip='zZ')
+        b.box(P, (-24.5, 0.86, F0), (-23.612, 1.12, C0), skip='zZ')
+        for z in (C0, C1):                     # the ceiling runs on over the top of the portrait wall
+            b.quad(P, (x1 - 0.02, y0 - 0.15, z - 0.004), (x1 + 0.3, y0 - 0.15, z - 0.004), (x1 + 0.3, y1 + 0.1, z - 0.004), (x1 - 0.02, y1 + 0.1, z - 0.004), face=(0, 0, -1))
+            b.quad(P, (x0, y0 - 0.14, z - 0.004), (x1, y0 - 0.14, z - 0.004), (x1, y0 + 0.02, z - 0.004), (x0, y0 + 0.02, z - 0.004), face=(0, 0, -1))
+    with b.into(g), b.c(INLAY):                # threshold strip between the passage and the hall
+        for z in (F0, F1):
+            b.quad(S, (x0, y0 - 0.14, z + 0.004), (x1 + 0.1, y0 - 0.14, z + 0.004), (x1 + 0.1, y0 + 0.04, z + 0.004), (x0, y0 + 0.04, z + 0.004), face=(0, 0, 1))
+    conference(sp)
+
+
+def conference(sp):
+    """The small conference room opposite the portraits: table, chairs, TV, a big whiteboard."""
+    g = LINK
+    x0, x1, y0, y1 = -30.3, -23.68, -8.0, 0.9
+    grid(g, S, XY, brk(x0, x1, 0.85), brk(y0, y1, 0.85), F0, True, lambda x, y: slabtone())
+    grid(g, P, XY, brk(x0, x1, 1.8), brk(y0, y1, 1.9), C0, False, lambda x, y: WHITE)
+    for z, h in ((F0 - 0.2, 0.2), (C0 + 0.15, 0.15)):
+        b.collider_box(((x0 + x1) / 2, (y0 + y1) / 2, z), ((x1 - x0) / 2 + 0.1, (y1 - y0) / 2, h), name='conf')
+    PF, L, _ = sp['LN']
+    wall(PF, brk(0.0, 6.0, 2.4), F0, C0, (), 0.25, front=(g, P, WALL), collide=False)
+    Q, Lq = line((-30.4, 0.95), (-30.4, -8.0))
+    wall(Q, brk(0, Lq, 2.4), F0, C0, (), 0.2, front=(g, P, '#E3DCCB'), back=(HALL, P, '#EFE6CF'), name='confw')
+    cx, cy = -27.0, -3.3
+    with b.into(g):
+        with b.c('#6B4028'):                    # the long table
+            b.box(W, (cx - 0.72, cy - 2.3, F0 + 0.7), (cx + 0.72, cy + 2.3, F0 + 0.76))
+        with b.c('#4A2B1C'):
+            for y in (cy - 1.6, cy + 1.6):
+                b.box(W, (cx - 0.45, y - 0.06, F0), (cx + 0.45, y + 0.06, F0 + 0.7), skip='zZ')
+            b.box(W, (cx - 0.04, cy - 1.6, F0 + 0.3), (cx + 0.04, cy + 1.6, F0 + 0.62), skip='yY')
+        b.collider_box((cx, cy, F0 + 0.38), (0.72, 2.3, 0.38), name='conftable')
+        k = 0
+        for i in range(4):
+            y = cy - 1.65 + 1.1 * i
+            for s in (-1, 1):
+                x = cx + s * 1.0
+                with b.at((0, 0, F0)):
+                    chair(x, y, 90 * s)
+                b.collider_box((x, y, F0 + 0.43), (0.18, 0.18, 0.43), name='chair')
+                if (i + (s > 0)) % 2 == 0:
+                    b.seat(f'conf{k}', (x, y, F0), look=180 if s > 0 else 0, kind='study', h=0.46)
+                    k += 1
+        with b.at((0, 0, F0)):
+            chair(cx, cy - 2.65, 0)
+        b.collider_box((cx, cy - 2.65, F0 + 0.43), (0.18, 0.18, 0.43), name='chair')
+        desk_things(cx - 0.35, cy - 1.1, F0); desk_things(cx + 0.3, cy + 0.9, F0)
+        # TV on the far wall
+        with b.c('#101114'):
+            b.box(F, (cx - 0.98, 0.78, F0 + 1.18), (cx + 0.98, 0.85, F0 + 2.3), skip='Y')
+        # big whiteboard on the long wall, seen through the door
+        with b.c('#B9BCBE'):
+            b.box(F, (x0 + 0.0, cy - 1.9, F0 + 0.82), (x0 + 0.04, cy + 1.9, F0 + 2.28), skip='x')
+            b.box(F, (x0 + 0.0, cy - 0.7, F0 + 0.78), (x0 + 0.12, cy + 0.7, F0 + 0.82))
+        for y in (-5.8, -3.3, -0.8):
+            lamp(g, cx, y, C0, 1.2, 0.3)
+        plant(-29.8, 0.35, F0, 0.9)
+        b.light('conf', (cx, cy, 3.0), color='#F2F4FF', power=18, range=9, always=True)
+        b.zone('conf', (x0, y0 + 0.1, F0 - 0.1), (x1, y1, C0), cam=2.9, label='Conference room', place='library', quiet=True)
+    decal('conftv', (cx, 0.77, F0 + 1.74), -90, 1.86, 1.02, 'sign', 'LIBRARY|ORIENTATION', fg='#FFFFFF', bg='#1C4E8A')
+    decal('confboard', (x0 + 0.05, cy, F0 + 1.55), 0, 3.7, 1.38, 'sign', 'AGENDA|1. AC aur thanda?|2. Aur chairs|3. Chai break', fg='#20408A', bg='#FAFBFA')
 
 
 # ================================================================================================ reading hall
-HX0, HX1, HY0, HY1 = -20.95, 4.85, -32.8, -8.1
-VX0, VX1, VY0, VY1 = -16.1, -0.1, -27.7, -13.0
-CH = 2.3
+HX0, HX1, HY0, HY1 = -20.95, 3.65, -32.275, -8.1
+VX0, VX1, VY0, VY1 = -16.85, -6.75, -28.3, -13.5
+CH = 0.3
 HV = [(VX0 + CH, VY1), (VX0, VY1 - CH), (VX0, VY0 + CH), (VX0 + CH, VY0), (VX1 - CH, VY0), (VX1, VY0 + CH), (VX1, VY1 - CH), (VX1 - CH, VY1)]
 XM = (VX0 + VX1) / 2
-EAVE, PITCH = 8.15, math.tan(math.radians(20.5))
+EAVE, PITCH = 8.15, math.tan(math.radians(26))
 RIDGE = EAVE + (XM - VX0) * PITCH
 
 
 def hall(sp):
     g = HALL
-    il = lambda x, y: any(a < x < a + 0.23 for a in (-16.6, 0.35)) or any(a < y < a + 0.23 for a in (-28.2, -12.7)) or (-8.2 < x < -7.97 and VY0 < y < VY1)
-    exx = [v for a in (-16.6, 0.35, -8.2) for v in (a, a + 0.23)]
-    exy = [v for a in (-28.2, -12.7) for v in (a, a + 0.23)]
+    ix, iy, im = (VX0 - 0.5, VX1 + 0.45), (VY0 - 0.5, VY1 + 0.3), XM - 0.1
+    il = lambda x, y: any(a < x < a + 0.23 for a in ix) or any(a < y < a + 0.23 for a in iy) or (im < x < im + 0.23 and VY0 < y < VY1)
+    exx = [v for a in (*ix, im) for v in (a, a + 0.23)]
+    exy = [v for a in iy for v in (a, a + 0.23)]
     grid(g, S, XY, brk(HX0, HX1, 0.86, exx), brk(HY0, HY1, 0.86, exy), F0, True, lambda x, y: INLAY if il(x, y) else slabtone())
     b.collider_box(((HX0 + HX1) / 2, (HY0 + HY1) / 2, 0.1), ((HX1 - HX0) / 2 + 0.2, (HY1 - HY0) / 2 + 0.2, 0.35), name='hgf')
     inside = lambda x, y: VX0 < x < VX1 and VY0 < y < VY1
@@ -1905,7 +1993,7 @@ def hall(sp):
     for x0, x1 in ((HX0, VX0), (VX1, HX1)):
         b.collider_box(((x0 + x1) / 2, (HY0 + HY1) / 2, 7.95), ((x1 - x0) / 2, (HY1 - HY0) / 2, 0.35), name='hroof')
     for s in (-1, 1):        # sloped nave ceiling (keeps the camera inside)
-        x = XM + s * 8.0
+        x = XM + s * (XM - VX0)
         b.collider_ramp((x, (HY0 + HY1) / 2, EAVE + 0.25), (XM, (HY0 + HY1) / 2, RIDGE + 0.25), HY1 - HY0, 0.2, name='nave')
     # chamfer corners of the mezzanine
     cs = [[(VX0, VY1), HV[0], HV[1]], [(VX0, VY0), HV[2], HV[3]], [(VX1, VY0), HV[4], HV[5]], [(VX1, VY1), HV[6], HV[7]]]
@@ -1915,15 +2003,15 @@ def hall(sp):
                 b.tri(S, *[(*p, F1) for p in tri], face=(0, 0, 1))
             with b.c(WHITE):
                 b.tri(P, *[(*p, C0) for p in tri], face=(0, 0, -1))
-        CORNERS.append(tri)
+        CORNERS.append([tuple(b.stack[-1] @ Vector((*p, 0)))[:2] for p in tri])
     # fascia, brown grille line, maroon slatted balustrade, glazing above it (open on the north side)
     for k in range(8):
         p, q = HV[k], HV[(k + 1) % 8]
         L = math.dist(p, q)
         m = ((p[0] + q[0]) / 2, (p[1] + q[1]) / 2)
-        f = (XM - m[0], -20.35 - m[1], 0)
+        f = (XM - m[0], (VY0 + VY1) / 2 - m[1], 0)
         an = math.degrees(math.atan2(q[1] - p[1], q[0] - p[0]))
-        north = k == 7
+        north = L < 1                # the little corners stand behind the piers
         with b.into(g):
             us = brk(0, L, 2.4)
             for i in range(len(us) - 1):
@@ -1972,7 +2060,7 @@ def hall(sp):
                         b.quad(P, (x, y + dy, EAVE - 0.16), (XM, y + dy, RIDGE - 0.16), (XM, y + dy, RIDGE), (x, y + dy, EAVE), face=(0, dy, 0))
                     b.quad(P, (x, y - 0.07, EAVE - 0.16), (x, y + 0.07, EAVE - 0.16), (XM, y + 0.07, RIDGE - 0.16), (XM, y - 0.07, RIDGE - 0.16), face=(0, 0, -1))
         for x in (VX0 - 0.42, VX1 + 0.42):
-            for y, w in ((-20.35, 0.9), (VY1 + 0.1, 0.62), (VY0 - 0.1, 0.62)):
+            for y, w in ((VY1 + 0.1, 0.72), (VY0 - 0.1, 0.72)):
                 with b.c('#F0EBDF'):
                     b.box(P, (x - w / 2, y - w / 2, F0), (x + w / 2, y + w / 2, C1 if w < 0.8 else EAVE), skip='zZ')
                 with b.c('#7F7B70'):
@@ -1998,21 +2086,22 @@ def hall(sp):
     with b.c('#A9553A'):
         b.box(X, (XM - 0.14, y0, RIDGE + 0.26), (XM + 0.14, y1, RIDGE + 0.38))
     # walls
-    PF, L, holes = sp['S']
-    for z0, z1 in ((F0, C0), (F1, C1)):
-        hh = [(h[0], h[1], h[2], h[3], True) for h in holes if z0 < h[2] < z1]
-        wall(PF, brk(0, L, 2.6), z0, z1, hh, 0.25, front=(g, P, WALL), reveal=(g, P, WALL), collide=False)
+    P4, L4 = line((HX0, HY0), (HX1, HY0))          # the lattice wall with the portrait; same openings as outside
+    xh = lambda y: -29.05 - y
+    lat = [(round(xh(y) - hw - HX0, 3), round(xh(y) + hw - HX0, 3), z0, z1, True) for (y, hw, z0, z1, _, _) in LATTICE]
     P1, L1 = line((HX1, HY0), (HX1, HY1))
     P2, L2 = line((HX1, HY1), (HX0, HY1))
     P3, L3 = line((HX0, HY1), (HX0, HY0))
     for z0, z1, fl in ((F0, C0, 0), (F1, C1, 1)):
+        wall(P4, brk(0, L4, 2.6), z0, z1, [(h[0], h[1], h[2], min(h[3], z1), True) for h in lat if z0 < h[2] < z1], 0.2, front=(g, P, WALL), reveal=(g, P, WALL), name='hw')
         wall(P1, brk(0, L1, 2.6), z0, z1, (), 0.2, front=(g, P, WALL), name='hw')
-        wall(P2, brk(0, L2, 2.6), z0, z1, [(L2 - 2.62, L2 - 0.08, z0, z0 + 2.75, False)], 0.2, front=(g, P, WALL), back=(LINK, P, WALL), reveal=(g, P, WHITE), name='hw')
-        op = []
+        wall(P2, brk(0, L2, 2.6), z0, z1, [(HX1 - WB, HX1 - WA, F0, C0, False)] if fl == 0 else (), 0.2, front=(g, P, WALL), reveal=(g, P, WALL), name='hw')
+        # the passage comes in over its full width; further on the wall is the lounge's glass partition
+        op = [(0.03, 5.36, z0, 3.1 if fl == 0 else 7.0, False)]
         if fl == 0:
-            op = [(4.7, 6.3, F0, F0 + 2.3, False), (7.2, 13.7, F0 + 0.95, F0 + 2.45, True)]
+            op.append((12.2, 24.1, F0, F0 + 2.6, False))
         wall(P3, brk(0, L3, 2.6), z0, z1, op, 0.2, front=(g, P, WALL), back=(g, P, WALL), reveal=(g, P, WHITE), name='hw')
-    pane(P3, 7.2, 13.7, F0 + 0.95, F0 + 2.45, 5, 1, g, '#EDE9DF', glass=G, mat=F, fw=0.07)
+    washrooms()
     furnish_hall()
 
 
@@ -2044,10 +2133,147 @@ def gable(y, s):
             b.quad(P, (XM - hw, ym - 0.1, zb), (XM + hw, ym - 0.1, zb), (XM + hw, ym + 0.1, zb), (XM - hw, ym + 0.1, zb), face=(0, 0, 1))
         b.poly(E_SKY, [(XM - hw, ym, zb), (XM + hw, ym, zb), (XM + hw, ym, zt(XM + hw) - 0.15), (XM, ym, RIDGE - 0.15), (XM - hw, ym, zt(XM - hw) - 0.15)], face=(0, s, 0))
     b.poly(XG, [(XM - hw, ym - s * 0.06, zb), (XM + hw, ym - s * 0.06, zb), (XM + hw, ym - s * 0.06, zt(XM + hw) - 0.15), (XM, ym - s * 0.06, RIDGE - 0.15), (XM - hw, ym - s * 0.06, zt(XM - hw) - 0.15)], face=(0, -s, 0))
-    b.collider_box((XM, y - s * 0.1, 9.4), (8.0, 0.1, 1.9), name='gable')
+    b.collider_box((XM, y - s * 0.1, 9.4), (XM - VX0, 0.1, 1.9), name='gable')
 
 
 E_SKY = b.mat('flat_insky', '#E9F2F8', rough=1.0)      # frosted panes: the plugin lights them with the daylight
+
+
+WA, WB = -14.35, -12.05          # the recess in the wall across the passage, between the book display and the cream door
+
+
+def washrooms():
+    """Owner's photo and words (1 Jan 2027): a recessed compartment with a double door, one leaf open; a short passage
+    with the water cooler at its end; on the left two small washrooms, one for boys and one for girls."""
+    g = HALL
+    YD, YE, XW, YM = -7.1, -0.8, -17.55, -3.9          # door, end wall, far wall of the washrooms, wall between them
+    cream = '#EFE6CF'
+    wl = lambda a, c, holes=(), th=0.12, back=None: wall(line(a, c)[0], brk(0, line(a, c)[1], 1.6), F0, C0, holes, th, front=(g, P, cream), back=back, reveal=(g, P, WHITE), name='wash')
+    for (x0, x1, y0, y1) in ((WA - 0.06, WB, HY1, YE), (XW, WA - 0.06, -7.0, YM)):
+        grid(g, S, XY, brk(x0, x1, 0.8), brk(y0, y1, 0.8), F0, True, lambda x, y: slabtone())
+        grid(g, P, XY, brk(x0, x1, 1.6), brk(y0, y1, 1.6), C0, False, lambda x, y: WHITE)
+        b.collider_box(((x0 + x1) / 2, (y0 + y1) / 2, F0 - 0.2), ((x1 - x0) / 2 + 0.1, (y1 - y0) / 2 + 0.1, 0.2), name='washf')
+    wl((WA - 0.06, YE), (WA - 0.06, -8.0), [(4.1, 5.1, F0, F0 + 2.12, False)], back=(g, P, WHITE))
+    wl((WB + 0.06, -8.0), (WB + 0.06, YE))
+    wl((WB, YE + 0.06), (WA, YE + 0.06))
+    wl((WB, YD), (WA, YD), [(0.15, 2.15, F0, F0 + 2.15, False)], back=(g, P, cream))
+    wl((XW - 0.06, YM), (XW - 0.06, -7.0))
+    wl((WA - 0.12, YM + 0.06), (XW, YM + 0.06))
+    wl((XW, -7.06), (WA - 0.12, -7.06))
+    leafc, frame, steel = '#F2EBDA', '#D9CFB8', '#8E9498'
+    with b.into(g):
+        # dark skirting of the passage and the recess
+        with b.c('#6F726B'):
+            for (y0, y1) in ((-8.0, YD - 0.06), (YD + 0.06, -5.95), (-4.85, YE)):
+                b.box(F, (WA, y0, F0), (WA + 0.015, y1, F0 + 0.12), skip='xz')
+            for (y0, y1) in ((-8.0, YD - 0.06), (YD + 0.06, YE)):
+                b.box(F, (WB - 0.015, y0, F0), (WB, y1, F0 + 0.12), skip='Xz')
+            b.box(F, (WA, YE - 0.015, F0), (WB, YE, F0 + 0.12), skip='Yz')
+        # double door: frame, the right leaf shut (with its little window), the left one swung into the passage
+        with b.c(frame):
+            for x in (WA + 0.15, WB - 0.21):
+                b.box(F, (x, YD - 0.09, F0), (x + 0.06, YD + 0.09, F0 + 2.15), skip='z')
+            b.box(F, (WA + 0.15, YD - 0.09, F0 + 2.09), (WB - 0.15, YD + 0.09, F0 + 2.15))
+        xm = (WA + WB) / 2
+        with b.c(leafc):
+            b.box(F, (xm + 0.005, YD - 0.025, F0 + 0.01), (WB - 0.21, YD + 0.025, F0 + 2.09), skip='z')
+            b.box(F, (WA + 0.16, YD + 0.09, F0 + 0.01), (WA + 0.21, YD + 1.0, F0 + 2.09), skip='z')
+        with b.c('#3C4A46'):
+            b.box(F, (xm + 0.38, YD - 0.03, F0 + 1.3), (xm + 0.54, YD + 0.03, F0 + 1.72))
+        with b.c('#5B5B5B'):
+            b.box(F, (xm + 0.05, YD - 0.07, F0 + 1.0), (xm + 0.09, YD - 0.025, F0 + 1.12))
+            b.box(F, (WA + 0.21, YD + 0.9, F0 + 1.0), (WA + 0.26, YD + 0.94, F0 + 1.12))
+        b.collider_box(((xm + WB - 0.21) / 2, YD, F0 + 1.05), ((WB - 0.21 - xm) / 2, 0.03, 1.05), name='washleaf')
+        # the girls' door, shut, with a louvre; the boys' one stands open inside its room
+        gy = -2.2
+        with b.c(frame):
+            b.box(F, (WA, gy - 0.53, F0), (WA + 0.04, gy + 0.53, F0 + 2.16), skip='xz')
+        with b.c(leafc):
+            b.box(F, (WA + 0.04, gy - 0.45, F0 + 0.01), (WA + 0.06, gy + 0.45, F0 + 2.08), skip='xz')
+            b.box(F, (WA - 1.02, -5.9 - 0.045, F0 + 0.01), (WA - 0.13, -5.9, F0 + 2.08), skip='z')
+        with b.c('#5B5B5B'):
+            b.box(F, (WA + 0.06, gy - 0.4, F0 + 1.0), (WA + 0.11, gy - 0.3, F0 + 1.04))
+        with b.c('#D5CCB4'):
+            for i in range(5):
+                b.box(F, (WA + 0.06, gy - 0.28, F0 + 0.25 + i * 0.07), (WA + 0.072, gy + 0.28, F0 + 0.29 + i * 0.07), skip='x')
+        # boys: white tiles, two toilets at the back, two urinals, a counter with two basins and a mirror
+        TH = F0 + 2.1
+        shade = lambda: R.choice(['#EEF2F1', '#E8EDEC', '#F3F5F4'])
+        xs, ys, zs = brk(XW, WA - 0.12, 0.45), brk(-7.0, YM, 0.45), brk(F0, TH, 0.35)
+        for k in range(len(zs) - 1):
+            z0, z1 = zs[k], zs[k + 1]
+            for i in range(len(xs) - 1):
+                for y, f in ((-7.0 + 0.006, 1), (YM - 0.006, -1)):
+                    with b.c(shade()):
+                        b.quad(F, (xs[i], y, z0), (xs[i + 1], y, z0), (xs[i + 1], y, z1), (xs[i], y, z1), face=(0, f, 0))
+        xf, mid = XW + 1.35, (-7.0 + YM) / 2
+        with b.c('#E4E9E8'):
+            b.box(F, (xf - 0.05, -7.0, F0), (xf, YM, TH), skip='zyY')
+            b.box(F, (XW, -7.0, TH - 0.02), (xf, YM, TH), skip='xzyY')
+        for (yc, c) in ((mid - 0.78, '#3F8C5A'), (mid + 0.78, '#C4281C')):
+            with b.c('#D8CDB0'):
+                b.box(F, (xf, yc - 0.38, F0 + 0.1), (xf + 0.022, yc + 0.38, F0 + 1.95), skip='x')
+            with b.c(c):
+                b.box(F, (xf + 0.022, yc + 0.24, F0 + 1.02), (xf + 0.034, yc + 0.32, F0 + 1.1), skip='x')
+        b.collider_box(((XW + xf) / 2, mid, F0 + 1.05), ((xf - XW) / 2, (YM + 7.0) / 2, 1.05), name='stalls')
+        bx0, bx1 = -16.05, -14.6
+        with b.c('#26272A'):
+            b.box(F, (bx0, YM - 0.5, F0 + 0.8), (bx1, YM, F0 + 0.85), skip='Y')
+        with b.c('#DCE2E1'):
+            for x in (bx0, bx1 - 0.05):
+                b.box(F, (x, YM - 0.46, F0), (x + 0.05, YM, F0 + 0.8), skip='zZY')
+        for x in (-15.68, -14.98):
+            with b.c('#F4F4F0'):
+                b.cyl(F, (x, YM - 0.27), 0.19, F0 + 0.85, F0 + 0.865, 12)
+            with b.c('#AEB9BE'):
+                b.cyl(F, (x, YM - 0.27), 0.14, F0 + 0.865, F0 + 0.868, 12)
+            with b.c(steel):
+                b.box(F, (x - 0.015, YM - 0.08, F0 + 0.85), (x + 0.015, YM - 0.05, F0 + 1.0), skip='z')
+                b.box(F, (x - 0.015, YM - 0.2, F0 + 0.98), (x + 0.015, YM - 0.05, F0 + 1.0))
+        with b.c('#3A3A3E'):
+            b.box(F, (bx0 + 0.05, YM - 0.03, F0 + 1.1), (bx1 - 0.05, YM - 0.006, F0 + 1.9), skip='Y')
+        with b.c('#B9CBD2'):
+            b.quad(F, (bx0 + 0.09, YM - 0.032, F0 + 1.14), (bx1 - 0.09, YM - 0.032, F0 + 1.14), (bx1 - 0.09, YM - 0.032, F0 + 1.86), (bx0 + 0.09, YM - 0.032, F0 + 1.86), face=(0, -1, 0))
+        b.collider_box(((bx0 + bx1) / 2, YM - 0.25, F0 + 0.43), ((bx1 - bx0) / 2, 0.25, 0.43), name='basin')
+        for x in (-15.85, -15.25 - 0.1):                          # behind the open door leaf there is no room for more
+            with b.c('#F2F2EE'):
+                b.box(F, (x - 0.16, -7.0, F0 + 0.55), (x + 0.16, -6.7, F0 + 1.15), skip='y')
+            with b.c('#CDD4D5'):
+                b.quad(F, (x - 0.11, -6.697, F0 + 0.62), (x + 0.11, -6.697, F0 + 0.62), (x + 0.11, -6.697, F0 + 1.08), (x - 0.11, -6.697, F0 + 1.08), face=(0, 1, 0))
+            b.collider_box((x, -6.85, F0 + 0.6), (0.16, 0.15, 0.6), name='urinal')
+        # the steel water cooler at the end of the passage, two taps, a drip tray, blue top
+        cy = YE - 0.02
+        with b.c('#5F656A'):
+            b.box(F, (xm - 0.4, cy - 0.5, F0), (xm + 0.4, cy, F0 + 0.1), skip='zY')
+        with b.c('#C3C9CC'):
+            b.box(F, (xm - 0.45, cy - 0.55, F0 + 0.1), (xm + 0.45, cy, F0 + 1.3), skip='Y')
+        with b.c('#2F6FB7'):
+            b.box(F, (xm - 0.45, cy - 0.552, F0 + 1.3), (xm + 0.45, cy, F0 + 1.42), skip='zY')
+        with b.c(steel):
+            b.box(F, (xm - 0.4, cy - 0.75, F0 + 0.68), (xm + 0.4, cy - 0.55, F0 + 0.73), skip='Y')
+        for x, c in ((xm - 0.2, '#2F6FB7'), (xm + 0.2, '#C4281C')):
+            with b.c('#6E7478'):
+                b.box(F, (x - 0.018, cy - 0.65, F0 + 1.0), (x + 0.018, cy - 0.55, F0 + 1.035), skip='Y')
+            with b.c(c):
+                b.box(F, (x - 0.025, cy - 0.66, F0 + 0.94), (x + 0.025, cy - 0.62, F0 + 1.0))
+        b.collider_box((xm, cy - 0.32, F0 + 0.71), (0.45, 0.34, 0.71), name='cooler')
+        for y in (-5.6, -2.6):
+            lamp(g, xm, y, C0, 0.9, 0.3, 90)
+        lamp(g, xm, -7.6, C0, 0.3, 0.3)
+        lamp(g, -15.4, mid, C0, 0.9, 0.3)
+        b.light('washp', (xm, -3.6, 2.9), color='#F2F4FF', power=12, range=7, always=True)
+        b.light('washb', (-15.5, mid, 2.9), color='#EEF3FF', power=9, range=5, always=True)
+        b.zone('wash', (WA, -7.9, F0 - 0.1), (WB, YE, C0), cam=2.4, label='Washrooms aur water cooler', place='library', quiet=True)
+        b.zone('boys', (XW, -7.0, F0 - 0.1), (WA - 0.1, YM, C0), cam=1.9, label='Boys washroom', place='library', quiet=True)
+        b.marker('library', 'cooler', (xm, cy - 0.75, F0 + 1.0))
+        b.marker('library', 'basin', (-15.3, YM - 0.5, F0 + 1.0))
+        b.marker('library', 'girls', (WA + 0.1, gy, F0 + 1.1))
+        b.marker('sound', 'cooler', (xm, cy - 0.3, F0 + 0.6), 0, kind='fridge', radius=4.5)
+    green = dict(fg='#FFFFFF', bg='#1E5A46')
+    decal('washsign', (xm, YD - 0.075, F0 + 2.36), -90, 0.95, 0.2, 'sign', 'WASHROOMS', **green)
+    decal('boys', (WA + 0.02, -5.4, F0 + 2.34), 0, 0.62, 0.2, 'sign', 'BOYS', fg='#FFFFFF', bg='#1C4E8A')
+    decal('girls', (WA + 0.02, gy, F0 + 2.34), 0, 0.62, 0.2, 'sign', 'GIRLS', fg='#FFFFFF', bg='#A32F5B')
+    decal('water', (xm, YE - 0.02, F0 + 1.85), -90, 0.95, 0.2, 'sign', 'DRINKING WATER', fg='#FFFFFF', bg='#1C4E8A')
 
 
 def furnish_hall():
@@ -2055,10 +2281,10 @@ def furnish_hall():
     k = 0
     with b.into(g):
         # the big angled tables of the nave
-        rows = [(-14.2, 90), (-11.2, 78), (-5.6, 102), (-2.3, 90)]
+        rows = [(-17.4, 90), (-14.4, 78), (-9.2, 102), (-6.2, 90)]
         for (x, a) in rows:
             for j in range(4):
-                y = -15.2 - j * 3.35
+                y = -15.75 - j * 3.35
                 tp = 0.45 if abs(a - 90) > 1 else 0.0
                 table(x + R.uniform(-0.1, 0.1), y, F0, a if j % 2 == 0 else a + 180, 2.35, 1.1, tp, (2, 2, 0, 0), seats=(0, 3) if j % 2 == 0 else (1,), name=f'h{k}')
                 desk_things(x, y + 0.4, F0)
@@ -2066,7 +2292,7 @@ def furnish_hall():
                     desk_things(x, y - 0.5, F0)
                 k += 1
         for y in (-16.4, -22.6):            # low double reading stands with sloped dark tops in the middle aisle
-            with b.at((-8.45, y, F0)):
+            with b.at((XM, y, F0)):
                 with b.c(TABLE):
                     b.box(W, (-0.42, -0.95, 0), (0.42, -0.9, 1.12), skip='z'); b.box(W, (-0.42, 0.9, 0), (0.42, 0.95, 1.12), skip='z')
                 with b.c(DARK):
@@ -2075,69 +2301,80 @@ def furnish_hall():
                         b.quad(F, (s * 0.4, -0.9, 0), (s * 0.4, 0.9, 0), (s * 0.4, 0.9, 0.86), (s * 0.4, -0.9, 0.86), face=(s, 0, 0))
                 b.collider_box((0, 0, 0.56), (0.42, 0.95, 0.56), name='stand')
         # stacks: east aisle in rows, a line under the south windows
-        for i in range(9):
-            rack(2.75, -29.6 + i * 2.0, F0, 0, 3.5)
-        for x in (-18.3, -14.6, 0.9, 3.2):
-            rack(x, HY0 + 0.24, F0, 0, 2.0, double=False, h=1.95 if abs(x) > 9 else 1.95)
+        for i in range(8):
+            rack(1.75, -29.6 + i * 2.0, F0, 0, 3.4)
+            if i < 7:
+                rack(-2.55, -28.6 + i * 2.0, F0, 0, 3.4)
+        for x in (-2.0, 1.2):
+            rack(x, HY0 + 0.24, F0, 0, 2.0, double=False)
+        # the wall across the passage: a book display, two cream doors, a notice board
+        rack(-16.2, HY1 - 0.24, F0, 180, 2.4, double=False, h=1.5, levels=4)
+        for x in (-10.9,):
+            with b.c('#D9CFB8'):
+                b.box(F, (x - 0.55, HY1 - 0.15, F0), (x + 0.55, HY1 - 0.1, F0 + 2.2), skip='Yz')
+            with b.c('#F2EBDA'):
+                b.box(F, (x - 0.47, HY1 - 0.17, F0 + 0.02), (x + 0.47, HY1 - 0.15, F0 + 2.12), skip='Yz')
+            with b.c('#5B5B5B'):
+                b.box(F, (x + 0.34, HY1 - 0.23, F0 + 1.0), (x + 0.42, HY1 - 0.17, F0 + 1.04))
         # north aisle: tables, round table, sofas under the corridor side
-        for (x, y) in ((-12.6, -10.4), (-7.6, -10.4), (-2.6, -10.4)):
-            table(x, y, F0, 0, 2.2, 1.0, 0, (2, 2, 0, 0), seats=(1,), name=f'hn{int(-x)}')
-            desk_things(x, y, F0)
-        for (x, y) in ((-12.8, -30.3), (-8.1, -30.3), (-3.4, -30.3)):
+        for (x, y) in ((-17.0, -30.2), (-6.6, -30.2)):
             table(x, y, F0, 0, 2.2, 1.0, 0, (2, 2, 0, 0), seats=(0,), name=f'hs{int(-x)}')
             desk_things(x, y, F0)
-        tub(-18.9, -20.0, F0, -90, '#23262B'); tub(-18.9, -21.6, F0, -90, '#8E4A2A')
-        for (x, y, r) in ((-15.3, -12.2, -140), (-0.9, -28.4, 40), (-15.3, -28.5, -40), (0.9, -12.0, 140)):
+        tub(-20.2, -25.2, F0, -90, '#23262B'); tub(-20.2, -27.0, F0, -90, '#8E4A2A')
+        for (x, y, r) in ((-14.6, -30.9, -30), (-9.0, -30.9, 30), (-4.9, -14.3, 140)):
             standfan(x, y, F0, r)
-        plant(-20.4, -8.7, F0); plant(4.3, -8.7, F0)
+        plant(-20.4, -31.7, F0); plant(3.1, -8.7, F0)
         # mezzanine: study tables and shelves
-        for (x, y, a) in ((-18.7, -16.0, 90), (-18.7, -20.4, 90), (-18.7, -24.8, 90), (2.6, -16.0, 90), (2.6, -20.4, 90), (2.6, -24.8, 90),
+        for (x, y, a) in ((-18.9, -16.0, 90), (-18.9, -20.4, 90), (-18.9, -24.8, 90), (1.7, -16.0, 90), (1.7, -20.4, 90), (1.7, -24.8, 90),
                           (-13.4, -30.3, 0), (-8.1, -30.3, 0), (-2.8, -30.3, 0), (-13.4, -10.3, 0), (-7.4, -10.3, 0)):
             table(x, y, F1, a, 2.1, 1.0, 0, (2, 2, 0, 0), seats=(1,), name=f'm{k}')
             if R.random() < 0.7:
                 desk_things(x, y, F1)
             k += 1
+        for i in range(6):
+            rack(-2.9, -27.0 + i * 2.5, F1, 0, 3.4)
         rack(HX1 - 0.18, -20.4, F1, 90, 12.0, double=False)
         rack(-1.2, HY1 - 0.18, F1, 180, 6.0, double=False)
         for i in range(5):                   # tube lights
             y = -29.5 + i * 4.6
-            for x in (-18.5, 2.4):
+            for x in (-18.9, -4.6, -0.4):
                 lamp(g, x, y, C0, 1.2, 0.3, 90); lamp(g, x, y, C1, 1.2, 0.3, 90)
         for x in (-13, -8.1, -3.2):
             for y in (-30.3, -10.5):
                 lamp(g, x, y, C0, 1.2, 0.3)
         with b.c('#D5D0C4'):                 # light rails under the ridge
-            for x in (XM - 3.4, XM + 3.4):
+            for x in (XM - 2.6, XM + 2.6):
                 b.tube(F, (x, HY0 + 1, 8.6), (x, HY1 - 1, 8.6), 0.02, 5)
-        for x in (XM - 3.4, XM + 3.4):
+        for x in (XM - 2.6, XM + 2.6):
             for i in range(5):
                 y = -29.5 + i * 4.6
                 lamp(g, x, y, 8.6, 0.24, 1.2)
-        for nme, x, y, z, pw in (('h1', -11.8, -17, 6.8, 34), ('h2', -4.4, -23.8, 6.8, 34), ('hstack', 2.6, -20, 3.0, 18), ('hm', -8, -10.2, 6.8, 20)):
+        for nme, x, y, z, pw in (('h1', -11.8, -17, 6.8, 34), ('h2', -11.8, -25, 6.8, 34), ('hstack', -0.4, -21, 3.0, 18), ('hm', -14, -10.6, 3.1, 18)):
             b.light(nme, (x, y, z), color='#F2F4FF', power=pw, range=17, always=True)
         for nme, x, y in (('hp1', -11, -18), ('hp2', -3, -24)):
             b.marker('sound', nme, (x, y, 1.3), 0, kind='pages', radius=9)
         b.marker('sound', 'hfan', (-15.3, -12.2, 1.6), 0, kind='fan', radius=7)
         b.marker('sound', 'hac', (-8, -20, 5), 0, kind='ac', radius=18)
-        b.npc('hsleeper', (-11.9, -18.4, F0), look=0, role='student', pose='sleep', line='Zzz... slide 47... zzz', prop='book')
-        b.npc('hlaptop', (-6.4, -22.0, F0), look=0, role='student', pose='sit', line='Code chal gaya. Mat poochho kaise.')
-        b.npc('hshelf', (2.6, -24.6, F0), look=90, role='student', pose='stand', line='Sedra Smith ki aakhri copy... mil gayi!')
-        b.npc('hwalk', (-17.6, -14.0, F0), look=-90, role='student', pose='walk', line='Psst, chai? Food King. Paanch minute.')
+        b.npc('hsleeper', (-15.1, -18.95, F0), look=0, role='student', pose='sleep', line='Zzz... slide 47... zzz', prop='book')
+        b.npc('hlaptop', (-10.0, -22.55, F0), look=0, role='student', pose='sit', line='Code chal gaya. Mat poochho kaise.')
+        b.npc('hshelf', (1.75, -24.6, F0), look=90, role='student', pose='stand', line='Sedra Smith ki aakhri copy... mil gayi!')
+        b.npc('hwalk', (-19.6, -15.0, F0), look=-90, role='student', pose='walk', line='Psst, chai? Food King. Paanch minute.')
         b.zone('hall', (HX0, HY0, F0 - 0.1), (HX1, HY1, 11.0), cam=3.8, label='Reading hall', place='library', quiet=True)
     decal('hallpic', (XM, HY0 + 0.16, F0 + 1.45), 90, 3.3, 2.0, 'bigface')
     with b.into(g), b.c('#17181A'):
         b.box(F, (XM - 1.72, HY0 + 0.1, F0 + 0.4), (XM + 1.72, HY0 + 0.15, F0 + 2.5), skip='y')
-    decal('hclock', (VX0 + 0.05, -20.35, 0) if False else (VX0 - 0.42 + 0.455, -20.35, 3.35), 0, 0.42, 0.42, 'clock')
-    decal('silence', (HX0 + 0.13, -11.2, F0 + 2.0), 0, 0.9, 0.55, 'sign', 'SILENCE|PLEASE', fg='#FFFFFF', bg='#1E7A5C')
-    decal('hsec1', (0.35, -19.9, 2.92), 180, 1.3, 0.4, 'section', 'MECHANICAL ENGG|ELECTRICAL ENGG|ELECTRONIC ENGG', double=1)
-    decal('hsec2', (0.35, -26.4, 2.92), 180, 1.3, 0.45, 'section', 'MANAGEMENT|CHEMICAL ENGG|LITERATURE|FICTION', double=1)
-    decal('lounge', (HX0 + 0.13, -13.6, F0 + 2.55), 0, 1.3, 0.3, 'sign', 'READING LOUNGE', fg='#FFFFFF', bg='#1E7A5C')
+    decal('hclock', (VX0 + 0.07, -20.9, 3.55), 0, 0.42, 0.42, 'clock')
+    decal('silence', (HX0 + 0.13, -17.0, F0 + 1.9), 0, 0.9, 0.55, 'sign', 'SILENCE|PLEASE', fg='#FFFFFF', bg='#1E7A5C')
+    decal('hboard', (-8.6, HY1 - 0.12, F0 + 1.65), -90, 1.5, 0.95, 'sign', 'NEW|ARRIVALS', fg='#FFFFFF', bg='#8C1B2C')
+    decal('hsec1', (-4.6, -19.6, 2.92), 180, 1.3, 0.4, 'section', 'MECHANICAL ENGG|ELECTRICAL ENGG|ELECTRONIC ENGG', double=1)
+    decal('hsec2', (-4.6, -25.6, 2.92), 180, 1.3, 0.45, 'section', 'MANAGEMENT|CHEMICAL ENGG|LITERATURE|FICTION', double=1)
+    decal('lounge', (HX0 + 0.13, -22.25, F0 + 2.78), 0, 1.3, 0.3, 'sign', 'READING LOUNGE', fg='#FFFFFF', bg='#1E7A5C')
 
 
 # ================================================================================================ lounge
 def lounge(sp):
     g = HALL
-    x0, x1, y0, y1 = -42.25, -29.5, -22.2, -12.55
+    x0, x1, y0, y1 = -42.9, -30.5, -7.98, 0.9
     zb, zt = 3.75, 4.4
     # carpet: woven rectangles in brown and beige
     pal = ['#B49A6C', '#8E7048', '#C4AB7C', '#6E5334', '#A58A5E', '#7E6340', '#BBA274']
@@ -2187,15 +2424,13 @@ def lounge(sp):
                 b.quad(P, (*p, 3.2), (*q, 3.2), (*q, zb), (*p, zb), face=f)
                 with b.c('#6E5647'):
                     b.quad(F, (*p, 3.05), (*q, 3.05), (*q, 3.2), (*p, 3.2), face=f)
-    b.collider_box(((x0 - 21) / 2, (y0 + y1) / 2, 0.1), ((-21 - x0) / 2, (y1 - y0) / 2 + 0.2, 0.35), name='lounge')
-    b.collider_box(((x0 - 21) / 2, (y0 + y1) / 2, 4.6), ((-21 - x0) / 2, (y1 - y0) / 2 + 0.2, 0.2), name='lounge')
-    PF, L, holes = sp['L']
-    hh = [h for h in holes]
-    wall(PF, brk(0, L, 2.6), F0, 3.1, hh, 0.25, front=(g, P, '#EFE6CF'), reveal=(g, P, WALL), collide=False)
-    for a, c in (((x0, y0), (-21.0, y0)), ((-21.0, y1), (x0, y1))):
-        Q, Lq = line(a, c)
-        wall(Q, brk(0, Lq, 2.6), F0, 3.5, (), 0.2, front=(g, P, '#EFE6CF'), name='lounw')
-    # stone-clad niches in dark frames between the windows (west side) and on the south wall
+    for z, h in ((0.1, 0.35), (4.6, 0.2)):
+        b.collider_box(((x0 + x1) / 2, (y0 + y1) / 2, z), ((x1 - x0) / 2, (y1 - y0) / 2 + 0.1, h), name='lounge')
+    PF, L, holes = sp['LN']
+    wall(PF, brk(6.0, -24.35 - x0, 2.6), F0, 3.1, holes, 0.25, front=(g, P, '#EFE6CF'), reveal=(g, P, WALL), collide=False)
+    Q, Lq = line((x0, y1), (x0, y0))
+    wall(Q, brk(0, Lq, 2.6), F0, 3.5, (), 0.2, front=(g, P, '#EFE6CF'), name='lounw')
+    # stone-clad niches in dark frames on the west wall
     def niche(x, y, w, rot, nm):
         with b.into(g), b.at((x, y, F0), rot):      # local +Y looks into the room
             with b.c('#3E261C'):
@@ -2224,12 +2459,12 @@ def lounge(sp):
                 with b.c(hill, 0):
                     b.quad(F, (fx, 0.097, fz + 0.07), (fx + 0.31, 0.097, fz + 0.07), (fx + 0.31, 0.097, fz + 0.11), (fx, 0.097, fz + 0.11), face=(0, 1, 0))
                     b.poly(F, [(fx + 0.04, 0.0985, fz + 0.11), (fx + 0.27, 0.0985, fz + 0.11), (fx + 0.13 + 0.05 * i, 0.0985, fz + 0.185)], face=(0, 1, 0))
-    niche(-37.6, y1 - 0.1, 2.9, 180, 'a'); niche(-33.0, y1 - 0.1, 2.3, 180, 'b')
-    decal('jungle', (-36.1, y0 + 0.15, F0 + 1.45), 90, 3.9, 2.1, 'jungle')
+    niche(x0 + 0.1, -5.5, 2.9, -90, 'a'); niche(x0 + 0.1, -1.7, 2.9, -90, 'b')
+    decal('jungle', (-36.6, y1 - 0.06, F0 + 1.45), -90, 3.9, 2.1, 'jungle')
     with b.into(g), b.c('#3E261C'):
-        for (a, c, d, e) in ((-38.17, 0.3, -38.05, 2.6), (-34.15, 0.3, -34.03, 2.6), (-38.17, 0.3, -34.03, 0.4), (-38.17, 2.5, -34.03, 2.6)):
-            b.box(W, (a, y0 + 0.1, F0 + c), (d, y0 + 0.19, F0 + e), skip='y')
-    # glass partition to the computer area, with the passage along the north side
+        for (a, c, d, e) in ((-38.67, 0.3, -38.55, 2.6), (-34.65, 0.3, -34.53, 2.6), (-38.67, 0.3, -34.53, 0.4), (-38.67, 2.5, -34.53, 2.6)):
+            b.box(W, (a, y1 - 0.12, F0 + c), (d, y1 + 0.02, F0 + e), skip='Y')
+    # glass partition to the reading hall
     def partition(p, q, gapu=None):
         Q, Lq = line(p, q)
         us = brk(0, Lq, 1.35)
@@ -2251,49 +2486,38 @@ def lounge(sp):
                     b.box(F, (a, -0.045, 0.93), (c, 0.045, 0.99), skip='xX'); b.box(F, (a, -0.045, 1.93), (c, 0.045, 1.99), skip='xX')
                 b.quad(G, (a, 0, 0.99), (c, 0, 0.99), (c, 0, 1.93), (a, 0, 1.93))
                 b.collider_box(((a + c) / 2, 0, 1.3), ((c - a) / 2, 0.05, 1.3), name='gp')
-    partition((-29.4, -14.75), (-21.1, -14.75), gapu=(5.2, 6.8))
-    partition((-29.4, y0), (-29.4, -14.75))
-    # floors and ceilings of the passage and the computer area
-    grid(g, S, XY, brk(-29.5, -21.0, 0.85), brk(y0, y1, 0.85, [-14.9, -14.68]), F0, True, lambda x, y: INLAY if -14.9 < y < -14.68 else slabtone())
-    grid(g, P, XY, brk(-29.5, -21.0, 1.9), brk(y0, y1, 1.9), 3.05, False, lambda x, y: WHITE)
+    partition((-42.3, -8.1), (-30.4, -8.1), gapu=(9.3, 10.6))
     with b.into(g):
-        for i in range(3):       # carrels with orange screens and computers
-            for j in range(2):
-                x, y = -27.7 + i * 2.35, -20.9 + j * 3.4
-                carrel(x, y, F0)
-        rack(-29.0, -18.6, F0, -90, 4.5, double=False, collide=True) if False else None
         # seating
-        sofa(-40.6, y0 + 0.75, F0, 0, 1.75)
-        sofa(-36.9, y0 + 0.75, F0, 0, 0.95); sofa(-35.3, y0 + 0.75, F0, 0, 1.75)
-        coffee(-35.4, y0 + 1.95, F0, 0)
-        sofa(-41.5, -17.6, F0, -90, 1.75); sofa(-41.5, -15.6, F0, -90, 0.95)
-        coffee(-40.2, -17.4, F0, 90)
-        sofa(-30.35, -18.4, F0, 90, 1.75); sofa(-30.35, -20.6, F0, 90, 0.95)
-        sofa(-38.5, y1 - 0.85, F0, 180, 1.75); sofa(-34.2, y1 - 0.85, F0, 180, 0.95)
-        coffee(-38.4, y1 - 2.05, F0, 0)
-        for (x, y, r, c) in ((-33.4, -17.6, 60, '#6FB12C'), (-35.0, -16.1, 190, '#25282D'), (-32.7, -15.9, 130, '#DD4A1C'), (-37.9, -18.9, 20, '#DD4A1C'), (-31.0, -13.6, 150, '#7A241C'), (-39.2, -19.9, -60, '#6FB12C')):
+        sofa(-41.0, y0 + 0.75, F0, 0, 1.75)
+        sofa(-38.0, y0 + 0.75, F0, 0, 0.95); sofa(-36.3, y0 + 0.75, F0, 0, 1.75)
+        coffee(-36.4, y0 + 1.95, F0, 0)
+        sofa(-42.05, -3.4, F0, -90, 1.75); sofa(-42.05, -1.4, F0, -90, 0.95)
+        coffee(-40.75, -3.2, F0, 90)
+        sofa(-31.35, -3.9, F0, 90, 1.75)
+        sofa(-38.3, y1 - 0.7, F0, 180, 1.75); sofa(-34.9, y1 - 0.7, F0, 180, 0.95)
+        coffee(-38.2, y1 - 1.9, F0, 0)
+        for (x, y, r, c) in ((-34.5, -3.5, 60, '#6FB12C'), (-36.1, -2.1, 190, '#25282D'), (-33.8, -1.9, 130, '#DD4A1C'), (-38.5, -4.6, 20, '#DD4A1C'), (-31.3, -0.2, 130, '#7A241C')):
             tub(x, y, F0, r, c)
-        with b.at((-34.0, -16.7, F0)):
+        with b.at((-35.1, -2.75, F0)):
             with b.c('#4A4C50'):
                 b.cyl(F, (0, 0), 0.05, 0, 0.62, 8, cap=False)
             with b.c('#2A2D31'):
                 b.cyl(F, (0, 0), 0.42, 0.62, 0.65, 18)
                 b.cyl(F, (0, 0), 0.24, 0, 0.03, 14)
             b.collider_cyl((0, 0, 0.32), 0.38, 0.32, name='rt')
-        plant(-41.8, y0 + 0.45, F0, 1.2); plant(-29.95, -13.0, F0, 1.2)
-        for i, (x, y) in enumerate(((-39.2, -15.2), (-39.2, -19.4), (-33.3, -15.2), (-33.3, -19.4))):
+        plant(-42.4, y0 + 0.5, F0, 1.2); plant(-32.6, y1 - 0.5, F0, 1.2)
+        for i, (x, y) in enumerate(((-39.6, -1.6), (-39.6, -5.4), (-33.9, -1.6), (-33.9, -5.4))):
             b.fan(f'lounge{i}', (x, y, zt - 0.02), F_BL, F_BL, radius=0.62, drop=0.95, speed=6.5)
-        for (x, y) in ((-25.3, -13.6), (-28.3, -13.6), (-22.6, -13.6), (-27.3, -17), (-23.2, -17), (-27.3, -20.6), (-23.2, -20.6), (-41.6, -14), (-41.6, -20), (-36, -21.6), (-32, -21.6)):
+        for (x, y) in ((-42.3, 0.0), (-42.3, -5.6), (-37, -7.35), (-32.4, -7.35)):
             lamp(g, x, y, 3.05, 0.3, 0.3)
-        b.light('lounge', (-36.5, -17.2, 3.4), color='#FFF0D8', power=26, range=13, always=True)
-        b.light('comp', (-25.3, -17.5, 2.8), color='#F2F4FF', power=18, range=10, always=True)
-        b.marker('sound', 'loungefan', (-36.3, -17.3, 3.2), 0, kind='fan', radius=9)
-        b.npc('lounge1', (-35.65, y0 + 0.78, F0), look=90, role='student', pose='sit', line='Yeh sofa free tha? Aaj din accha hai.')
-        b.npc('lounge2', (-41.45, -17.9, F0), look=0, role='student', pose='sit', line='Akhbaar padh raha hoon. Matlab memes.')
-        for nm, x, y, lk in (('s1', -34.9, y0 + 0.8, 90), ('s2', -30.3, -18.0, 180), ('s3', -38.9, y1 - 0.9, -90)):
+        b.light('lounge', (-36.7, -3.4, 3.4), color='#FFF0D8', power=26, range=13, always=True)
+        b.marker('sound', 'loungefan', (-36.7, -3.4, 3.2), 0, kind='fan', radius=9)
+        b.npc('lounge1', (-36.65, y0 + 0.78, F0), look=90, role='student', pose='sit', line='Yeh sofa free tha? Aaj din accha hai.')
+        b.npc('lounge2', (-42.0, -3.7, F0), look=0, role='student', pose='sit', line='Akhbaar padh raha hoon. Matlab memes.')
+        for nm, x, y, lk in (('s1', -35.9, y0 + 0.8, 90), ('s2', -31.3, -3.5, 180), ('s3', -38.7, y1 - 0.75, -90)):
             b.seat(f'lounge_{nm}', (x, y, F0), look=lk, kind='sofa', h=0.46)
         b.zone('lounge', (x0, y0, F0 - 0.1), (x1, y1, 4.4), cam=3.2, label='Reading lounge', place='library', quiet=True)
-        b.zone('comp', (-29.4, y0, F0 - 0.1), (-21.0, y1, 3.05), cam=2.9, place='library', quiet=True)
 
 
 def carrel(x, y, z):
@@ -2333,7 +2557,7 @@ def bake_ao():
         if o.name.startswith(('DOOR_', 'ANIM_')):
             continue
         for m, (v, f, _) in o.buckets.items():
-            if m in (XG, G, E, XE, XP, E_SKY):
+            if m in (XG, G, GF, E, XE, XP, E_SKY):
                 continue
             base = len(verts)
             verts.extend(v)
@@ -2425,7 +2649,8 @@ backs_and_roofs()
 SP = rear()
 strip_inside()
 link(SP)
-hall(SP)
+with b.at(HALL_AT, HALL_ROT):
+    hall(SP)
 lounge(SP)
 print('[library] geometry', round(time.time() - T0, 1), 's')
 bake_ao()

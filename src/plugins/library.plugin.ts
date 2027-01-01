@@ -76,6 +76,7 @@ class Library implements System {
     this.doors = ((game.heroes as unknown as { doors?: DoorLike[] }).doors ?? []).filter((d) => /^library:DOOR_(main[LR]|r247)$/.test(d.id));
     this.seats();
     this.notice();
+    this.washrooms();
     game.events.on('say', (s) => this.heard(s));
     game.events.on('callFriend', () => this.noise());
     game.events.on('bell', () => this.noise());
@@ -175,6 +176,29 @@ class Library implements System {
         onUse: () => this.game.events.emitAny('card', { title: String(rules.extras.title), text: '', kind: 'notice', lines: String(rules.extras.text).split(' | ') }),
       });
     }
+  }
+
+  /** The compartment off the reading hall: the cooler, the basins and the door of the girls' washroom. */
+  private washrooms(): void {
+    const use = (name: string, radius: number, label: string, sfx: string | null, lines: string[]) => {
+      const m = this.hero.marker('library', name);
+      if (!m || this.game.interact.has(`library:${name}`)) return;
+      let i = 0;
+      this.game.interact.add({
+        id: `library:${name}`,
+        position: m.position,
+        radius,
+        maxDy: 1.3,
+        label,
+        onUse: () => {
+          if (sfx) this.game.events.emitAny('sfx', { name: sfx, x: m.position.x, y: m.position.y, z: m.position.z, volume: 0.8, pitch: 1 });
+          this.game.events.emit('toast', { text: lines[i++ % lines.length], kind: 'info', ms: 2600 });
+        },
+      });
+    };
+    use('cooler', 1.2, 'Drink cold water', 'pour', ['Thanda paani. Ab ek chapter aur ho jayega.', 'Bottle bhar li. Waapas apni table pe.']);
+    use('basin', 1.0, 'Wash face', 'tap', ['Muh dho liya. Neend thodi si bhaagi.', 'Sheesha keh raha hai: aankhein laal hain, bhai.']);
+    use('girls', 1.0, 'Girls washroom', null, ['Yeh girls washroom hai. Boys wala bagal mein hai.']);
   }
 
   private hours(now = false): void {

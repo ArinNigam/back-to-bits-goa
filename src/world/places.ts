@@ -119,7 +119,10 @@ export class Places implements System {
     this.timer = 0.3;
     const pos = this.game.player.body.position;
     // stay in the current place until we really leave it, otherwise the nearest match wins
-    let now: Place | null = this.current && this.contains(this.current, pos.x, pos.z) ? this.current : null;
+    // rooms know their building: inside one, that is the place (the library's hall reaches past its map outline)
+    const room = this.game.heroes?.currentPlace;
+    let now: Place | null = (room && this.byId.get(room)) || null;
+    if (!now) now = this.current && this.contains(this.current, pos.x, pos.z) ? this.current : null;
     if (!now) {
       let bd = Infinity;
       for (const p of this.list) {

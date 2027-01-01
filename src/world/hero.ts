@@ -1183,4 +1183,10 @@ export class Heroes implements System {
   get currentZone(): string | null {
     return this.zone ? this.zone.id : null;
   }
+
+  /** id of the place (places.json) the player's interior zone belongs to, if the model says so */
+  get currentPlace(): string | null {
+    const p = this.zone?.extras.place;
+    return p ? String(p) : null;
+  }
 }
