@@ -210,6 +210,11 @@ export class Agent implements NpcHandle {
   label: string | null = 'Talk';
   onTalk: ((npc: NpcHandle) => void) | null = null;
   umb = false;
+  /** nothing but sky overhead, so the umbrella may open (looked up while it rains) */
+  open = false;
+  /** the tick of the next look up, and how many looks in a row found open sky */
+  skyAt = 0;
+  skyN = 0;
   dying = false;
   post: PostDef | null = null;
   seat: SeatDef | null = null;
@@ -477,6 +482,9 @@ export class Crowd {
     a.label = 'Talk';
     a.onTalk = null;
     a.umb = role === 'student' ? this.rand() < 0.6 : role !== 'guard';
+    a.open = false;
+    a.skyAt = 0;
+    a.skyN = 0;
     a.dying = false;
     a.post = null;
     a.seat = null;
@@ -1847,6 +1855,30 @@ export class Crowd {
 
   // ---------------------------------------------------------------------------- tick (5 Hz)
 
+  private ticks = 0;
+
+  /**
+   * Who stands under the open sky: umbrellas stay shut in rooms, corridors, porches and covered walkways.
+   * One look up per person about twice a second, the nearest people first, at most 24 a tick. An umbrella shuts
+   * at the first roof and opens after two looks at the sky, so it does not flap in doorways.
+   */
+  private lookUp(people: Agent[]): void {
+    const now = ++this.ticks;
+    let rays = 24;
+    for (const a of people) {
+      if (!a.umb || a.seated !== SIT_NONE || a.skyAt > now) continue;
+      if (rays-- <= 0) break;
+      const first = a.skyAt === 0;
+      a.skyAt = now + 2;
+      const p = a.position;
+      const hit = this.game.physics.raycast(p.x, p.y + 1.7, p.z, 0, 1, 0, 40);
+      // thin round things are trunks and pillars, no shelter (the dome is a wide one)
+      const sky = (!hit || (hit.collider.shapeType() === RAPIER.ShapeType.Cylinder && hit.collider.radius() < 1)) && !this.game.heroes.indoorsAt(p.x, p.y + 0.9, p.z);
+      a.skyN = sky ? a.skyN + 1 : 0;
+      a.open = sky && (first || a.skyN > 1);
+    }
+  }
+
   private tick(): void {
     const g = this.game;
     const cam = g.camera;
@@ -1950,6 +1982,7 @@ export class Crowd {
     let figs = 0;
     let casters = 0;
     let added = 0;
+    if (raining) this.lookUp(sorted);
     for (const a of sorted) {
       const wantFig = a.hero || (a.camD < (a.figure ? FIG_R + 6 : FIG_R) && figs < this.figMax);
       if (wantFig) {
@@ -1968,7 +2001,7 @@ export class Crowd {
           const cast = casters < this.casterMax && a.camD < 26;
           if (cast) casters++;
           if (a.figure.mesh.castShadow !== cast) a.figure.mesh.castShadow = cast;
-          a.figure.setRain(raining && a.umb);
+          a.figure.setRain(raining && a.umb && a.open);
         }
       } else if (a.figure) {
         this.pool.give(a.figure);
@@ -2229,7 +2262,7 @@ export class Crowd {
         const sit = a.seated === SIT_BENCH ? 1 : a.seated === SIT_GROUND ? 2 : 0;
         const y = a.seated === SIT_BENCH ? a.seatY - 0.3 * s : p.y;
         putFarPerson(this.far, p.x, y, p.z, a.heading, a.look, a.phase, Math.min(1, a.speed / 1.4), sit);
-        if (a.umb && g.env.rain > 0.3 && a.seated === SIT_NONE) {
+        if (a.umb && a.open && g.env.rain > 0.3 && a.seated === SIT_NONE) {
           _v.set(p.x, p.y + 2.02 * s, p.z);
           this.far.put(_v, _q.setFromAxisAngle(AXIS_Y, a.heading), 1.05, 0.1, 1.05, a.look.umbrella);
         }

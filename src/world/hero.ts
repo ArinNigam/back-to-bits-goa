@@ -1152,6 +1152,33 @@ export class Heroes implements System {
     }
   }
 
+  private roofed: { z: Zone; x: number; y: number; zz: number; r2: number }[] = [];
+  private roofedOf = -1;
+
+  /**
+   * Is this point (chest height) inside a room, a corridor or a covered way? Many ceilings are drawn without a
+   * collider, so a ray up does not find them. Courtyards and atria open to the sky carry no `indoor` value, or 0.
+   */
+  indoorsAt(x: number, y: number, z: number): boolean {
+    if (this.roofedOf !== this.zones.length) {
+      this.roofedOf = this.zones.length;
+      this.roofed = this.zones
+        .filter((q) => Number(q.extras.indoor ?? 0) >= 0.2 || q.id === 'mess_d:hall')
+        .map((q) => {
+          const m = q.inv.clone().invert();
+          const c = new THREE.Vector3().setFromMatrixPosition(m);
+          const s = new THREE.Vector3().setFromMatrixScale(m);
+          return { z: q, x: c.x, y: c.y, zz: c.z, r2: s.lengthSq() };
+        });
+    }
+    for (const q of this.roofed) {
+      if ((x - q.x) ** 2 + (y - q.y) ** 2 + (z - q.zz) ** 2 > q.r2) continue;
+      _v2.set(x, y, z).applyMatrix4(q.z.inv);
+      if (Math.abs(_v2.x) <= 1 && Math.abs(_v2.y) <= 1 && Math.abs(_v2.z) <= 1) return true;
+    }
+    return false;
+  }
+
   /** id of the interior zone the player is in ("placement:zone"), or null outdoors */
   get currentZone(): string | null {
     return this.zone ? this.zone.id : null;
