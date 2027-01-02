@@ -25,10 +25,18 @@ const LATE = 1200; // ms after its bubble a line is no longer worth starting
 const FADE = 0.09;
 const LEVEL = 0.95;
 const KEEP = 16; // decoded clips held in memory
+/** Mission people, in cents: the hero and his friends are one recorded voice, a little higher or lower each. */
+const TONES: Record<string, number> = {
+  Kunal: 110, Neel: -140, Parth: 55, Rudra: -85, Dev: 160, Wingie: 140,
+  Zoya: -110, Ira: 90, Mitali: -60, Sneha: 130,
+  'Tripathi sir': -70, 'Tut sir': 45,
+  "Anupama ma'am": -270,
+};
 
 interface Say {
   who: string;
   text: string;
+  story?: boolean;
   x?: number;
   y?: number;
   z?: number;
@@ -41,6 +49,8 @@ interface Line {
   at: { x: number; y: number; z: number } | null;
   direct: boolean;
   said: number;
+  /** cents up or down: the people of a mission scene share four voices, this keeps them apart */
+  tone?: number;
 }
 interface Playing {
   line: Line;
@@ -186,6 +196,7 @@ class Voices implements System {
   }
 
   private hear(s: Say): void {
+    if (s.story) return;
     const c = this.cast(s);
     // asked first, whatever becomes of the line: it also keeps track of the conversation
     const direct = this.toPlayer(s, c ? c.body : this.bodyOf(s));
@@ -226,6 +237,29 @@ class Voices implements System {
   }
   private ahead: Say | null = null;
 
+  /**
+   * A line of a mission scene: spoken whoever has the floor (the scene has moved on), from no place in particular.
+   * Resolves with its length in seconds; 0 when it has no clip and stays a subtitle.
+   */
+  async story(s: Say): Promise<number> {
+    const turn = ++this.turn; // a newer line, with a clip or not, cancels one that is still loading
+    const c = this.cast(s);
+    if (!c || !this.open || !this.keys?.has(c.key)) return 0;
+    const said = performance.now();
+    this.pick = this.want = null;
+    const clip = await this.clip(c.key);
+    if (!clip || turn !== this.turn || !this.open) return 0;
+    const tone = TONES[s.who] ?? 0;
+    if (!this.speak({ who: s.who, text: c.text, voice: c.voice, key: c.key, at: null, direct: true, said, tone }, clip, true)) return 0;
+    return clip.duration / 2 ** (tone / 1200);
+  }
+  /** the scene was skipped or the mission ended */
+  hush(): void {
+    this.turn++;
+    this.silence();
+  }
+  private turn = 0;
+
   private async clip(key: string): Promise<AudioBuffer | null> {
     let b = this.clips.get(key);
     try {
@@ -243,17 +277,18 @@ class Voices implements System {
 
   // ------------------------------------------------------------------ the one voice
 
-  private speak(line: Line, clip: AudioBuffer): void {
+  /** `force`: a story line, which also replaces a line said to the player. True when it started. */
+  private speak(line: Line, clip: AudioBuffer, force = false): boolean {
     const c = this.audio?.context;
     const bus = this.audio?.speech;
-    if (!c || !bus || !this.open || performance.now() - line.said > LATE || this.far(line) > REACH) return;
+    if (!c || !bus || !this.open || performance.now() - line.said > LATE || this.far(line) > REACH) return false;
     let when = c.currentTime + 0.005;
     if (this.now) {
-      if (!line.direct || this.now.line.direct) return;
+      if (!force && (!line.direct || this.now.line.direct)) return false;
       this.end(this.now);
       when += FADE + 0.02;
     }
-    const source = new AudioBufferSourceNode(c, { buffer: clip });
+    const source = new AudioBufferSourceNode(c, { buffer: clip, detune: line.tone ?? 0 });
     const level = new GainNode(c, { gain: this.loud(line) });
     const fade = new GainNode(c);
     source.connect(fade).connect(level);
@@ -271,6 +306,7 @@ class Voices implements System {
     source.start(when);
     this.now = me;
     this.audio?.duck(true);
+    return true;
   }
 
   private loud(l: Line): number {

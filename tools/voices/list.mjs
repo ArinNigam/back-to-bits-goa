@@ -193,6 +193,28 @@ for (const place of ['a_mess', 'c_mess', 'd_mess'])
     for (const meal of Object.values(menu.dayMenu(place, day)))
       for (const [slot, dish] of Object.entries(meal)) for (const t of serve[slot] ?? ['{d}']) if (t.includes('{d}')) add(t.replace('{d}', dish.name), B, 2, `mess/meal.ts SERVE.${slot}`);
 
+// ------------------------------------------------------------------ the story missions (plugins/missions)
+/** a mission speaker: by title, else by a first name the game knows; null = subtitle only */
+const storyVoice = (who) => voiceFor(who, null, d.girls.includes(who) ? 'f' : d.names.includes(who) ? 'm' : null);
+{
+  const MS = P + 'missions/';
+  constant(MS + 'budget.ts', 'BUDGET').forEach((b, i) => add([b.ask, b.thanks], storyVoice(['Parth', 'Mitali', 'Dev'][i % 3]), 2, 'missions/budget.ts'));
+  for (const s of constant(MS + 'act2.ts', 'STOPS')) add(s.says, storyVoice(s.who), 2, 'missions/act2.ts STOPS');
+  for (const f of constant(MS + 'act2.ts', 'friends')) add(f.hint, storyVoice(f.name), 2, 'missions/act2.ts friends');
+  add(constant(MS + 'act3.ts', 'KICKED'), M, 2, 'missions/act3.ts KICKED');
+  add(all(constant(MS + 'act3.ts', 'SEAT_HINTS')), W, 2, 'missions/act3.ts SEAT_HINTS');
+  // the paper showing: what he argues (say) and what she answers (reply), and her fixed lines
+  add(all(constant(MS + 'games/paper.ts', 'LINES')), W, 2, 'missions/games/paper.ts LINES');
+  walk(tree(MS + 'games/paper.ts'), (n) => {
+    if (n.type !== 'ObjectExpression') return;
+    const o = value(n);
+    if (typeof o.say === 'string' && typeof o.reply === 'string') {
+      add(o.say, M, 2, 'missions/games/paper.ts say');
+      add(o.reply, W, 2, 'missions/games/paper.ts reply');
+    }
+  });
+}
+
 // lines written straight into the call that says them
 const CALLS = {
   // [file, function]: who, or null for a call that is not speech
@@ -202,6 +224,7 @@ const CALLS = {
   'mess/meal.ts': { say: null, speak: B, friendSay: BOTH },
   'weather/director.ts': { say: null }, // toasts
   'nab.plugin.ts': { say: null }, // the prom people have no clips yet
+  'missions/games/gpl.ts': { say: null }, // banners of the rhythm game
 };
 /** The fixed texts in an expression, and the ones that are put together at run time. */
 function texts(n, out = { fixed: [], built: [] }) {
@@ -237,6 +260,10 @@ for (const file of files) {
       // (an unsure speaker stays silent in the game too)
       if (typeof who === 'string') inline(props.text, voiceFor(who, null, null), who);
       else if (texts(props.text).fixed.length) inline(props.text, undefined, 'emit');
+    } else if (/^missions\/act\d\.ts$/.test(short) && (name === 'say' || name === 'line')) {
+      // c.say('Kunal', '...') and c.line('Tara', '...', at): the name is the speaker
+      const who = value(a);
+      if (typeof who === 'string') inline(b, storyVoice(who), who);
     } else if (name === 'say' || name === 'speak' || name === 'friendSay') {
       const rule = CALLS[short]?.[name];
       if (rule !== undefined) for (const x of n.arguments) inline(x, rule, name);

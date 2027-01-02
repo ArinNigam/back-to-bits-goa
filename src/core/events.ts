@@ -33,7 +33,8 @@ export interface GameEvents {
   interact: { id: string };
   door: { id: string; open: boolean };
   /** a line of dialogue from an NPC or a friend: shown as a speech bubble / subtitle */
-  say: { who: string; text: string; x?: number; y?: number; z?: number; ms?: number };
+  /** `story`: a line of a mission scene; missions speak it themselves (voice.story), so it never waits for the floor */
+  say: { who: string; text: string; x?: number; y?: number; z?: number; ms?: number; story?: boolean };
 }
 
 type Handler<T> = (payload: T) => void;

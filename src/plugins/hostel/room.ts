@@ -44,6 +44,7 @@ export class Room implements System {
   private readonly hum: Marker | undefined;
   private humAt: Marker | null = null;
   private closeTimer = 0;
+  private holdShut = false;
   private slow = 0;
   private readonly turn = new Map<string, number>();
 
@@ -97,6 +98,8 @@ export class Room implements System {
         if (e.id === DOOR_ID) {
           this.doorOpen = e.open;
           this.closeTimer = 0;
+          // shut by hand while standing at it: it stays shut until you step back and walk into it again
+          if (!e.open) this.holdShut = true;
         }
       });
     }
@@ -164,8 +167,9 @@ export class Room implements System {
       const dx = p.x - this.doorCentre.x;
       const dz = p.z - this.doorCentre.z;
       const d2 = dx * dx + dz * dz;
+      if (this.holdShut && d2 > 1.15 * 1.15) this.holdShut = false;
       if (!this.doorOpen) {
-        if (d2 < 0.74 * 0.74 && Math.abs(p.y + 1.05 - this.doorCentre.y) < 1.2 && g.player.mode === 'foot') g.heroes.door('ah_hostel', 'DOOR_room217', true);
+        if (!this.holdShut && g.player.speed > 0.4 && d2 < 0.74 * 0.74 && Math.abs(p.y + 1.05 - this.doorCentre.y) < 1.2 && g.player.mode === 'foot') g.heroes.door('ah_hostel', 'DOOR_room217', true);
       } else if (d2 > 2.5 * 2.5) {
         this.closeTimer += dt;
         if (this.closeTimer > 3) g.heroes.door('ah_hostel', 'DOOR_room217', false);

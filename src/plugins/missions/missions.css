@@ -1,0 +1,605 @@
+/* Story missions: objective board, scene bars, cards. Uses the interface's variables (ui/ui.css). */
+.ms-hud {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: calc(var(--gap) + var(--st));
+  transform: translateX(-50%);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 18px;
+  align-items: center;
+  padding: 9px 16px 11px 18px;
+  min-width: 300px;
+  max-width: min(560px, calc(100vw - 420px));
+  visibility: hidden;
+  font-variant-numeric: tabular-nums;
+}
+.bu.playing .ms-hud {
+  visibility: visible;
+}
+.bu[data-modal] .ms-hud,
+.ms-hud.cine {
+  visibility: hidden !important;
+}
+.ms-hud.pop {
+  animation: ms-pop 0.3s ease;
+}
+@keyframes ms-pop {
+  from {
+    transform: translateX(-50%) scale(1.06);
+  }
+}
+.ms-hud small {
+  grid-column: 1;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--marigold);
+  white-space: nowrap;
+}
+.ms-hud > b {
+  grid-column: 1;
+  font-size: 17px;
+  line-height: 1.2;
+}
+.ms-hud > em {
+  grid-column: 1;
+  font-style: normal;
+  font-size: 13px;
+  line-height: 1.3;
+  opacity: 0.88;
+}
+.ms-hud-r {
+  grid-column: 2;
+  grid-row: 1 / 4;
+  display: grid;
+  justify-items: end;
+  gap: 2px;
+}
+.ms-time {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1;
+  color: #ffd67a;
+}
+.ms-time.low {
+  color: #ff8a6b;
+  animation: ms-blink 0.5s steps(2) infinite;
+}
+@keyframes ms-blink {
+  50% {
+    opacity: 0.55;
+  }
+}
+.ms-dist {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--cream);
+  opacity: 0.85;
+}
+.ms-meter {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 800;
+}
+.ms-meter i {
+  flex: 1;
+  height: 9px;
+  border-radius: 5px;
+  background: rgba(255, 243, 218, 0.22);
+  overflow: hidden;
+}
+.ms-meter i em {
+  display: block;
+  height: 100%;
+  transform-origin: left;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #ffd67a, #ff7a3d);
+}
+.ms-meter.danger i em {
+  background: linear-gradient(90deg, #ff7a3d, #e0252b);
+}
+.ms-meter.danger span {
+  color: #ffb09a;
+}
+body.ms-run #ui > .toasts {
+  top: calc(104px + var(--st));
+}
+body.ms-run .md-goal {
+  display: none;
+}
+
+/* ---------- scenes */
+.ms-bars {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+.ms-bars i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: max(9vh, calc(34px + var(--st)));
+  background: #000;
+  animation: ms-bar 0.45s ease backwards;
+}
+.ms-bars i:first-child {
+  top: 0;
+}
+.ms-bars i:nth-child(2) {
+  bottom: 0;
+  height: max(9vh, calc(34px + var(--sb)));
+}
+@keyframes ms-bar {
+  from {
+    height: 0;
+  }
+}
+.bu .ms-skip {
+  position: absolute;
+  right: calc(var(--gap) + var(--sr));
+  bottom: calc(max(9vh, 34px + var(--sb)) + 12px);
+  min-height: 44px;
+  padding: 0 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 8px;
+  color: var(--cream);
+  font-weight: 800;
+  font-size: 15px;
+  background: rgba(20, 12, 6, 0.62);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 243, 218, 0.45);
+  pointer-events: auto;
+}
+.ms-skip kbd {
+  font: inherit;
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(255, 243, 218, 0.18);
+}
+.bu-istouch .ms-skip kbd,
+.bu-istouch .ms-res kbd,
+.bu-istouch .ms-choice kbd {
+  display: none;
+}
+/* no "Get up" prompt while a scene has him seated */
+body.ms-cine #ui > .hint {
+  display: none;
+}
+/* the spoken line sits above the lower bar in a scene */
+body.bu-cine .bu-subs {
+  bottom: calc(max(9vh, 34px + var(--sb)) + 14px);
+}
+/* on a phone the interface's own touch rules put the line lower: keep it clear of the bar, and Skip out of its way */
+body.ms-cine.bu-istouch .bu-subs.bu-subs {
+  bottom: calc(max(9vh, 34px + var(--sb)) + 10px);
+}
+body.bu-istouch .bu .ms-skip {
+  bottom: auto;
+  top: calc(max(9vh, 34px + var(--st)) + 10px);
+}
+.ms-black {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s linear;
+}
+.ms-black.on {
+  opacity: 1;
+}
+.ms-card {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  padding: 24px;
+  text-align: center;
+  background: #000;
+  color: var(--cream);
+  pointer-events: none;
+  animation: ms-in 0.5s ease backwards;
+}
+.ms-card small {
+  font-size: clamp(13px, 2vw, 17px);
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  color: var(--marigold);
+}
+.ms-card b {
+  font-size: clamp(26px, 5.4vw, 54px);
+  line-height: 1.1;
+}
+@keyframes ms-in {
+  from {
+    opacity: 0;
+  }
+}
+.ms-flash {
+  position: absolute;
+  z-index: 4;
+  right: calc(var(--gap) + var(--sr) + 8px);
+  bottom: calc(22vh + var(--sb));
+  display: grid;
+  justify-items: end;
+  text-align: right;
+  color: #ffe9a8;
+  text-shadow: 0 3px 0 rgba(20, 8, 2, 0.75), 0 0 18px rgba(20, 8, 2, 0.6);
+  pointer-events: none;
+}
+.ms-flash small {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+}
+.ms-flash b {
+  font-size: clamp(30px, 5vw, 56px);
+  line-height: 1.05;
+  font-style: italic;
+}
+.ms-flash.go {
+  animation: ms-flash 4.2s ease both;
+}
+@keyframes ms-flash {
+  0% {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  10%,
+  78% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- a question */
+.ms-choice {
+  position: absolute;
+  z-index: 8;
+  left: 50%;
+  bottom: calc(max(11vh, 40px) + var(--sb));
+  transform: translateX(-50%);
+  width: min(560px, calc(100vw - 24px - var(--sl) - var(--sr)));
+  padding: 16px 16px 14px;
+  display: grid;
+  gap: 6px;
+  animation: ms-up 0.25s ease backwards;
+}
+@keyframes ms-up {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 18px);
+  }
+}
+.ms-choice small {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--tile-d);
+}
+.ms-choice > b {
+  font-size: 19px;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.ms-choice p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+.ms-opts {
+  display: grid;
+  gap: 8px;
+  margin-top: 6px;
+}
+.bu .ms-opts .bu-btn {
+  justify-content: flex-start;
+  min-height: 52px;
+  text-align: left;
+  white-space: normal;
+  line-height: 1.25;
+}
+.ms-opts kbd {
+  flex: none;
+  margin-right: 4px;
+}
+.ms-host {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: auto;
+}
+
+/* ---------- passed / failed */
+.ms-result {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: radial-gradient(ellipse at center, rgba(12, 6, 2, 0.35), rgba(12, 6, 2, 0.78));
+  pointer-events: auto;
+  animation: ms-in 0.4s ease backwards;
+}
+.ms-res {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  max-width: 560px;
+  text-align: center;
+  color: var(--cream);
+}
+.ms-res > b {
+  font-size: clamp(34px, 7.4vw, 72px);
+  line-height: 1;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  text-shadow: 0 4px 0 rgba(20, 8, 2, 0.8);
+  animation: ms-slam 0.5s cubic-bezier(0.2, 1.5, 0.4, 1) backwards;
+}
+@keyframes ms-slam {
+  from {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+.ms-res.pass > b {
+  color: #ffd25e;
+}
+.ms-res.fail > b {
+  color: #ff5a4a;
+}
+.ms-res > span {
+  font-size: 18px;
+  font-weight: 800;
+}
+.ms-res > em {
+  font-style: normal;
+  font-size: 22px;
+  font-weight: 800;
+  color: #9be28a;
+}
+.ms-res p {
+  margin: 6px 0 2px;
+  font-size: 16px;
+  line-height: 1.45;
+}
+.ms-res-btns {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+.ms-slip {
+  margin-top: 6px;
+  padding: 10px 14px;
+  border-radius: 4px;
+  background: #fffbea;
+  color: #2c1a12;
+  font-size: 13.5px;
+  line-height: 1.45;
+  text-align: left;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+  transform: rotate(-1.2deg);
+}
+.ms-slip b {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+/* ---------- the story list */
+.ms-panel {
+  width: min(100%, 640px);
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 32px 26px 22px;
+}
+.ms-list {
+  display: grid;
+  gap: 9px;
+}
+.bu .ms-row {
+  display: grid;
+  grid-template-columns: 38px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 64px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  text-align: left;
+  background: rgba(255, 250, 238, 0.7);
+  box-shadow: inset 0 0 0 1.5px rgba(107, 77, 58, 0.3);
+}
+.bu .ms-row:not([disabled]):hover {
+  background: #fffaf0;
+  box-shadow: inset 0 0 0 2px var(--tile);
+}
+.bu .ms-row[disabled] {
+  opacity: 0.5;
+}
+.ms-row i {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-weight: 800;
+  color: var(--cream);
+  background: var(--tile);
+}
+.ms-row.done i {
+  background: #1f6a4f;
+}
+.ms-row b,
+.ms-row em,
+.ms-row small {
+  display: block;
+}
+.ms-row b {
+  font-size: 17px;
+  line-height: 1.15;
+}
+.ms-row em {
+  margin-top: 2px;
+  font-style: normal;
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--ink-2);
+}
+.ms-row small {
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--tile-d);
+}
+.ms-row span:last-child {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--ink-2);
+  text-align: right;
+}
+.ms-stat {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 4px 0 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+@media (max-width: 760px), (max-height: 500px) {
+  .ms-hud {
+    min-width: 0;
+    width: min(440px, calc(100vw - 150px - var(--sl) - var(--sr)));
+    max-width: none;
+    padding: 7px 12px 8px 13px;
+    gap: 1px 10px;
+  }
+  .ms-hud > b {
+    font-size: 14.5px;
+  }
+  .ms-hud > em {
+    font-size: 12px;
+  }
+  .ms-time {
+    font-size: 23px;
+  }
+  .ms-choice {
+    bottom: calc(10px + var(--sb));
+    padding: 12px;
+  }
+  .ms-choice > b {
+    font-size: 16.5px;
+  }
+  .bu .ms-opts .bu-btn {
+    min-height: 46px;
+    font-size: 14.5px;
+  }
+  .ms-panel {
+    padding: 22px 14px 14px;
+  }
+  .ms-flash {
+    bottom: calc(34vh + var(--sb));
+  }
+}
+@media (max-height: 500px) {
+  .ms-choice {
+    left: auto;
+    right: calc(10px + var(--sr));
+    transform: none;
+    width: min(420px, 56vw);
+    animation: none;
+  }
+  .ms-opts {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+/* an upright phone: the board goes under the top row, beside the map, and the messages under the board */
+@media (max-width: 760px) and (orientation: portrait) {
+  .ms-hud {
+    left: calc(108px + var(--sl));
+    right: calc(12px + var(--sr));
+    top: calc(64px + var(--st));
+    transform: none;
+    width: auto;
+  }
+  .ms-hud.pop {
+    animation: none;
+  }
+  body.ms-run.bu-istouch.bu-istouch #ui > .toasts.toasts {
+    top: calc(196px + var(--st));
+  }
+  .ms-hud > em {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+  .ms-flash {
+    bottom: auto;
+    top: calc(36vh + var(--st));
+  }
+}
+/* a mission's brief is longer than the usual message */
+body.ms-run.bu-istouch #ui .toast:not(.bu-postcard):not(.action) {
+  -webkit-line-clamp: 4;
+}
+/* long objectives must not push the timer off the board */
+.ms-hud > small,
+.ms-hud > b,
+.ms-hud > em {
+  min-width: 0;
+}
+.ms-hud > small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ms-hud {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+/* a sideways phone: messages go under the board, not behind it */
+@media (max-height: 500px) and (min-width: 761px) {
+  body.ms-run.bu-istouch.bu-istouch #ui > .toasts.toasts {
+    top: calc(104px + var(--st));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ms-hud.pop,
+  .ms-res > b,
+  .ms-flash.go,
+  .ms-bars i {
+    animation: none;
+  }
+}
+
+/* the grade card under the last "Mission passed" */
+.ms-grades { display: grid; grid-template-columns: 1fr auto; gap: 4px 18px; margin: 12px auto 4px; padding: 12px 16px; max-width: 340px; text-align: left; background: #fbf6e6; color: #2a2418; border-radius: 6px; font-size: 14px; }
+.ms-grades b { grid-column: 1 / -1; font-size: 11px; letter-spacing: 0.14em; opacity: 0.7; }
+.ms-grades i { font-style: normal; font-weight: 700; text-align: right; }
+.ms-grades em { grid-column: 1 / -1; margin-top: 6px; font-size: 12.5px; opacity: 0.8; }

@@ -72,7 +72,7 @@ Instagram often hide where a click came from, so without the tag most of those v
 | `enter` | Enter campus or Skip | `returning`, `name_given` (true / false, never the name), and `batch` (a year or `visitor`) if chosen |
 | `place_first_visit` | a place is ticked off for the first time | `place`, `places` (how many so far), `minutes` |
 | `interior_enter` | first time inside a building in this visit | `interior` |
-| `activity` | a challenge, shop, food, photo, call, cycle, quick travel (`id` is the place) or something tried in the New Academic Block (`nab`: a lab, a doubt, prom night) | `type`, `id` (each one 3 times at most) |
+| `activity` | a challenge, shop, food, photo, call, cycle, quick travel (`id` is the place) or something tried in the New Academic Block (`nab`: a lab, a doubt, prom night), or a story mission (`mission_start`, `mission_pass`, `mission_fail`, `mission_quit`; `id` is the mission) | `type`, `id` (each one 3 times at most) |
 | `progress` | every 2 minutes of actual playing | `minutes`, `places`, `percent` |
 | `performance` | once, after a minute of playing | `tier`, `fps` (a range such as `30-44`) |
 | `leave` | the tab is hidden or closed | `minutes`, `places`, `percent`, `last_place` |

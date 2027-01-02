@@ -106,7 +106,7 @@ export class Thread {
     toastCard({ kicker: `Pehla din · ${n}/${all.length}`, title: s.title, text: s.cheer, icon: icon('check'), color: '#17694a', ms: 5600 });
     if (last) {
       setTimeout(() => {
-        toastCard({ kicker: 'Pehla din poora', title: 'Ab campus tumhara hai', text: 'Roshni wale khambe challenges hain. Chamakti cheezein yaadein. Baaki sab tumhe yaad hai.', icon: FLAG, color: '#c9603f', ms: 7000 });
+        toastCard({ kicker: 'Pehla din poora', title: 'Ab campus tumhara hai', text: 'Neeli roshni story ke missions hain. Chamakti cheezein yaadein. Baaki sab tumhe yaad hai.', icon: FLAG, color: '#c9603f', ms: 7000 });
         this.game.events.emitAny('keepsake', { id: 'modes:firstday', title: 'Pehla din', text: 'Chai, Lib, ek dost aur ek postcard. Campus wapas apna lagne laga.' });
       }, 6200);
     }

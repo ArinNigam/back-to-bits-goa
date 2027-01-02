@@ -67,7 +67,11 @@ export default function install(game: Game): void {
   const beacons: Beacon[] = [];
   const beaconSpots: THREE.Vector3[] = [];
   let replace = 0.5;
+  // The story missions took the challenges' place (owner, 2 Jan 2027): no beacons, no map pins, no pause tile.
+  // The challenges themselves are kept and run as before on `?modes=1`, which is what their tests use.
+  const challengesOn = url.get('modes') === '1';
   const syncBeacons = (): void => {
+    if (!challengesOn) return;
     for (const def of runner.list()) {
       if (!def.beacon || beacons.some((b) => b.group === def.group)) continue;
       const b: Beacon = { id: def.id, group: def.group, pos: new THREE.Vector3() };
@@ -188,6 +192,7 @@ export default function install(game: Game): void {
 
   // ---------------------------------------------------------------- reset, together with the album
   const resetAll = (): void => {
+    game.service<{ reset?(): void }>('missions')?.reset?.();
     if (runner.run) runner.quit();
     store.reset();
     found.clear();
@@ -234,7 +239,7 @@ export default function install(game: Game): void {
       const running = !!runner.run;
       world.update(dt);
       screens?.update(dt);
-      thread?.update(dt, running || hostelBusy() || game.player.mode === 'frozen');
+      if (challengesOn) thread?.update(dt, running || hostelBusy() || game.player.mode === 'frozen');
       night.update(dt, running);
       store.tick(dt);
       second -= dt;

@@ -685,6 +685,9 @@ export class Crowd {
       // make room: the farthest member of the ambient crowd goes
       let worst: Agent | null = null;
       for (const c of this.agents) if (c.alive && c.kind === K_CROWD && (!worst || c.d2 > worst.d2)) worst = c;
+      // a small pool (phones) can be all staff and seated people: then the farthest of those goes
+      if (!worst) for (const c of this.agents) if (c.alive && c.kind !== K_EXT && (!worst || c.d2 > worst.d2)) worst = c;
+      if (!worst) for (const c of this.agents) if (c.alive && !c.hero && (!worst || c.d2 > worst.d2)) worst = c;
       if (worst) this.kill(worst);
       a = this.alloc(K_EXT, o.x, o.z, role, o.y, sex)!;
     }

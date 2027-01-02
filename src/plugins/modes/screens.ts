@@ -740,7 +740,8 @@ export class Screens {
     const tiles = this.root.querySelector('.bu-pause .bu-tiles');
     if (!tiles) return;
     // `data-open` is the pause menu's own way to open a registered screen
-    tiles.appendChild(html(`<button type="button" class="md-tile" data-open="modes">${MEDAL}<b>Challenges</b></button>`));
+    // the challenges are off for players since the story missions (see modes.plugin.ts)
+    if (this.game.url.get('modes') === '1') tiles.appendChild(html(`<button type="button" class="md-tile" data-open="modes">${MEDAL}<b>Challenges</b></button>`));
     const card = html(`<button type="button" class="md-tile">${IDCARD}<b>Report card</b></button>`);
     card.addEventListener('click', () => this.ui.open('modes', 'card'));
     tiles.appendChild(card);
