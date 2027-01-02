@@ -105,6 +105,12 @@ const RUN = {
     await order(1, 2);
     const a = await sceneShots('fk_table', (s) => s.goal?.label === 'Ice-cream parlour' || s.result);
     ok(a?.goal, 'fk: after the meal she follows to the parlour');
+    { // the player must be free to walk away from the table (he once stood up inside the bench)
+      const p0 = (await S()).pos;
+      let best = 0;
+      for (const [dx, dz] of [[4, 0], [-4, 0], [0, 4], [0, -4]]) { await walk(p0[0] + dx, p0[2] + dz, false, 3); const p1 = (await S()).pos; best = Math.max(best, Math.hypot(p1[0] - p0[0], p1[2] - p0[2])); if (best > 2) break; }
+      ok(best > 2, `fk: after the meal he can walk away from the table (moved ${best.toFixed(1)} m)`);
+    }
     await reachGoal('parlour'); await useGoal('parlour counter'); await choose(2, 'cone');
     await passed('fk');
     await begin('fk'); await order(0, 2); await failed('fk', 'dosa'); await act('retry');

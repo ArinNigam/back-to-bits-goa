@@ -109,11 +109,16 @@ export class Ctx {
 
   private sitter: Sitter | null = null;
 
+  private seatFrom: V3 | null = null;
+
   /** Sits the player on a seat for a scene (`at` = the top of the seat). Ends with unseat() or with the mission. */
   seat(at: V3, heading: number): void {
     if (this.dead) return;
     const p = this.g.player;
     this.unseat();
+    // where he stood before sitting: open floor he walked to, so standing up never leaves him inside the bench
+    const q = p.body.position;
+    this.seatFrom = { x: q.x, y: q.y, z: q.z };
     p.body.teleport(at.x + Math.sin(heading) * 0.22, at.y - 0.42, at.z + Math.cos(heading) * 0.22);
     p.velocity.set(0, 0, 0);
     p.mode = 'foot';
@@ -125,6 +130,12 @@ export class Ctx {
   unseat(): void {
     if (!this.sitter?.seat) return;
     this.sitter.stand();
+    const f = this.seatFrom;
+    this.seatFrom = null;
+    if (f) {
+      this.g.player.body.teleport(f.x, f.y, f.z);
+      this.g.player.velocity.set(0, 0, 0);
+    }
     if (this.cineOn && this.g.player.mode === 'foot') this.g.player.mode = 'frozen';
   }
 
